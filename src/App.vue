@@ -5,7 +5,7 @@ import { usePreloader } from "./composables/usePreloader";
 import Cursor from "./components/Cursor.vue";
 import { useAgent } from "./composables/useAgent";
 import { useMusic } from "./features/sounds/composables/useMusic";
-import { useHowler } from "./features/sounds/composables/useHowler";
+import { howlerUnlocked, soundsEnabled, useHowler } from "./features/sounds/composables/useHowler";
 import { useRouteObserver } from "./composables/useRouteObserver";
 import Home from "./features/home/components/Home.vue";
 import Project from "./features/projects/components/Project.vue";
@@ -15,15 +15,14 @@ import { projectVisible } from "./composables/useRouteObserver";
 import ProjectBackground from "./features/projects/components/ProjectBackground.vue";
 import { useClickSound } from "./features/sounds/composables/useClickSounds";
 //import { useHoverSound } from "./features/sounds/composables/useHoverSounds";
-import { howlerUnlocked } from "./features/sounds/composables/useHowler";
 import { t } from "./i18n/utils/translate";
 
 const { isTransitioning } = useProjectTransition();
 
 useTranslations();
 usePreloader();
+const { resumeAudio } = useHowler();
 useMusic();
-useHowler();
 useScroll();
 useRouteObserver();
 useClickSound();
@@ -56,9 +55,9 @@ const { isTouch } = useAgent();
   <!-- Browsers block audible autoplay on a cold visit. Tell the visitor what the
        first interaction does instead of failing silently. Hidden once the audio
        context is running (repeat visits / autoplay permission granted). -->
-  <div v-if="!isTouch && !howlerUnlocked" class="audio-hint">
-    {{ t("enable-sound-hint") }}
-  </div>
+  <button v-if="soundsEnabled && !howlerUnlocked" class="audio-hint" type="button" @click="resumeAudio">
+    {{ t("enable-sounds") }}
+  </button>
 
   <Cursor v-if="!isTouch" />
 </template>
@@ -105,7 +104,8 @@ const { isTouch } = useAgent();
   font-weight: 600;
   letter-spacing: 0.06em;
   white-space: nowrap;
-  pointer-events: none;
+  border: 0;
+  cursor: pointer;
   opacity: 0.9;
 }
 </style>

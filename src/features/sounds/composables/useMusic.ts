@@ -8,15 +8,12 @@ import { sizes } from "../../../utils/sizes";
 import { howlerUnlocked, soundsEnabled } from "./useHowler";
 import { clamp } from "../../../utils/math";
 import { isFeatureEnabled } from "../../../utils/features";
-import { useAgent } from "../../../composables/useAgent";
 
 import type { MusicTrack } from "../types";
 
 const TRACK_IDS: MusicTrack[] = ["luci", "about"];
 
 export const useMusic = () => {
-  const { isTouch } = useAgent();
-
   // Howler queues play() while the AudioContext is suspended and starts it on its
   // own "resume" event (emitted on the first user gesture). A second play() in that
   // window would create a second, overlapping instance of the same loop.
@@ -36,7 +33,7 @@ export const useMusic = () => {
 
   const tick = () => {
     if (!sizes.visible) return;
-    if (!soundsEnabled.value || isTouch.value) return;
+    if (!soundsEnabled.value) return;
     tickVolumes();
   };
 
@@ -55,7 +52,8 @@ export const useMusic = () => {
   };
 
   const ensurePlaying = () => {
-    if (!isFeatureEnabled("sounds") || isTouch.value || !soundsEnabled.value) return;
+    if (!isFeatureEnabled("sounds") || !soundsEnabled.value) return;
+    tickVolumes();
     for (const trackId of TRACK_IDS) {
       startTrack(trackId);
     }

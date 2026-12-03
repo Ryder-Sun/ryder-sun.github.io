@@ -5,15 +5,13 @@ import LangSwitch from "./LangSwitch.vue";
 import MoreDots from "./icons/MoreDots.vue";
 import { t } from "../i18n/utils/translate";
 import { social } from "../content/social";
-import { soundsEnabled } from "../features/sounds/composables/useHowler";
+import { soundsEnabled, toggleSounds } from "../features/sounds/composables/useHowler";
 import { isFeatureEnabled } from "../utils/features";
-import { useAgent } from "../composables/useAgent";
 
 const props = defineProps<{
   isDarkTheme: boolean;
 }>();
 
-const { isTouch } = useAgent();
 const open = ref(false);
 const menuRef = ref<HTMLElement | null>(null);
 
@@ -21,10 +19,6 @@ const soundState = computed(() => (soundsEnabled.value ? "On" : "Off"));
 const githubUrl = computed(() => social.find((item) => item.name === "github")?.url ?? "");
 const bilibiliUrl = computed(() => social.find((item) => item.name === "bilibili")?.url ?? "");
 const projectReportsUrl = "https://zvwp0lbu2oh.feishu.cn/wiki/HXKxwTvSsiu0W2kuyqnc87QKn95";
-
-const toggleSounds = () => {
-  soundsEnabled.value = !soundsEnabled.value;
-};
 
 const closeOnOutside = (event: PointerEvent) => {
   if (!menuRef.value || menuRef.value.contains(event.target as Node)) return;
@@ -62,7 +56,7 @@ onBeforeUnmount(() => {
       </div>
 
       <button
-        v-if="isFeatureEnabled('sounds') && !isTouch"
+        v-if="isFeatureEnabled('sounds')"
         class="more-menu-row"
         type="button"
         role="menuitem"

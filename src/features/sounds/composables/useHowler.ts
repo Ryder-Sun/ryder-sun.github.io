@@ -13,13 +13,25 @@ import { getSoundsHowl } from "../utils/sounds";
 import type { SoundKey } from "../types";
 
 export const howlerUnlocked = ref(false);
-export const soundsEnabled = ref(true);
+const SOUND_PREFERENCE_KEY = "ryder-portfolio.sound";
+function readSoundPreference() {
+  try {
+    return localStorage.getItem(SOUND_PREFERENCE_KEY) !== "off";
+  } catch {
+    return true;
+  }
+}
+export const soundsEnabled = ref(readSoundPreference());
+
+export function toggleSounds() {
+  soundsEnabled.value = !howlerUnlocked.value || !soundsEnabled.value;
+}
 
 Howler.volume(0);
 
 // User gestures that browsers accept as "activation" to resume a suspended AudioContext.
 // Covers mouse (pointerdown/click), keyboard (keydown) and touch (pointerdown/touchend).
-const UNLOCK_EVENTS = ["pointerdown", "click", "keydown", "touchend"] as const;
+const UNLOCK_EVENTS = ["pointerdown", "pointerup", "click", "keydown", "touchend"] as const;
 
 export const useHowler = () => {
   const { isTouch } = useAgent();
@@ -29,17 +41,7 @@ export const useHowler = () => {
     if (howlerUnlocked.value) return;
     howlerUnlocked.value = true;
 
-    // Disable sounds completely on touch devices
-    if (isTouch.value) {
-      soundsEnabled.value = false;
-      return;
-    }
-
-    soundsEnabled.value = true;
-
-    // Unmute the master volume as soon as the context is usable. Music tracks are
-    // started independently by useMusic, so they can already be queued or playing.
-    Howler.volume(1);
+    Howler.volume(soundsEnabled.value ? 1 : 0);
   };
 
   /**
@@ -94,10 +96,11 @@ export const useHowler = () => {
       // Fallback: context already running (e.g. unlocked by Howler itself)
       handleUnlocked();
       removeUnlockListeners();
-    } else if (!isTouch.value) {
-      // Only process sounds on non-touch devices
-      contactTick();
-      roomTick();
+    } else {
+      if (!isTouch.value) {
+        contactTick();
+        roomTick();
+      }
 
       const currentVolume = Howler.volume();
       if (currentVolume > 0.99 && enabledVolume.value === 1) {
@@ -113,7 +116,7 @@ export const useHowler = () => {
   };
 
   const handleKeyPress = (event: KeyboardEvent) => {
-    if (event.code === "KeyM" && !isTouch.value) {
+    if (event.code === "KeyM" && !event.repeat && !isTouch.value) {
       soundsEnabled.value = !soundsEnabled.value;
     }
   };
@@ -121,8 +124,13 @@ export const useHowler = () => {
   watch(
     soundsEnabled,
     (newVal) => {
-      if (!isFeatureEnabled("sounds") || isTouch.value) return;
+      if (!isFeatureEnabled("sounds")) return;
       enabledVolume.value = newVal ? 1 : 0;
+      try {
+        localStorage.setItem(SOUND_PREFERENCE_KEY, newVal ? "on" : "off");
+      } catch {
+        // Playback remains available with storage disabled.
+      }
     },
     { immediate: true },
   );
@@ -145,14 +153,8 @@ export const useHowler = () => {
     window.addEventListener("visibilitychange", handleVisibilityChange);
     window.addEventListener("keydown", handleKeyPress);
 
-    // Chrome grants audible autoplay to origins the user has already interacted
-    // with (or that passed the Media Engagement Index threshold). In that case the
-    // AudioContext is running on load, so no gesture is needed — unlock right away
-    // instead of waiting for the first click.
-    if (Howler.ctx?.state === "running") {
-      handleUnlocked();
-      removeUnlockListeners();
-    }
+    handleVisibilityChange();
+    handleUnlockGesture();
 
     if (!isTouch.value) {
       loadAllSounds();
@@ -166,5 +168,8 @@ export const useHowler = () => {
     window.removeEventListener("visibilitychange", handleVisibilityChange);
     window.removeEventListener("keydown", handleKeyPress);
     stopSnoreRepetition();
+    howlerUnlocked.value = false;
   });
+
+  return { resumeAudio: handleUnlockGesture };
 };
