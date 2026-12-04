@@ -50,6 +50,7 @@ onMounted(loadPreviews);
       >
         <ProjectComponent :type="component.type" :props="component.props" :index="index" />
       </div>
+      <a v-if="content.closingLink" class="case-action" :href="content.closingLink.href">{{ content.closingLink.label }} ↗</a>
     </div>
     <div class="grid project-content-next-project-grid">
       <Link
@@ -67,6 +68,7 @@ onMounted(loadPreviews);
 </template>
 
 <style scoped lang="scss">
+.case-action { padding: 14px 25px; border-radius: 999px; background: var(--color-accent-400); color: var(--color-accent-text-400); font-weight: 700; }
 .project-content {
   color: var(--color-text-400);
 

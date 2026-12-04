@@ -1,5 +1,5 @@
 export const social = [
-  { url: "mailto:mhumble010221@gmail.com", name: "mail" },
+  { url: "mailto:sunminghao@zgci.ac.cn", name: "mail" },
   { url: "https://github.com/Ryder-Sun", name: "github" },
   { url: "https://www.linkedin.com/in/ryder-sun/?locale=en", name: "linkedin" },
   { url: "https://x.com/RyderSun0221", name: "x" },

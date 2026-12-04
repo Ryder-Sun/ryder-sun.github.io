@@ -61,10 +61,20 @@ onMounted(loadPreviews);
       :previews="loadedPreviews"
       :show-start-card="isFeatureEnabled('startProject')"
     />
+    <nav v-if="loadedPreviews" class="case-links" :aria-label="t('projects')">
+      <Link v-for="project in loadedPreviews.slice(0, 2)" :key="project.slug" :to="`/project/${project.slug}`">
+        <strong>{{ project.title }} ↗</strong>
+        <span>{{ project.description }}</span>
+      </Link>
+    </nav>
   </div>
 </template>
 
 <style scoped lang="scss">
+.case-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 48px; }
+.case-links a { display: grid; gap: 5px; padding: 10px 0; border-bottom: 1px solid currentColor; }
+.case-links span { font-size: 14px; }
+
 .projects {
   display: flex;
   flex-direction: column;

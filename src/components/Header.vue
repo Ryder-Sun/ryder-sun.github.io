@@ -10,7 +10,6 @@ import { social } from "../content/social";
 import ButtonRound from "./ButtonRound.vue";
 import ArrowRight from "./icons/ArrowRight.vue";
 import LangSwitch from "./LangSwitch.vue";
-import MoreMenu from "./MoreMenu.vue";
 import { useRouter } from "../composables/useRouter";
 import { useFirstRoute } from "../composables/useFirstRoute";
 
@@ -108,7 +107,6 @@ const getInTouchClassNames = computed(() => {
         >{{ t("get-in-touch") }}</Button
       >
       <LangSwitch class="header-lang-switch" />
-      <MoreMenu :isDarkTheme="isDarkTheme" />
     </div>
   </header>
 </template>

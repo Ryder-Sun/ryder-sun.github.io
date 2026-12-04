@@ -12,6 +12,8 @@ export interface ProjectContent {
   description?: string;
   videoBorder?: boolean;
   live?: string;
+  liveLabel?: string;
+  closingLink?: { label: string; href: string };
   source?: string;
   components?: ProjectComponent[];
 }

@@ -1,4 +1,5 @@
-import thumbnailMeldwork from "../../../assets/images/projects/meldwork/meldwork-cover.webp";
+import thumbnailMeldwork from "../../../assets/images/projects/case-studies/meld.webp";
+import intelCover from "../../../assets/images/projects/case-studies/intel.webp";
 import thumbnailRealm from "../../../assets/images/projects/realm/realm-cover.webp";
 import thumbnailEvolabeler from "../../../assets/images/projects/evolabeler/evolabeler-cover.webp";
 import thumbnailScholarSentry from "../../../assets/images/projects/scholarsentry/scholarsentry-cover.webp";
@@ -12,7 +13,13 @@ export default [
     title: "Meldwork",
     slug: "meldwork",
     thumbnail: thumbnailMeldwork,
-    description: "54 Stars · 持久化本地多 Agent 工作台",
+    description: "1.6k GitHub stars · 本地多 Agent 协作工作台",
+  },
+  {
+    title: "情报引擎",
+    slug: "intelligence-engine",
+    thumbnail: intelCover,
+    description: "AI 资讯、产业政策与前沿论文雷达",
   },
   {
     title: "Realm 3D Agent 工作台",

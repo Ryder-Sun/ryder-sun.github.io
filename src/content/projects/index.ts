@@ -2,6 +2,7 @@ import type { Locale } from "../../i18n/types";
 
 export const projectIds = [
   "meldwork",
+  "intelligence-engine",
   "realm",
   "evolabeler",
   "scholarsentry",

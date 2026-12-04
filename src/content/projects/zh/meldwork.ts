@@ -1,59 +1,62 @@
-import cover from "../../../assets/images/projects/meldwork/meldwork-cover.webp";
-import chapter from "../../../assets/images/projects/meldwork/meldwork-chapter.webp";
-import diagram from "../../../assets/images/projects/meldwork/meldwork-diagram.webp";
-
+import meld from "../../../assets/images/projects/case-studies/meld.webp";
+import ledger from "../../../assets/images/projects/case-studies/ledger.webp";
 import type { ProjectContent } from "../../types";
 
 export default {
-  title: "Meldwork",
-  theme: "dark",
-  tags: ["agent", "product", "javascript", "vue", "node"],
-  source: "https://github.com/Ryder-Sun/Meldwork",
-  description:
-    "Meldwork 是一个本地优先的桌面 Agent 工作台，让任务在切换不同 AI Agent 时仍保持连续。每个会话都保留上下文、附件、权限、兼容的原生 Session 和脱敏执行记录，使单 Agent 工作可以自然进入边界明确的多 Agent 复核，而不是不断复制 Prompt。<br/><br/>GitHub API 于 2026-08-12 核验：54 Stars、JavaScript。项目重点是持久任务上下文、受控协作、可检查执行过程和本地数据所有权。",
-  components: [
-    {
-      type: "text",
-      props: {
-        title: "产品问题",
-        text: "单个 Agent 已经能完成独立步骤，真正脆弱的是跨工具协作：上下文需要手工搬运、文件反复上传、权限边界漂移，最终答案看似完整却很难追溯形成过程。Meldwork 把会话及其证据作为稳定单元，让 Agent 可以替换，任务本身不丢失。",
-      },
-    },
-    {
-      type: "list",
-      props: {
-        title: "核心交付",
-        size: "lg",
-        items: [
-          "识别受支持的本地 Agent CLI，并在不开放任意 Shell 的前提下展示可用状态。",
-          "保留直接会话、多模态附件、权限模式和兼容的原生 Session。",
-          "通过明确参与者、有限轮次、停止控制和独立回复实现定向多 Agent 复核。",
-          "在本地保存脱敏执行证据、检查点、完成状态与恢复动作。",
-        ],
-      },
-    },
-    {
-      type: "imageText",
-      props: {
-        imagePosition: "right",
-        src: cover,
-        alt: "Meldwork 本地优先多 Agent 工作台封面",
-        component: {
-          type: "list",
-          props: {
-            title: "系统形态",
-            items: ["持久任务工作区", "直接会话与群组会话", "原生 CLI 与 Provider 连接", "按目标隔离的上下文与权限", "可检查的本地执行记录"],
-          },
-        },
-      },
-    },
-    {
-      type: "media",
-      props: { type: "image", src: chapter, alt: "Meldwork 多 Agent 任务连续性", caption: "章节图：一个持久工作区承接多条受控 Agent 路径" },
-    },
-    {
-      type: "media",
-      props: { type: "image", src: diagram, alt: "Meldwork Harness 架构示意", caption: "示意图：上下文、Agent 运行时、执行证据与人工复核" },
-    },
+  "title": "Meldwork",
+  "theme": "dark",
+  "tags": [
+    "agent",
+    "product",
+    "vue"
   ],
-} as const satisfies ProjectContent;
+  "description": "1.6k GitHub stars · 我做 Meldwork，起点是一个反复出现的小问题：让一个 Agent 写方案、另一个审阅，我总得复制材料，再把意见搬回来。Meldwork 把 Mac 上已有的 Agent 放进同一个工作组，让它们围绕同一份任务和材料推进。",
+  "live": "https://ryder-sun.github.io/Meldwork/",
+  "liveLabel": "产品主页",
+  "closingLink": {
+    "label": "探讨 Agent 工作流合作",
+    "href": "mailto:sunminghao@zgci.ac.cn"
+  },
+  "components": [
+    {
+      "type": "text",
+      "props": {
+        "title": "把工作交给一个小组",
+        "text": "以评审一份产品方案为例。选定参与者，附上需求和草案，指定可读取的目录。想听独立意见时，用并行回答固定同一份问题；需要共同修订时，切到自动讨论，让成员提出修改、请求复核。简单问题可以直接和一个 Agent 对话。"
+      }
+    },
+    {
+      "type": "media",
+      "props": {
+        "type": "image",
+        "src": meld,
+        "alt": "三种协作方式，共用一份任务上下文",
+        "caption": "三种协作方式，共用一份任务上下文"
+      }
+    },
+    {
+      "type": "text",
+      "props": {
+        "title": "哪些决定留给人",
+        "text": "工作区写入需要主动授权。材料缺失、权限不足或方案取舍需要你决定时，工作组可以暂停。选用的 Agent 仍可能调用各自配置的模型服务。"
+      }
+    },
+    {
+      "type": "media",
+      "props": {
+        "type": "image",
+        "src": ledger,
+        "alt": "从工作记录回到交付物",
+        "caption": "从工作记录回到交付物"
+      }
+    },
+    {
+      "type": "text",
+      "props": {
+        "title": "从交付物往回看",
+        "text": "运行记录把参与者、尝试、产物和等待人工决定的节点串起来。再次打开任务，可以找到上次卡在哪里，核对依据后继续。对于需要把研究、写作和审阅串起来的团队，这也是讨论合作的起点。"
+      }
+    }
+  ],
+  "source": "https://github.com/Ryder-Sun/Meldwork"
+} satisfies ProjectContent;
