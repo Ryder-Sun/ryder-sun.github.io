@@ -1,34 +1,30 @@
-@view-transition {
-  navigation: auto;
+html[data-site-motion]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  pointer-events: none;
+  background: #e8dac7;
 }
 
-::view-transition-group(root) {
-  animation-duration: 340ms;
-  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+html[data-site-motion="exit"]::before {
+  animation: site-page-cover 145ms cubic-bezier(.55, 0, .72, .3) both;
 }
 
-::view-transition-old(root) {
-  animation: site-page-out 180ms ease-in both;
-  mix-blend-mode: normal;
+html[data-site-motion="enter"]::before {
+  animation: site-page-reveal 340ms cubic-bezier(.22, 1, .36, 1) both;
 }
 
-::view-transition-new(root) {
-  animation: site-page-in 340ms cubic-bezier(.22, 1, .36, 1) both;
-  mix-blend-mode: normal;
+@keyframes site-page-cover {
+  from { clip-path: inset(100% 0 0); }
+  to { clip-path: inset(0); }
 }
 
-@keyframes site-page-out {
-  to { opacity: 0; transform: translateY(-5px); }
-}
-
-@keyframes site-page-in {
-  from { opacity: 0; clip-path: inset(0 0 5%); transform: translateY(8px); }
-  to { opacity: 1; clip-path: inset(0); transform: translateY(0); }
+@keyframes site-page-reveal {
+  from { clip-path: inset(0); }
+  to { clip-path: inset(0 0 100%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
-  ::view-transition-group(root),
-  ::view-transition-old(root),
-  ::view-transition-new(root) { animation: none; }
+  html[data-site-motion]::before { display: none; }
 }
