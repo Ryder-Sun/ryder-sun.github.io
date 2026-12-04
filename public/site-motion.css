@@ -1,0 +1,34 @@
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(root) {
+  animation-duration: 340ms;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+::view-transition-old(root) {
+  animation: site-page-out 180ms ease-in both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: site-page-in 340ms cubic-bezier(.22, 1, .36, 1) both;
+  mix-blend-mode: normal;
+}
+
+@keyframes site-page-out {
+  to { opacity: 0; transform: translateY(-5px); }
+}
+
+@keyframes site-page-in {
+  from { opacity: 0; clip-path: inset(0 0 5%); transform: translateY(8px); }
+  to { opacity: 1; clip-path: inset(0); transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+}

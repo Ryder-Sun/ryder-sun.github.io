@@ -1,4 +1,8 @@
 {
+  "intel-jump-matrices": "跳到论文矩阵",
+  "intel-preview": "情报预览",
+  "intel-preview-intro": "精选公开信源摘要与聚合论文矩阵。",
+  "intel-invite-login": "登录完整情报",
   "resources-title": "分享与实践",
   "resources-intro": "这里收录我的文章、值得关注的开源项目，以及我做的工具。",
   "resource-categories": "资料分类",

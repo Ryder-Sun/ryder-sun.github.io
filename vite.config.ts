@@ -35,7 +35,12 @@ export default defineConfig({
     emptyOutDir: true,
     chunkSizeWarningLimit: 1000,
     rollupOptions: {
-      input: { home: resolve(import.meta.dirname, "index.html"), resources: resolve(import.meta.dirname, "resources.html"), business: resolve(import.meta.dirname, "business.html") },
+      input: {
+        home: resolve(import.meta.dirname, "index.html"),
+        resources: resolve(import.meta.dirname, "resources.html"),
+        business: resolve(import.meta.dirname, "business.html"),
+        intelPreview: resolve(import.meta.dirname, "intel-preview.html"),
+      },
       output: {
         inlineDynamicImports: false,
         assetFileNames: "assets/[hash].[ext]",

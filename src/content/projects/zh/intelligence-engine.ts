@@ -16,11 +16,11 @@ export default {
     "next"
   ],
   "description": "面向追踪 AI 技术和区域产业的研究团队。我把每天要读的信源放进同一张工作台，让读者先判断什么值得关注，再回到原文核对。",
-  "live": "https://ryder-sun-ai.com/intel/",
+  "live": "https://ryder-sun-ai.com/intel-preview",
   "liveLabel": "演示版",
   "closingLink": {
     "label": "打开演示版",
-    "href": "https://ryder-sun-ai.com/intel/"
+    "href": "https://ryder-sun-ai.com/intel-preview"
   },
   "components": [
     {

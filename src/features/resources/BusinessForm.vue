@@ -47,7 +47,7 @@ async function submit() {
       <label class="field">
         <span>{{ t("business-purpose") }}</span>
         <select name="purpose" v-model="form.purpose" required>
-          <option value="" disabled>{{ t("business-select") }}</option>
+          <option value="" disabled hidden>{{ t("business-select") }}</option>
           <option v-for="purpose in purposes" :key="purpose" :value="purpose">{{ t(`business-${purpose}`) }}</option>
         </select>
       </label>
@@ -114,6 +114,54 @@ async function submit() {
   border-radius: .65rem; background-color: var(--color-beige-500); font-weight: 600; line-height: 1.35;
 }
 .field textarea { resize: vertical; }
+.field select { color: var(--color-text-400); cursor: pointer; }
+.field select:invalid { color: var(--color-text-300); }
+
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  .field select, .field select::picker(select) { appearance: base-select; }
+  .field select { display: flex; align-items: center; justify-content: space-between; gap: .65rem; }
+  .field select::picker-icon {
+    content: "";
+    width: .45rem; height: .45rem; flex: 0 0 .45rem;
+    border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 180ms var(--ease-power2-out);
+  }
+  .field select:open::picker-icon { transform: translateY(2px) rotate(225deg); }
+  .field select::picker(select) {
+    margin-block: .3rem;
+    padding: .3rem;
+    border: 0;
+    border-radius: .75rem;
+    background: var(--color-background-400);
+    color: var(--color-text-400);
+    box-shadow: 0 8px 25px rgb(45 42 36 / .18);
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 160ms var(--ease-power2-out), transform 180ms var(--ease-power2-out),
+      display 180ms allow-discrete, overlay 180ms allow-discrete;
+  }
+  .field select:open::picker(select) { opacity: 1; transform: translateY(0); }
+  @starting-style {
+    .field select:open::picker(select) { opacity: 0; transform: translateY(-4px); }
+  }
+  .field option {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    min-height: 2.65rem;
+    padding: .55rem .6rem;
+    border-radius: .5rem;
+    font-weight: 700;
+  }
+  .field option:hover, .field option:focus-visible, .field option:checked { background: var(--color-beige-500); }
+  .field option:focus-visible { outline-offset: -2px; }
+  .field option::checkmark { order: 1; margin-left: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    .field select::picker-icon, .field select::picker(select) { transition: none; }
+    .field select::picker(select) { transform: none; }
+  }
+}
 .field :focus-visible, .consent input:focus-visible, .business-submit:focus-visible { outline: 2px solid var(--color-dark-blue-500); outline-offset: 2px; }
 .field ::placeholder { color: var(--color-text-300); }
 .consent { display: flex; align-items: flex-start; gap: .65rem; line-height: 1.4; color: var(--color-text-300); }

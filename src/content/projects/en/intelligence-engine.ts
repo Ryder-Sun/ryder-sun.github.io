@@ -16,11 +16,11 @@ export default {
     "next"
   ],
   "description": "A reading desk for teams tracking AI research and regional industry. Follow the day’s signals, decide what deserves attention, then open the original source to check the details.",
-  "live": "https://ryder-sun-ai.com/intel/",
+  "live": "https://ryder-sun-ai.com/intel-preview",
   "liveLabel": "Live demo",
   "closingLink": {
     "label": "Open the live demo",
-    "href": "https://ryder-sun-ai.com/intel/"
+    "href": "https://ryder-sun-ai.com/intel-preview"
   },
   "components": [
     {

@@ -1,6 +1,6 @@
 (() => {
   if (location.hostname !== "ryder-sun-ai.com" || navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
-  const allowed = new Set(["/", "/resources", "/business", "/intel", "/project/meldwork", "/project/intelligence-engine", "/legal", "/privacy"]);
+  const allowed = new Set(["/", "/resources", "/business", "/intel", "/intel-preview", "/project/meldwork", "/project/intelligence-engine", "/legal", "/privacy"]);
   const key = "ryder-site-tab-session";
   let session = crypto.randomUUID();
   try {

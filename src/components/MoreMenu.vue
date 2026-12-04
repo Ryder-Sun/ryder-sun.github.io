@@ -20,6 +20,12 @@ const githubUrl = computed(() => social.find((item) => item.name === "github")?.
 const bilibiliUrl = computed(() => social.find((item) => item.name === "bilibili")?.url ?? "");
 const projectReportsUrl = "https://zvwp0lbu2oh.feishu.cn/wiki/HXKxwTvSsiu0W2kuyqnc87QKn95";
 
+const closeOnEscape = (event: KeyboardEvent) => {
+  if (event.key !== "Escape" || !open.value) return;
+  open.value = false;
+  menuRef.value?.querySelector("button")?.focus();
+};
+
 const closeOnOutside = (event: PointerEvent) => {
   if (!menuRef.value || menuRef.value.contains(event.target as Node)) return;
   open.value = false;
@@ -35,12 +41,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="menuRef" :class="['more-menu', { 'more-menu-dark': props.isDarkTheme, 'more-menu-open': open }]">
+  <div ref="menuRef" :class="['more-menu', { 'more-menu-dark': props.isDarkTheme, 'more-menu-open': open }]" @keydown="closeOnEscape">
     <ButtonRound
       variant="theme"
       :aria-label="t('more-menu')"
       :aria-expanded="open"
-      aria-haspopup="menu"
+      aria-controls="more-menu-panel"
       data-cursor="circle-white"
       data-sound="click"
       data-hoversound="hover"
@@ -49,39 +55,42 @@ onBeforeUnmount(() => {
       <MoreDots />
     </ButtonRound>
 
-    <div v-if="open" class="more-menu-panel" role="menu">
-      <div class="more-menu-section">
-        <p>{{ t("switch-language") }}</p>
-        <LangSwitch />
+    <Transition name="more-panel">
+      <div v-show="open" id="more-menu-panel" class="more-menu-panel" :inert="!open">
+        <div class="more-menu-section">
+          <p>{{ t("switch-language") }}</p>
+          <LangSwitch />
+        </div>
+
+        <button
+          v-if="isFeatureEnabled('sounds')"
+          class="more-menu-row"
+          type="button"
+
+          data-sound="click"
+          @click="toggleSounds"
+        >
+          <span>{{ t("sound") }}</span>
+          <strong>{{ soundState }}</strong>
+        </button>
+
+        <a class="more-menu-row" href="/resources"><span>{{ t("resources-title") }}</span></a>
+        <a class="more-menu-row" href="/intel-preview"><span>{{ t("intel-preview") }}</span></a>
+        <a class="more-menu-row" href="/business"><span>{{ t("business-contact") }}</span></a>
+        <a v-if="githubUrl" class="more-menu-row" :href="githubUrl" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <strong>↗</strong>
+        </a>
+        <a class="more-menu-row" :href="projectReportsUrl" target="_blank" rel="noopener noreferrer">
+          <span>{{ t("project-reports") }}</span>
+          <strong>↗</strong>
+        </a>
+        <a v-if="bilibiliUrl" class="more-menu-row" :href="bilibiliUrl" target="_blank" rel="noopener noreferrer">
+          <span>Bilibili</span>
+          <strong>↗</strong>
+        </a>
       </div>
-
-      <button
-        v-if="isFeatureEnabled('sounds')"
-        class="more-menu-row"
-        type="button"
-        role="menuitem"
-        data-sound="click"
-        @click="toggleSounds"
-      >
-        <span>{{ t("sound") }}</span>
-        <strong>{{ soundState }}</strong>
-      </button>
-
-      <a class="more-menu-row" href="/resources" role="menuitem"><span>{{ t("resources-title") }}</span></a>
-      <a class="more-menu-row" href="/business" role="menuitem"><span>{{ t("business-contact") }}</span></a>
-      <a v-if="githubUrl" class="more-menu-row" :href="githubUrl" target="_blank" rel="noopener noreferrer" role="menuitem">
-        <span>GitHub</span>
-        <strong>↗</strong>
-      </a>
-      <a class="more-menu-row" :href="projectReportsUrl" target="_blank" rel="noopener noreferrer" role="menuitem">
-        <span>{{ t("project-reports") }}</span>
-        <strong>↗</strong>
-      </a>
-      <a v-if="bilibiliUrl" class="more-menu-row" :href="bilibiliUrl" target="_blank" rel="noopener noreferrer" role="menuitem">
-        <span>Bilibili</span>
-        <strong>↗</strong>
-      </a>
-    </div>
+    </Transition>
   </div>
 </template>
 
@@ -115,7 +124,6 @@ onBeforeUnmount(() => {
     box-shadow: 0 24px 70px rgba(25, 20, 12, 0.22);
     backdrop-filter: blur(18px);
     transform-origin: top right;
-    animation: more-menu-in 0.18s var(--ease-power2-out);
   }
 
   &-dark &-panel {
@@ -162,7 +170,7 @@ onBeforeUnmount(() => {
     cursor: pointer;
     transition:
       background-color 0.14s ease,
-      transform 0.14s ease;
+      color 0.14s ease;
 
     strong {
       font-size: var(--font-size-xs);
@@ -173,21 +181,24 @@ onBeforeUnmount(() => {
     @include mixins.hover {
       &:hover {
         background: rgba(255, 132, 0, 0.18);
-        transform: translateX(-2px);
       }
     }
   }
 }
 
-@keyframes more-menu-in {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.97);
-  }
+.more-panel-enter-active, .more-panel-leave-active {
+  transition: opacity 180ms var(--ease-power2-out), transform 180ms var(--ease-power2-out);
+}
 
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+.more-panel-leave-active { transition-duration: 120ms; }
+
+.more-panel-enter-from, .more-panel-leave-to {
+  opacity: 0;
+  transform: translateY(-5px) scale(.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more-panel-enter-active, .more-panel-leave-active { transition: none; }
+  .more-panel-enter-from, .more-panel-leave-to { transform: none; }
 }
 </style>

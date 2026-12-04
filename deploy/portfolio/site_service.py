@@ -12,7 +12,7 @@ DB = Path(os.environ.get('RYDER_SITE_DB', '/var/lib/ryder-site/site.sqlite3'))
 ORIGIN = os.environ.get('RYDER_SITE_ORIGIN', 'https://ryder-sun-ai.com')
 TZ = ZoneInfo('Asia/Shanghai')
 UUID = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}')
-PAGES = {'/', '/resources', '/business', '/intel', '/project/meldwork',
+PAGES = {'/', '/resources', '/business', '/intel', '/intel-preview', '/project/meldwork',
          '/project/intelligence-engine', '/legal', '/privacy'}
 PURPOSES = {'promotion', 'collaboration', 'speaking', 'other'}
 METHODS = {'email', 'wechat', 'other'}

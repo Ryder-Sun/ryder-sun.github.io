@@ -1,0 +1,15 @@
+[Unit]
+Description=Build the public allowlisted intelligence preview
+
+[Service]
+Type=oneshot
+User=ryder-site
+Group=www-data
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+RestrictAddressFamilies=AF_UNIX
+ReadWritePaths=/var/www/ryder-intel-preview
+ExecStart=/usr/bin/python3 -B /opt/ryder-site/project-intel-preview.py

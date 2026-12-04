@@ -8,10 +8,12 @@ import { locale } from "../../i18n/store";
 import { useTranslations } from "../../i18n/composables/useTranslations";
 import { t } from "../../i18n/utils/translate";
 import BusinessForm from "./BusinessForm.vue";
+import IntelPreview from "./IntelPreview.vue";
 import { sections } from "./resources";
 
 const business = /^\/business(?:\.html|\/)?$/.test(window.location.pathname);
-const title = computed(() => t(business ? "business-contact" : "resources-title"));
+const intel = /^\/intel-preview(?:\.html|\/)?$/.test(window.location.pathname);
+const title = computed(() => t(business ? "business-contact" : intel ? "intel-preview" : "resources-title"));
 useTranslations();
 watchEffect(() => {
   document.documentElement.lang = locale.value;
@@ -24,7 +26,7 @@ watchEffect(() => {
   <header class="utility-header">
     <a class="utility-logo" href="/" :aria-label="t('back-to-home')"><Logo /></a>
     <nav :aria-label="t('site-navigation')">
-      <a :aria-current="!business ? 'page' : undefined" href="/resources">{{ t("resources-title") }}</a>
+      <a :aria-current="!business && !intel ? 'page' : undefined" href="/resources">{{ t("resources-title") }}</a>
       <a :aria-current="business ? 'page' : undefined" href="/business">{{ t("business-contact") }}</a>
       <LangSwitch />
     </nav>
@@ -32,14 +34,22 @@ watchEffect(() => {
   <main class="utility-main" id="main">
     <div class="utility-intro">
       <h1>{{ title }}</h1>
-      <p>{{ t(business ? "business-intro" : "resources-intro") }}</p>
+      <p>{{ t(business ? "business-intro" : intel ? "intel-preview-intro" : "resources-intro") }}</p>
     </div>
     <BusinessForm v-if="business" />
+    <template v-else-if="intel">
+      <div class="intel-actions">
+        <Button render-as="a" variant="theme" href="/intel/">{{ t("intel-invite-login") }}</Button>
+        <a href="#paper-matrices">{{ t("intel-jump-matrices") }}</a>
+      </div>
+      <IntelPreview />
+    </template>
     <template v-else>
       <nav class="section-links" :aria-label="t('resource-categories')">
         <Button v-for="section in sections" :key="section.id" render-as="a" variant="theme" size="sm" :href="`#${section.id}`">
           {{ section.title[locale] }}
         </Button>
+        <Button render-as="a" variant="border" size="sm" href="/intel-preview">{{ t("intel-preview") }}</Button>
       </nav>
       <section v-for="section in sections" :id="section.id" :key="section.id" class="resource-section">
         <h2>{{ section.title[locale] }}</h2>
@@ -87,6 +97,8 @@ watchEffect(() => {
   text-wrap: balance;
 }
 .utility-intro p { margin-top: 1rem; color: var(--color-text-300); font-size: clamp(1rem, 2vw, 1.3rem); line-height: 1.5; }
+.intel-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1rem; }
+.intel-actions > a:not(.button) { font-weight: 800; text-decoration: underline; text-underline-offset: .3em; }
 .section-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.65rem; }
 .resource-section {
   display: grid;
