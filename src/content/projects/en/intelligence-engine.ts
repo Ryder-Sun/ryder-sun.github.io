@@ -21,24 +21,52 @@ export default {
     {
       "type": "text",
       "props": {
-        "title": "Read one item all the way to its source",
-        "text": "Filter AI news by date and source. Select an item to read its summary, analysis and key findings alongside the feed. Industry and policy each have a dedicated view. Regional source selection can be scoped with a partner."
+        "title": "Context",
+        "text": "A model release can surface in an official announcement, an industry report and a paper on the same day. The reading desk brings these views together and gives each item a path back to its source."
       }
     },
     {
-      "type": "media",
+      "type": "list",
       "props": {
-        "type": "image",
+        "title": "From a signal to its source",
+        "size": "lg",
+        "items": [
+          "Start in the overview to pick out a recent development or frontier topic.",
+          "Filter AI news by date and source, then select an item to read its summary and key findings.",
+          "Open the original article to verify a claim before using it in a briefing."
+        ]
+      }
+    },
+    {
+      "type": "imageText",
+      "props": {
+        "imagePosition": "right",
         "src": intel,
         "alt": "Concept illustration of the feed and reading pane",
-        "caption": "Concept illustration of the feed and reading pane"
+        "component": {
+          "type": "list",
+          "props": {
+            "title": "Inside the reading desk",
+            "items": [
+              "Topic overview and recent developments",
+              "AI news feed with source and date filters",
+              "Industry developments and regional policy",
+              "A reading pane with analysis and original links"
+            ]
+          }
+        }
       }
     },
     {
-      "type": "text",
+      "type": "list",
       "props": {
-        "title": "Follow a topic across daily updates",
-        "text": "The overview brings recent developments and frontier topics together. Start with a topic in the public demo, then open related reporting for context."
+        "title": "Where to look next",
+        "size": "lg",
+        "items": [
+          "Scope industry and policy sources around the region your team follows.",
+          "Switch venue or topic in the paper radar to compare the distribution of research.",
+          "Focus on an institution in the flow chart, then decide which papers warrant a closer read."
+        ]
       }
     },
     {
@@ -48,13 +76,6 @@ export default {
         "src": radar,
         "alt": "Concept illustration of institutional research flows",
         "caption": "Concept illustration of institutional research flows"
-      }
-    },
-    {
-      "type": "text",
-      "props": {
-        "title": "Explore the distribution of research",
-        "text": "Switch venues or topics in the paper radar. Compare research patterns in the matrix and focus on an institution in the flow chart to decide which papers to investigate next."
       }
     }
   ]

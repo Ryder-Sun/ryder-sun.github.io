@@ -21,24 +21,52 @@ export default {
     {
       "type": "text",
       "props": {
-        "title": "Give a group one brief",
-        "text": "Take a product review. Select participants, attach the requirements and draft, and choose a directory. Concurrent Responses gives each agent the same starting point. Auto Discussion lets them propose edits and request peer review. Direct mode keeps a question with one agent."
+        "title": "Context",
+        "text": "A product review often spans several tools. One agent reads the brief, another challenges the draft, and someone has to carry the feedback back to the writer. In Meldwork, the participants share the task and its supporting material on the same Mac."
       }
     },
     {
-      "type": "media",
+      "type": "list",
       "props": {
-        "type": "image",
+        "title": "One brief, three ways to work",
+        "size": "lg",
+        "items": [
+          "Use Direct to work through a draft with one agent.",
+          "Use Concurrent Responses to compare independent reviews of the same brief.",
+          "Use Auto Discussion when reviewers need to challenge a proposal and ask for revisions."
+        ]
+      }
+    },
+    {
+      "type": "imageText",
+      "props": {
+        "imagePosition": "right",
         "src": meld,
         "alt": "Three ways to work on the same brief",
-        "caption": "Three ways to work on the same brief"
+        "component": {
+          "type": "list",
+          "props": {
+            "title": "Inside a working group",
+            "items": [
+              "Selected agents and a shared goal",
+              "Requirements, drafts and attachments",
+              "A working directory with explicit permissions",
+              "Peer contributions and review requests"
+            ]
+          }
+        }
       }
     },
     {
-      "type": "text",
+      "type": "list",
       "props": {
-        "title": "Keep decisions with the owner",
-        "text": "Workspace writes are opt-in. Missing context, permissions or a tradeoff can bring the task back to you. Individual agents may still call their configured model providers."
+        "title": "Reviewing the handoff",
+        "size": "lg",
+        "items": [
+          "Workspace writes require permission. A missing file or a decision about scope can bring the task back to its owner.",
+          "The local run ledger connects attempts, participants and artifacts so a reviewer can retrace a decision.",
+          "Selected agents can still send material to their configured model providers."
+        ]
       }
     },
     {
@@ -48,13 +76,6 @@ export default {
         "src": ledger,
         "alt": "The local record behind a deliverable",
         "caption": "The local record behind a deliverable"
-      }
-    },
-    {
-      "type": "text",
-      "props": {
-        "title": "Follow a deliverable back to its evidence",
-        "text": "The local run ledger connects participants, attempts, artifacts and decisions. Return to a stalled review, inspect the evidence and pick up where the group stopped. This workflow is a starting point for teams combining research, writing and review."
       }
     }
   ],
