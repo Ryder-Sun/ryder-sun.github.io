@@ -9,6 +9,7 @@ import { projectId } from "../composables/useRouteObserver";
 import ButtonRound from "./ButtonRound.vue";
 import ArrowRight from "./icons/ArrowRight.vue";
 import LangSwitch from "./LangSwitch.vue";
+import MoreMenu from "./MoreMenu.vue";
 import { useRouter } from "../composables/useRouter";
 import { useFirstRoute } from "../composables/useFirstRoute";
 
@@ -105,6 +106,7 @@ const getInTouchClassNames = computed(() => {
         >{{ t("business-contact") }}</Button
       >
       <LangSwitch class="header-lang-switch" />
+      <MoreMenu :is-dark-theme="isDarkTheme" />
     </div>
   </header>
 </template>

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import ButtonRound from "./ButtonRound.vue";
-import LangSwitch from "./LangSwitch.vue";
 import MoreDots from "./icons/MoreDots.vue";
 import { t } from "../i18n/utils/translate";
 import { social } from "../content/social";
@@ -57,11 +56,6 @@ onBeforeUnmount(() => {
 
     <Transition name="more-panel">
       <div v-show="open" id="more-menu-panel" class="more-menu-panel" :inert="!open">
-        <div class="more-menu-section">
-          <p>{{ t("switch-language") }}</p>
-          <LangSwitch />
-        </div>
-
         <button
           v-if="isFeatureEnabled('sounds')"
           class="more-menu-row"
@@ -114,7 +108,9 @@ onBeforeUnmount(() => {
     position: absolute;
     top: calc(100% + var(--space-sm));
     right: 0;
-    min-width: 220px;
+    width: min(16rem, calc(100vw - 2rem));
+    max-height: min(26rem, 75dvh);
+    overflow-y: auto;
     padding: var(--space-sm);
     border: var(--stroke-sm) solid rgba(45, 42, 36, 0.13);
     border-radius: 22px;
@@ -134,22 +130,7 @@ onBeforeUnmount(() => {
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
   }
 
-  &-section {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-sm);
-    padding: var(--space-xs);
-
-    p {
-      color: currentColor;
-      font-size: var(--font-size-xs);
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0.7;
-    }
-  }
+  :deep(:focus-visible) { outline: 2px solid currentColor; outline-offset: -2px; }
 
   &-row {
     width: 100%;
