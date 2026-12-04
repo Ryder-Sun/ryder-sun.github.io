@@ -6,7 +6,6 @@ import { t } from "../i18n/utils/translate";
 import { useHeaderTheme } from "../composables/useHeaderTheme";
 import { lenis } from "../composables/useScroll";
 import { projectId } from "../composables/useRouteObserver";
-import { social } from "../content/social";
 import ButtonRound from "./ButtonRound.vue";
 import ArrowRight from "./icons/ArrowRight.vue";
 import LangSwitch from "./LangSwitch.vue";
@@ -98,13 +97,12 @@ const getInTouchClassNames = computed(() => {
       <Button
         renderAs="a"
         variant="accent"
-        :aria-label="t('get-in-touch')"
-        :href="social.find((item) => item.name === 'mail')?.url ?? ''"
-        external
+        :aria-label="t('business-contact')"
+        href="/business"
         :class="getInTouchClassNames"
         data-cursor="circle-white"
         data-hoversound="hover"
-        >{{ t("get-in-touch") }}</Button
+        >{{ t("business-contact") }}</Button
       >
       <LangSwitch class="header-lang-switch" />
     </div>

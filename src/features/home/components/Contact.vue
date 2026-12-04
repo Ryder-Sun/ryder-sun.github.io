@@ -3,6 +3,7 @@ import { ref, onMounted, onUnmounted } from "vue";
 import { transitions } from "../../../animations";
 import { t } from "../../../i18n/utils/translate";
 import Social from "../../../components/Social.vue";
+import Button from "../../../components/Button.vue";
 
 const contactElement = ref<HTMLElement | null>(null);
 
@@ -21,6 +22,10 @@ onUnmounted(() => {
   <div class="contact grid" ref="contactElement">
     <div class="contact-content">
       <h2 class="contact-title" v-html="t('lets-work-together')"></h2>
+      <div class="contact-actions">
+        <Button render-as="a" variant="background" href="/business" data-cursor="circle-white">{{ t("business-contact") }}</Button>
+        <Button render-as="a" variant="background" href="/resources" data-cursor="circle-white">{{ t("resources-title") }}</Button>
+      </div>
       <Social variant="background" />
     </div>
   </div>
@@ -61,6 +66,8 @@ onUnmounted(() => {
       grid-column: 2 / 6;
     }
   }
+
+  &-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 
   &-title {
     font-weight: 900;

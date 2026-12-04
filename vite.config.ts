@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import glsl from "vite-plugin-glsl";
@@ -34,6 +35,7 @@ export default defineConfig({
     emptyOutDir: true,
     chunkSizeWarningLimit: 1000,
     rollupOptions: {
+      input: { home: resolve(import.meta.dirname, "index.html"), resources: resolve(import.meta.dirname, "resources.html"), business: resolve(import.meta.dirname, "business.html") },
       output: {
         inlineDynamicImports: false,
         assetFileNames: "assets/[hash].[ext]",

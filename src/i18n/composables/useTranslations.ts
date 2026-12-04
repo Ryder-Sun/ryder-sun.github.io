@@ -6,7 +6,10 @@ export const useTranslations = () => {
   watch(
     locale,
     async (newLocale) => {
-      translations.value = (await loadTranslations("common", newLocale)) ?? {};
+      const messages = await loadTranslations("common", newLocale);
+      if (locale.value !== newLocale) return;
+      translations.value = messages ?? {};
+      document.documentElement.lang = newLocale;
     },
     { immediate: true },
   );

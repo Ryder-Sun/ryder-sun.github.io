@@ -1,0 +1,15 @@
+[Unit]
+Description=Expire old website metrics and inquiries
+
+[Service]
+Type=oneshot
+User=ryder-site
+Group=www-data
+StateDirectory=ryder-site
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/bin/python3 /opt/ryder-site/site_service.py prune
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

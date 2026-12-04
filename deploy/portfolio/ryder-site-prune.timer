@@ -1,0 +1,9 @@
+[Unit]
+Description=Expire old website data daily
+
+[Timer]
+OnCalendar=*-*-* 04:18:00 Asia/Shanghai
+Persistent=true
+
+[Install]
+WantedBy=timers.target
