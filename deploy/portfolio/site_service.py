@@ -3,10 +3,13 @@ import json
 import os
 import re
 import sqlite3
-from contextlib import closing
+import sys
+from contextlib import closing, contextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+import intel_invites
 
 DB = Path(os.environ.get('RYDER_SITE_DB', '/var/lib/ryder-site/site.sqlite3'))
 ORIGIN = os.environ.get('RYDER_SITE_ORIGIN', 'https://ryder-sun-ai.com')
@@ -42,7 +45,7 @@ def connect():
 def init_db():
     with closing(connect()) as connection, connection:
         connection.execute('PRAGMA journal_mode=WAL')
-        connection.executescript(SCHEMA)
+        connection.executescript(SCHEMA + intel_invites.SCHEMA)
 
 
 def valid_id(value):
@@ -98,7 +101,14 @@ def save_metric(connection, payload, now):
         (view, session, page, now.isoformat(), seconds, (now - timedelta(hours=4)).isoformat()))
 
 
+@contextmanager
+def invite_connection():
+    with closing(connect()) as connection, connection:
+        yield connection
+
+
 def prune(connection, now):
+    connection.execute('DELETE FROM intel_session WHERE expires <= ?', (int(now.timestamp()),))
     connection.execute('DELETE FROM page_view WHERE started < ?', ((now - timedelta(days=30)).isoformat(),))
     connection.execute('DELETE FROM inquiry WHERE created < ?', ((now - timedelta(days=180)).isoformat(),))
 
@@ -112,6 +122,8 @@ def response(start, status, payload, extra=()):
 
 def application(environ, start_response):
     path = environ.get('PATH_INFO', '')
+    if path in ('/_intel_auth', '/api/intel/redeem', '/api/intel/owner', '/api/intel/invites', '/api/intel/revoke'):
+        return intel_invites.application(environ, start_response, invite_connection, response, ORIGIN)
     if path not in ('/api/site/contact', '/api/site/metrics'):
         return response(start_response, '404 Not Found', {'error': 'not_found'})
     if environ.get('REQUEST_METHOD') != 'POST':
@@ -142,11 +154,14 @@ def application(environ, start_response):
 
 def main():
     parser = argparse.ArgumentParser(description='Ryder website data, read over SSH')
-    parser.add_argument('command', choices=['init', 'prune', 'report', 'inquiries'])
+    parser.add_argument('command', choices=['init', 'prune', 'report', 'inquiries', 'seed-intel'])
     parser.add_argument('--days', type=int, choices=range(1, 181), metavar='1-180', default=7)
     args = parser.parse_args()
     if args.command == 'init':
         init_db()
+        return
+    if args.command == 'seed-intel':
+        intel_invites.seed(invite_connection, sys.stdin)
         return
     now = datetime.now(TZ)
     cutoff = (now.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=args.days - 1)).isoformat()
