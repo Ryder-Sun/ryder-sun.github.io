@@ -1,0 +1,8 @@
+[Unit]
+Description=Precompress each newly published intelligence edition
+
+[Path]
+PathChanged=/srv/intelligence-external/data
+
+[Install]
+WantedBy=multi-user.target

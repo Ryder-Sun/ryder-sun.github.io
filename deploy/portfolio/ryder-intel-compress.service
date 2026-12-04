@@ -1,0 +1,18 @@
+[Unit]
+Description=Precompress large files in the current intelligence snapshot
+
+[Service]
+Type=oneshot
+User=intel-publish
+WorkingDirectory=/opt/ryder-site
+ExecStart=/usr/bin/python3 -B /opt/ryder-site/compress_intel.py
+Nice=10
+IOSchedulingClass=idle
+MemoryMax=96M
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/intelligence-external/data

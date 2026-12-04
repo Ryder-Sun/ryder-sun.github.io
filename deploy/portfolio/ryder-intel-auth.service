@@ -1,0 +1,27 @@
+[Unit]
+Description=Read-only intelligence session validation
+After=ryder-site.service
+
+[Service]
+User=ryder-site
+Group=www-data
+WorkingDirectory=/opt/ryder-site
+RuntimeDirectory=ryder-intel-auth
+RuntimeDirectoryMode=0750
+Environment=PYTHONDONTWRITEBYTECODE=1
+UMask=0077
+ExecStart=/usr/bin/gunicorn --workers 1 --threads 4 --bind unix:/run/ryder-intel-auth/site.sock --umask 7 --backlog 48 --timeout 5 intel_auth:application
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+# SQLite may create WAL coordination files even for read-only connections.
+ReadWritePaths=/var/lib/ryder-site
+ProtectHome=true
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target

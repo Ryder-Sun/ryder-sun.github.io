@@ -14,7 +14,7 @@ RuntimeDirectoryMode=0750
 Environment=PYTHONDONTWRITEBYTECODE=1
 UMask=0077
 ExecStartPre=/usr/bin/python3 /opt/ryder-site/site_service.py init
-ExecStart=/usr/bin/gunicorn --workers 2 --bind unix:/run/ryder-site/site.sock --umask 7 --timeout 12 site_service:application
+ExecStart=/usr/bin/gunicorn --workers 2 --threads 2 --backlog 48 --bind unix:/run/ryder-site/site.sock --umask 7 --timeout 12 site_service:application
 Restart=on-failure
 RestartSec=3
 NoNewPrivileges=true
