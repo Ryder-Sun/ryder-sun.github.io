@@ -2,6 +2,9 @@ import meld from "../../../assets/images/projects/case-studies/meld.webp";
 import ledger from "../../../assets/images/projects/case-studies/ledger.webp";
 import type { ProjectContent } from "../../types";
 
+import coordination from "../../../assets/images/projects/case-studies/coordination.webp";
+import discussion from "../../../assets/images/projects/case-studies/discussion.webp";
+
 export default {
   "title": "Meldwork",
   "theme": "dark",
@@ -76,6 +79,40 @@ export default {
         "src": ledger,
         "alt": "从工作记录回到交付物",
         "caption": "从工作记录回到交付物"
+      }
+    },
+    {
+      "type": "text",
+      "props": {
+        "title": "一份交付物怎样由多个 Agent 共同完成",
+        "text": "以研究简报为例，先给参与者同一份任务和材料，让它们独立提出方案。进入共享讨论后，成员可以质疑证据、请求补充，再围绕同一份草案分工和复核。图中左列展示 Meldwork 的路径，另外两列分别展示以工作区和主管角色组织协作的方式。"
+      }
+    },
+    {
+      "type": "media",
+      "props": {
+        "type": "image",
+        "src": coordination,
+        "alt": "协作模型 · 沿左列阅读 Meldwork 的交付流程",
+        "caption": "协作模型 · 沿左列阅读 Meldwork 的交付流程",
+        "originalLabel": "查看原图"
+      }
+    },
+    {
+      "type": "text",
+      "props": {
+        "title": "看见分歧、阻塞和下一步是谁的工作",
+        "text": "自动讨论界面的中栏保留发言和相互提问，右栏显示当前轮次、阶段和各个参与者的状态。审阅者可以定位谁在等待输出、哪次尝试失败，再结合已有材料判断是补充证据、调整权限，还是继续复核。交付时，团队可以沿记录找回修改的依据。"
+      }
+    },
+    {
+      "type": "media",
+      "props": {
+        "type": "image",
+        "src": discussion,
+        "alt": "自动讨论 · 对话、参与者状态与运行记录",
+        "caption": "自动讨论 · 对话、参与者状态与运行记录",
+        "originalLabel": "查看原图"
       }
     }
   ],

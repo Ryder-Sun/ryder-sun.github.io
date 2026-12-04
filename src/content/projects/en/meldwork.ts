@@ -2,6 +2,9 @@ import meld from "../../../assets/images/projects/case-studies/meld.webp";
 import ledger from "../../../assets/images/projects/case-studies/ledger.webp";
 import type { ProjectContent } from "../../types";
 
+import coordination from "../../../assets/images/projects/case-studies/coordination.webp";
+import discussion from "../../../assets/images/projects/case-studies/discussion.webp";
+
 export default {
   "title": "Meldwork",
   "theme": "dark",
@@ -76,6 +79,40 @@ export default {
         "src": ledger,
         "alt": "The local record behind a deliverable",
         "caption": "The local record behind a deliverable"
+      }
+    },
+    {
+      "type": "text",
+      "props": {
+        "title": "How a group produces one deliverable",
+        "text": "For a research brief, give selected agents the same request and source material. They propose approaches independently, then use shared discussion to question evidence, request contributions and review the draft. Follow the left column for Meldwork; the other columns illustrate workspace-based and supervisor-led coordination."
+      }
+    },
+    {
+      "type": "media",
+      "props": {
+        "type": "image",
+        "src": coordination,
+        "alt": "Coordination models · follow the Meldwork column",
+        "caption": "Coordination models · follow the Meldwork column",
+        "originalLabel": "View full size"
+      }
+    },
+    {
+      "type": "text",
+      "props": {
+        "title": "See where the review is waiting",
+        "text": "The discussion stays in the centre. Run details on the right show the round, phase and status of individual participants. A reviewer can locate a pending response or failed attempt and decide whether the group needs evidence, permission or another review. The record preserves the reasoning behind a handoff."
+      }
+    },
+    {
+      "type": "media",
+      "props": {
+        "type": "image",
+        "src": discussion,
+        "alt": "Auto Discussion · conversation, participant states and run details",
+        "caption": "Auto Discussion · conversation, participant states and run details",
+        "originalLabel": "View full size"
       }
     }
   ],

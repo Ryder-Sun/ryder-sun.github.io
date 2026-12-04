@@ -13,6 +13,7 @@ export interface Props {
   src: string;
   alt?: string;
   caption?: string;
+  originalLabel?: string;
   index: number;
 }
 
@@ -53,7 +54,13 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div :class="wrapperClasses" ref="wrapperRef">
+  <figure v-if="props.originalLabel" class="case-screenshot">
+    <a :href="props.src" target="_blank" rel="noopener">
+      <img :src="props.src" :alt="props.alt" loading="lazy" />
+    </a>
+    <figcaption>{{ props.caption }} · <a :href="props.src" target="_blank" rel="noopener">{{ props.originalLabel }} ↗</a></figcaption>
+  </figure>
+  <div v-else :class="wrapperClasses" ref="wrapperRef">
     <div class="project-media-content" ref="mediaContentRef">
       <img
         v-if="props.type === 'image'"
@@ -87,6 +94,16 @@ onMounted(async () => {
 </template>
 
 <style scoped lang="scss">
+.case-screenshot {
+  grid-column: 1 / 13;
+  width: 100%;
+  margin: 0;
+  @include mixins.mq("lg") { grid-column: 2 / 12; }
+  img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
+  figcaption { margin-top: var(--space-sm); font-size: var(--font-size-sm); }
+  figcaption a { text-decoration: underline; }
+}
+
 .project-media {
   width: 100%;
   height: 100%;

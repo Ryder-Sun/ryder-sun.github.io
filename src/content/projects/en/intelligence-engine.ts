@@ -2,6 +2,11 @@ import intel from "../../../assets/images/projects/case-studies/intel.webp";
 import radar from "../../../assets/images/projects/case-studies/radar.webp";
 import type { ProjectContent } from "../../types";
 
+import event from "../../../assets/images/projects/case-studies/event.webp";
+import feed from "../../../assets/images/projects/case-studies/feed.webp";
+import topic from "../../../assets/images/projects/case-studies/topic.webp";
+import matrix from "../../../assets/images/projects/case-studies/matrix.webp";
+
 export default {
   "title": "Intelligence Engine",
   "theme": "light",
@@ -76,6 +81,74 @@ export default {
         "src": radar,
         "alt": "Concept illustration of institutional research flows",
         "caption": "Concept illustration of institutional research flows"
+      }
+    },
+    {
+      "type": "text",
+      "props": {
+        "title": "Follow an event through successive reports",
+        "text": "In the Vera Rubin example, the reporting curve shows when coverage picked up. Select a milestone to read what changed, then follow the dated quotes and related stories. This gives a weekly briefing both a change to report and a source to cite."
+      }
+    },
+    {
+      "type": "media",
+      "props": {
+        "type": "image",
+        "src": event,
+        "alt": "Event tracker · coverage, milestones and sources",
+        "caption": "Event tracker · coverage, milestones and sources",
+        "originalLabel": "View full size"
+      }
+    },
+    {
+      "type": "text",
+      "props": {
+        "title": "Find the claim worth checking",
+        "text": "Narrow the feed by date and source. The reading pane keeps the summary, analysis and findings beside the list. For a model review, pick out a performance claim, then open the article to check the test conditions before citing it."
+      }
+    },
+    {
+      "type": "media",
+      "props": {
+        "type": "image",
+        "src": feed,
+        "alt": "AI news · source filters and reading pane",
+        "caption": "AI news · source filters and reading pane",
+        "originalLabel": "View full size"
+      }
+    },
+    {
+      "type": "text",
+      "props": {
+        "title": "Build a timeline for a company",
+        "text": "The OpenAI / ChatGPT topic puts reviewed events on a timeline and shows how many reports sit behind each one. Choose a date and event, then use the source filters below to compare how different outlets covered it."
+      }
+    },
+    {
+      "type": "media",
+      "props": {
+        "type": "image",
+        "src": topic,
+        "alt": "Frontier topics · reviewed events and related coverage",
+        "caption": "Frontier topics · reviewed events and related coverage",
+        "originalLabel": "View full size"
+      }
+    },
+    {
+      "type": "text",
+      "props": {
+        "title": "Trace a research area to its institutions",
+        "text": "The flow chart links topics to venues and author affiliations. Filter the matrix by venue to see which institutions appear in the selected literature. A coauthored paper can count toward multiple institutions, and unresolved affiliations have their own category. Read the blocks with that counting rule in mind."
+      }
+    },
+    {
+      "type": "media",
+      "props": {
+        "type": "image",
+        "src": matrix,
+        "alt": "Paper radar · topics, venues and affiliations",
+        "caption": "Paper radar · topics, venues and affiliations",
+        "originalLabel": "View full size"
       }
     }
   ]
