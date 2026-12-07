@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS intel_registration (
 CREATE TABLE IF NOT EXISTS intel_activity (
   invite_id TEXT NOT NULL REFERENCES intel_invite(id), visit TEXT NOT NULL,
   section TEXT NOT NULL, started INTEGER NOT NULL, seconds INTEGER NOT NULL,
+  detail TEXT NOT NULL DEFAULT '',
   PRIMARY KEY (invite_id, visit)
 );
 CREATE INDEX IF NOT EXISTS intel_activity_started ON intel_activity(started);
@@ -208,24 +209,26 @@ def list_invites(connection, now):
         LEFT JOIN intel_registration r ON r.invite_id=i.id WHERE i.kind!='owner'
           AND (i.expires IS NULL OR i.expires>? OR i.created>?)
         ORDER BY CASE WHEN i.kind='permanent' THEN 0 ELSE 1 END, i.created DESC, i.id''', (now, now - 30 * 86400))}
-    for row in connection.execute('''SELECT invite_id,section,COUNT(*) AS visits,
+    for row in connection.execute('''SELECT invite_id,section,detail,COUNT(*) AS visits,
         SUM(seconds) AS seconds,MAX(started) AS last FROM intel_activity WHERE started>=?
-        GROUP BY invite_id,section ORDER BY last DESC''', (now - RETENTION,)):
+        GROUP BY invite_id,section,detail ORDER BY last DESC''', (now - RETENTION,)):
         if row['invite_id'] in invites:
-            invites[row['invite_id']]['activity'].append({key: row[key] for key in ('section', 'visits', 'seconds', 'last')})
+            invites[row['invite_id']]['activity'].append({key: row[key] for key in ('section', 'detail', 'visits', 'seconds', 'last')})
     return list(invites.values())
 
 
 def record_activity(connection, invite_id, body, now):
     visit, section, seconds = (body.get(key) for key in ('visit', 'section', 'seconds'))
+    detail = body.get('detail', '')
     if (not isinstance(visit, str) or not re.fullmatch(r'[a-f0-9]{32}', visit)
             or not isinstance(section, str) or section not in SECTIONS
-            or type(seconds) is not int or not 0 <= seconds <= 3600):
+            or type(seconds) is not int or not 0 <= seconds <= 3600
+            or not isinstance(detail, str) or len(detail) > 180 or (detail and (not detail.isprintable() or seconds != 0))):
         raise ValueError('activity')
-    connection.execute('''INSERT INTO intel_activity VALUES (?,?,?,?,?)
+    connection.execute('''INSERT INTO intel_activity (invite_id,visit,section,started,seconds,detail) VALUES (?,?,?,?,?,?)
         ON CONFLICT(invite_id,visit) DO UPDATE SET seconds=max(intel_activity.seconds,excluded.seconds)
-        WHERE intel_activity.section=excluded.section AND intel_activity.started>=?''',
-        (invite_id, visit, section, now, seconds, now - 7200))
+        WHERE intel_activity.section=excluded.section AND intel_activity.detail=excluded.detail AND intel_activity.started>=?''',
+        (invite_id, visit, section, now, seconds, detail, now - 7200))
 
 
 def prune_activity(connection, now):

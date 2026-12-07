@@ -6,7 +6,7 @@ import Logo from "../../components/Logo.vue";
 import { locale } from "../../i18n/store";
 import { useTranslations } from "../../i18n/composables/useTranslations";
 
-type Activity = { section: string; visits: number; seconds: number; last: number };
+type Activity = { section: string; detail?: string; visits: number; seconds: number; last: number };
 type Invite = {
   id: string; label: string; kind: "single" | "permanent"; expires: number | null;
   used: number | null; revoked: number | null; name: string | null; contact: string | null;
@@ -27,6 +27,9 @@ const expires = ref(localValue(new Date(Date.now() + 7 * 86400000)));
 const authenticated = ref(false);
 const loading = ref(ownerPage);
 const busy = ref(false);
+const refreshing = ref(false);
+let activityTimer: number | undefined;
+let refreshSequence = 0;
 const error = ref("");
 const notice = ref("");
 const copyField = ref<HTMLInputElement>();
@@ -48,9 +51,10 @@ const t = computed(() => locale.value === "zh" ? {
   name: "姓名", contact: "联系方式（邮箱、微信或手机）", affiliation: "访问名义", company: "公司名称",
   personal: "个人", organization: "公司", registration: "首次登记",
   bound: "邀请已绑定其他浏览器。请使用原浏览器，或联系邀请人换发。",
-  privacy: "隐私说明", consent: "我同意登记这些信息，并记录我在情报引擎内的板块访问次数和停留时间。",
+  privacy: "隐私说明", consent: "我同意登记这些信息，并记录我在情报引擎内访问的板块、停留时间和打开的帖子。",
   device: "登记后绑定当前浏览器，有效期内可反复进入。", invalidProfile: "请检查姓名、联系方式和公司名称。",
   activity: "访问记录（近 90 天）", noActivity: "暂无访问记录。", visits: "次访问", time: "分钟可见停留",
+  refreshActivity: "刷新访问记录", opened: "次打开",
   last: "最近访问", edit: "调整有效期", save: "保存", changed: "有效期已更新。", noEdit: "该邀请已到期或撤销。",
   sections: { home: "情报总览", "ai-dynamics": "AI 资讯", industry: "产业动态", "policy-intel": "政策情报", papers: "前沿论文" },
 } : {
@@ -67,9 +71,10 @@ const t = computed(() => locale.value === "zh" ? {
   name: "Name", contact: "Contact (email, WeChat, or phone)", affiliation: "Visiting as", company: "Company name",
   personal: "Individual", organization: "Company", registration: "First-time registration",
   bound: "This invite is linked to another browser. Use that browser or ask your inviter for a replacement.",
-  privacy: "Privacy notice", consent: "I agree to provide these details and have my section visits and viewing time recorded.",
+  privacy: "Privacy notice", consent: "I agree to provide these details and have my section visits, viewing time, and opened posts recorded.",
   device: "Register to bind this browser. You can return until your access expires.", invalidProfile: "Check your name, contact details, and company.",
   activity: "Activity (last 90 days)", noActivity: "No visits recorded.", visits: "visits", time: "minutes visible",
+  refreshActivity: "Refresh activity", opened: "opens",
   last: "Last visit", edit: "Change expiry", save: "Save", changed: "Expiry updated.", noEdit: "The invite already expired or was revoked.",
   sections: { home: "Overview", "ai-dynamics": "AI news", industry: "Industry", "policy-intel": "Policy", papers: "Research papers" },
 });
@@ -102,7 +107,9 @@ async function request(route: string, body?: Record<string, string | boolean>) {
 }
 
 async function refresh() {
+  const sequence = ++refreshSequence;
   const response = await request("invites");
+  if (sequence !== refreshSequence) return;
   if (response.status === 401) {
     authenticated.value = false;
     invites.value = [];
@@ -110,9 +117,21 @@ async function refresh() {
     return;
   }
   if (!response.ok) throw new Error("list");
-  invites.value = (await response.json()).invites;
+  const data = await response.json();
+  if (sequence !== refreshSequence) return;
+  invites.value = data.invites;
   authenticated.value = true;
 }
+
+async function refreshActivity(showError = false) {
+  if (!authenticated.value || busy.value || refreshing.value || document.hidden) return;
+  refreshing.value = true;
+  try { await refresh(); }
+  catch { if (showError) error.value = t.value.unavailable; }
+  finally { refreshing.value = false; }
+}
+
+const resumeActivity = () => void refreshActivity();
 
 function resultMessage(status: number) {
   return status === 429 ? t.value.limited : t.value.unavailable;
@@ -217,11 +236,19 @@ onMounted(async () => {
     window.addEventListener("hashchange", readInviteLink);
     return;
   }
+  activityTimer = window.setInterval(resumeActivity, 15000);
+  document.addEventListener("visibilitychange", resumeActivity);
+  window.addEventListener("focus", resumeActivity);
   try { await refresh(); }
   catch { error.value = t.value.unavailable; }
   finally { loading.value = false; }
 });
-onUnmounted(() => window.removeEventListener("hashchange", readInviteLink));
+onUnmounted(() => {
+  window.removeEventListener("hashchange", readInviteLink);
+  document.removeEventListener("visibilitychange", resumeActivity);
+  window.removeEventListener("focus", resumeActivity);
+  window.clearInterval(activityTimer);
+});
 </script>
 
 <template>
@@ -266,7 +293,10 @@ onUnmounted(() => window.removeEventListener("hashchange", readInviteLink));
         <label class="code-line"><span>{{ t.codeOnly }}</span><input readonly :value="created.code" @focus="($event.target as HTMLInputElement).select()" /></label>
       </section>
       <section class="invites">
-        <h2>{{ t.list }}</h2>
+        <div class="invite-list-header">
+          <h2>{{ t.list }}</h2>
+          <Button variant="theme" type="button" :disabled="busy || refreshing" @click="refreshActivity(true)">{{ t.refreshActivity }}</Button>
+        </div>
         <p v-if="!invites.length">{{ t.empty }}</p>
         <ul v-else>
           <li v-for="invite in invites" :key="invite.id">
@@ -291,8 +321,10 @@ onUnmounted(() => window.removeEventListener("hashchange", readInviteLink));
               <p class="invite-meta">{{ invite.contact }}</p>
               <p v-if="!invite.activity.length" class="invite-meta">{{ t.noActivity }}</p>
               <ul v-else>
-                <li v-for="entry in invite.activity" :key="entry.section">
-                  {{ t.sections[entry.section as keyof typeof t.sections] }} · {{ entry.visits }} {{ t.visits }} · {{ (entry.seconds / 60).toFixed(1) }} {{ t.time }}
+                <li v-for="entry in invite.activity" :key="JSON.stringify([entry.section, entry.detail])">
+                  {{ t.sections[entry.section as keyof typeof t.sections] }} ·
+                  <template v-if="entry.detail">{{ entry.detail }} · {{ entry.visits }} {{ t.opened }}</template>
+                  <template v-else>{{ entry.visits }} {{ t.visits }} · {{ (entry.seconds / 60).toFixed(1) }} {{ t.time }}</template>
                   <span class="invite-meta">{{ t.last }} {{ dateLabel(entry.last) }}</span>
                 </li>
               </ul>
@@ -336,6 +368,7 @@ input[aria-invalid="true"] { border-color: #8a341f; }
 .invite-edit button { padding: .5rem .75rem; font-weight: 800; border-radius: 99px; background: var(--color-beige-500); }
 .error { color: #8a341f; }
 .share, .invites { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--color-grayscale-500); }
+.invite-list-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
 .share-line { display: flex; gap: .55rem; margin-block: .65rem; }
 .code-line { font-size: .9rem; }
 .invites li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem; padding-block: .75rem; border-bottom: 1px solid var(--color-grayscale-500); overflow-wrap: anywhere; }

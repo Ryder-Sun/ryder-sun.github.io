@@ -1,7 +1,14 @@
 (() => {
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
   const sections = new Set(["home", "ai-dynamics", "industry", "policy-intel", "papers"]);
   let current;
   let disabled = false;
+
+  function send(payload) {
+    return fetch("/api/intel/activity", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: payload, keepalive: true,
+    });
+  }
 
   function flush(final = false) {
     if (disabled || !current || current.started === null && current.elapsed === 0) return;
@@ -14,17 +21,15 @@
       view.sent = seconds;
       return;
     }
-    fetch("/api/intel/activity", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: payload, keepalive: true,
-    }).then(response => {
+    send(payload).then(response => {
       if (response.ok) view.sent = Math.max(view.sent, seconds);
       if (response.status === 401) disabled = true;
     }).catch(() => {});
   }
 
   function navigate() {
-    const hash = location.hash.slice(1);
-    const section = sections.has(hash) ? hash : "home";
+    const hashSection = location.hash.slice(1).split(/[/?]/, 1)[0];
+    const section = sections.has(hashSection) ? hashSection : "home";
     if (current?.section === section) return;
     flush(true);
     current = { id: crypto.randomUUID().replaceAll("-", ""), section, elapsed: 0, sent: -1,
@@ -39,6 +44,16 @@
   };
   window.addEventListener("popstate", navigate);
   window.addEventListener("hashchange", navigate);
+  document.addEventListener("click", event => {
+    if (disabled || !event.isTrusted || !(event.target instanceof Element)) return;
+    const card = event.target.closest('[data-intelligence-item], a[href^="#home/events/"], a[href^="#ai-dynamics/events/"]');
+    const section = card?.closest('[data-page]:not([hidden])')?.getAttribute('data-page');
+    const label = card?.querySelector('h3, h4') ?? card?.querySelector('p');
+    const detail = label?.textContent?.replace(/\s+/g, ' ').trim();
+    if (!sections.has(section) || !detail) return;
+    send(JSON.stringify({ visit: crypto.randomUUID().replaceAll('-', ''), section, seconds: 0,
+      detail: Array.from(detail).slice(0, 180).join('') })).catch(() => {});
+  });
   window.addEventListener("pagehide", () => flush(true));
   window.addEventListener("pageshow", event => {
     if (event.persisted) { current = undefined; navigate(); }

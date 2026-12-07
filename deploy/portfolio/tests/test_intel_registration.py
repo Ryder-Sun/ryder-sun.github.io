@@ -90,10 +90,15 @@ class RegistrationTest(unittest.TestCase):
         self.assertEqual(self.request('activity', visit)[0], 401)
         self.assertEqual(self.request('activity', visit, guest)[0], 202)
         self.assertEqual(self.request('activity', {**visit, 'seconds': 32}, guest)[0], 202)
+        detail = {'visit': secrets.token_hex(16), 'section': 'papers', 'seconds': 0, 'detail': 'Example post'}
+        self.assertEqual(self.request('activity', {**detail, 'seconds': 32}, guest)[0], 422)
+        self.assertEqual(self.request('activity', detail, guest)[0], 202)
+        self.assertEqual(self.request('activity', detail, guest)[0], 202)
         self.assertEqual(self.request('invites', cookies=guest)[0], 401)
         item = next(row for row in self.request('invites', cookies=self.owner)[2]['invites'] if row['id'] == invite['id'])
         self.assertEqual(item['name'], PROFILE['name'])
-        self.assertEqual((item['activity'][0]['visits'], item['activity'][0]['seconds']), (1, 32))
+        activity = {entry['detail']: (entry['visits'], entry['seconds']) for entry in item['activity']}
+        self.assertEqual(activity, {'': (1, 32), 'Example post': (1, 0)})
         expiry = datetime.now(timezone.utc) + timedelta(seconds=30)
         self.assertEqual(self.request('expiry', {'id': invite['id'], 'expires':expiry.isoformat()}, self.owner)[0], 200)
         with patch.object(intel_auth, 'time', return_value=expiry.timestamp()+1):

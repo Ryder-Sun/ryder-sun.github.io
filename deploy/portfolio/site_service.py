@@ -47,6 +47,9 @@ def init_db():
     with closing(connect()) as connection, connection:
         connection.execute('PRAGMA journal_mode=WAL')
         connection.executescript(SCHEMA + intel_invites.SCHEMA)
+        connection.execute('BEGIN IMMEDIATE')
+        if not any(row['name'] == 'detail' for row in connection.execute('PRAGMA table_info(intel_activity)')):
+            connection.execute("ALTER TABLE intel_activity ADD COLUMN detail TEXT NOT NULL DEFAULT ''")
 
 
 def valid_id(value):
