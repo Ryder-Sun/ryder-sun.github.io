@@ -34,6 +34,19 @@ npm run typecheck
 npm run build
 ```
 
+## 发布到个人域名
+
+在 Mac 上构建并上传完整的 `dist`，再通过服务器发布命令切换版本。
+
+```bash
+npm run build
+stage=$(ssh ryder-hk 'mktemp -d "$HOME/portfolio-upload.XXXXXXXX"')
+rsync -r dist/ "ryder-hk:$stage/"
+ssh ryder-hk "sudo /usr/local/sbin/ryder-publish-portfolio '$stage'"
+```
+
+发布命令先用 Nginx 的用户身份检查邀请页和管理页共用的入口及其 CSS、JS，检查通过后才切换版本。切换后会检查两个线上地址，失败时恢复上一版。
+
 ## 维护信息
 
 - Owner: Ryder Sun
