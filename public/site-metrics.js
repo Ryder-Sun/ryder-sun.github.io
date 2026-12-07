@@ -1,8 +1,14 @@
 (() => {
-  if (location.hostname !== "ryder-sun-ai.com" || navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
-  if (location.pathname === "/intel/" || location.pathname === "/intel/index.html") {
+  if (location.hostname !== "ryder-sun-ai.com") return;
+  const privateIntel = location.pathname === "/intel/" || location.pathname === "/intel/index.html";
+  const privacy = navigator.globalPrivacyControl ? "gpc" : navigator.doNotTrack === "1" ? "dnt" : "";
+  if (privateIntel) document.documentElement.dataset.intelActivity = privacy || "loading";
+  if (privacy) return;
+  if (privateIntel) {
     const tracking = document.createElement("script");
     tracking.src = "/intel-activity.js?v=2";
+    tracking.addEventListener("load", () => { document.documentElement.dataset.intelActivity = "loaded"; });
+    tracking.addEventListener("error", () => { document.documentElement.dataset.intelActivity = "load-error"; });
     document.head.append(tracking);
   }
   const allowed = new Set(["/", "/resources", "/business", "/intel", "/intel-preview", "/project/meldwork", "/project/intelligence-engine", "/legal", "/privacy"]);
