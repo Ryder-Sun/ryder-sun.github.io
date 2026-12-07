@@ -1,8 +1,0 @@
-[Unit]
-Description=Refresh the public intelligence preview after a new edition arrives
-
-[Path]
-PathChanged=/srv/intelligence-external/data
-
-[Install]
-WantedBy=multi-user.target

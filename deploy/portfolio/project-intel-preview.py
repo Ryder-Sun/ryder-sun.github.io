@@ -1,4 +1,5 @@
 """Publish only approved public source excerpts and aggregate paper matrices."""
+import fcntl
 import json
 import os
 import re
@@ -111,8 +112,13 @@ def project(edition):
 
 
 def publish():
-    edition = DATA.resolve(strict=True)
-    output = json.dumps(project(edition), separators=(',', ':'), ensure_ascii=False)
+    with (DATA.parent / '.publish.lock').open('rb') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return  # The timer retries after the publisher finishes.
+        edition = DATA.resolve(strict=True)
+        output = json.dumps(project(edition), separators=(',', ':'), ensure_ascii=False)
     if DESTINATION.exists() and DESTINATION.read_text() == output:
         return
     fd, name = tempfile.mkstemp(dir=DESTINATION.parent, prefix='.preview.')

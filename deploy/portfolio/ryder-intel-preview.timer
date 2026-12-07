@@ -3,7 +3,8 @@ Description=Reconcile the public intelligence preview
 
 [Timer]
 OnBootSec=2min
-OnUnitActiveSec=1min
+OnUnitInactiveSec=1min
+AccuracySec=5s
 
 [Install]
 WantedBy=timers.target
