@@ -43,6 +43,41 @@ def digest(secret):
     return hashlib.sha256(secret.encode('ascii')).hexdigest()
 
 
+def password_digest(password, salt):
+    return hashlib.scrypt(password.encode(), salt=salt, n=2**15, r=8, p=1,
+                          maxmem=64 * 1024 * 1024, dklen=32).hex()
+
+
+def owner_invite(connection, body):
+    row = connection.execute("SELECT * FROM intel_invite WHERE kind='owner' AND revoked IS NULL").fetchone()
+    if not row:
+        return None
+    stored = row['digest']
+    if stored.startswith('scrypt$'):
+        password = body.get('password')
+        if not isinstance(password, str) or not 1 <= len(password) <= 128:
+            return None
+        _, salt, expected = stored.split('$')
+        return row if secrets.compare_digest(password_digest(password, bytes.fromhex(salt)), expected) else None
+    # An existing installation uses its bootstrap code until the first password is set.
+    code = body.get('password', body.get('code'))
+    return row if isinstance(code, str) and CODE.fullmatch(code) and secrets.compare_digest(digest(code), stored) else None
+
+
+def set_owner_password(connect, password):
+    if not 12 <= len(password) <= 128 or not password.isprintable() or not password.strip():
+        raise ValueError('Use a password of 12 to 128 printable characters.')
+    salt = secrets.token_bytes(16)
+    stored = f'scrypt${salt.hex()}${password_digest(password, salt)}'
+    with connect() as connection:
+        connection.execute('BEGIN IMMEDIATE')
+        result = connection.execute("UPDATE intel_invite SET digest=? WHERE kind='owner' AND revoked IS NULL", (stored,))
+        if result.rowcount != 1:
+            raise ValueError('Expected one active admin record.')
+        connection.execute("DELETE FROM intel_session WHERE invite_id IN (SELECT id FROM intel_invite WHERE kind='owner')")
+        connection.commit()
+
+
 def create(connection, label, kind, expires, now, code):
     invite_id = secrets.token_hex(12)
     connection.execute(
@@ -89,11 +124,20 @@ def access_cookie(name, token, duration):
 
 
 def redeem(connection, body, owner, now, environ):
-    code = body.get('code')
-    if not isinstance(code, str) or not CODE.fullmatch(code):
-        return 'invalid_code', []
+    if owner:
+        # Run the expensive hash outside SQLite's write lock.
+        verified = owner_invite(connection, body)
+        if not verified:
+            return 'invalid_code', []
+        credential_digest = verified['digest']
+    else:
+        code = body.get('code')
+        if not isinstance(code, str) or not CODE.fullmatch(code):
+            return 'invalid_code', []
+        credential_digest = digest(code)
+    connection.execute('BEGIN IMMEDIATE')
     row = connection.execute('''SELECT * FROM intel_invite WHERE digest=? AND revoked IS NULL
-        AND (expires IS NULL OR expires>?)''', (digest(code), now)).fetchone()
+        AND (expires IS NULL OR expires>?)''', (credential_digest, now)).fetchone()
     if not row or (row['kind'] == 'owner') != owner:
         return 'invalid_code', []
     cookies = []
@@ -214,7 +258,6 @@ def application(environ, start, connect, response, origin):
             if environ.get('HTTP_ORIGIN') != origin or environ.get('HTTP_SEC_FETCH_SITE') not in (None, '', 'same-origin'):
                 return send('403 Forbidden', {'error': 'origin'})
             body = parse_body(environ)
-            connection.execute('BEGIN IMMEDIATE')
             if path in ('/api/intel/redeem', '/api/intel/owner'):
                 owner = path.endswith('/owner')
                 error, cookies = redeem(connection, body, owner, now, environ)
@@ -223,6 +266,7 @@ def application(environ, start, connect, response, origin):
                     return send(status.get(error, '401 Unauthorized'), {'error': error})
                 connection.commit()
                 return send('200 OK', {}, cookies)
+            connection.execute('BEGIN IMMEDIATE')
             if path == '/api/intel/activity':
                 visitor = active_session(connection, environ, COOKIE, now)
                 if not visitor:

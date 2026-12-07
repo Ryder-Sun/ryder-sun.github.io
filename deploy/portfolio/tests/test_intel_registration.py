@@ -52,6 +52,20 @@ class RegistrationTest(unittest.TestCase):
         self.assertEqual(status, 201)
         return data
 
+    def test_owner_password_replaces_code_and_ends_only_owner_sessions(self):
+        invite = self.create()
+        guest = self.cookies(self.request('redeem', {'code': invite['code'], **PROFILE}))
+        password = 'Mixed Case ' + secrets.token_hex(12)
+        intel_invites.set_owner_password(site_service.invite_connection, password)
+        self.assertEqual(self.request('invites', cookies=self.owner)[0], 401)
+        self.assertEqual(self.request('', cookies=guest, auth=True)[0], 204)
+        self.assertEqual(self.request('owner', {'code': self.codes['owner']})[0], 401)
+        self.assertEqual(self.request('owner', {'password': self.codes['owner']})[0], 401)
+        self.assertEqual(self.request('owner', {'password': password.lower()})[0], 401)
+        self.assertEqual(self.request('redeem', {'code': password})[0], 401)
+        owner = self.cookies(self.request('owner', {'password': password}))
+        self.assertEqual(self.request('invites', cookies=owner)[0], 200)
+
     def test_once_bound_can_return_and_other_browsers_cannot(self):
         data = self.create()
         self.assertEqual(self.request('redeem', {'code': data['code']})[0], 409)

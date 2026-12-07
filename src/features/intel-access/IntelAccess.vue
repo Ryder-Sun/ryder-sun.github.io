@@ -37,8 +37,8 @@ const created = ref<{ code: string; link: string }>();
 const copyState = ref(false);
 const t = computed(() => locale.value === "zh" ? {
   home: "返回主页", preview: "公开情报", login: "情报引擎", manage: "邀请管理",
-  description: "输入邀请码，查看完整情报。", code: "邀请码", ownerCode: "管理码", enter: "进入情报引擎", manageEnter: "进入管理",
-  logging: "正在验证…", loading: "正在读取邀请…", badCode: "邀请码无效、已用过或已失效。", badOwner: "管理码无效。",
+  description: "输入邀请码，查看完整情报。", code: "邀请码", ownerPassword: "管理密码", enter: "进入情报引擎", manageEnter: "进入管理",
+  logging: "正在验证…", loading: "正在读取邀请…", badCode: "邀请码无效、已用过或已失效。", badOwner: "管理密码不正确。",
   limited: "操作过于频繁，请稍后重试。", unavailable: "连接暂时不可用，请重试。",
   label: "受邀人备注", expires: "访问截止时间", create: "生成专属邀请", new: "分享这条邀请",
   copy: "复制链接", copied: "已复制", manual: "请选择并复制链接。", codeOnly: "邀请码",
@@ -55,9 +55,9 @@ const t = computed(() => locale.value === "zh" ? {
   sections: { home: "情报总览", "ai-dynamics": "AI 资讯", industry: "产业动态", "policy-intel": "政策情报", papers: "前沿论文" },
 } : {
   home: "Home", preview: "Public preview", login: "Intelligence Engine", manage: "Manage invites",
-  description: "Enter your invite code to open the full intelligence site.", code: "Invite code", ownerCode: "Admin code",
+  description: "Enter your invite code to open the full intelligence site.", code: "Invite code", ownerPassword: "Admin password",
   enter: "Open Intelligence Engine", manageEnter: "Continue", logging: "Checking…", loading: "Loading invites…",
-  badCode: "This invite code is invalid, already used, or expired.", badOwner: "This admin code is invalid.",
+  badCode: "This invite code is invalid, already used, or expired.", badOwner: "The admin password is incorrect.",
   limited: "Too many attempts. Try again shortly.", unavailable: "Couldn’t connect. Try again.",
   label: "Recipient note", expires: "Access expires", create: "Create an invite", new: "Share this invitation",
   copy: "Copy link", copied: "Copied", manual: "Select and copy the link.", codeOnly: "Invite code",
@@ -123,7 +123,7 @@ async function signIn() {
   error.value = "";
   busy.value = true;
   try {
-    const payload: Record<string, string | boolean> = { code: code.value.trim().toLowerCase() };
+    const payload: Record<string, string | boolean> = ownerPage ? { password: code.value } : { code: code.value.trim().toLowerCase() };
     if (!ownerPage && registration.value) Object.assign(payload, {
       name: name.value, contact: contact.value, affiliation: affiliation.value,
       company: company.value, consent: consent.value,
@@ -235,9 +235,9 @@ onUnmounted(() => window.removeEventListener("hashchange", readInviteLink));
     <p v-if="loading" role="status" class="intro">{{ t.loading }}</p>
     <form v-else-if="!authenticated" class="access-form" @submit.prevent="signIn">
       <label>
-        <span>{{ ownerPage ? t.ownerCode : t.code }}</span>
-        <input ref="codeField" v-model="code" type="password" autocomplete="off" autocapitalize="off"
-          spellcheck="false" required maxlength="64" :aria-invalid="!!error" :aria-describedby="error ? 'access-error' : undefined"
+        <span>{{ ownerPage ? t.ownerPassword : t.code }}</span>
+        <input ref="codeField" v-model="code" type="password" :autocomplete="ownerPage ? 'current-password' : 'off'" autocapitalize="off"
+          spellcheck="false" required :maxlength="ownerPage ? 128 : 64" :aria-invalid="!!error" :aria-describedby="error ? 'access-error' : undefined"
           @input="registration = false" />
       </label>
       <fieldset v-if="registration" class="registration">

@@ -1,4 +1,5 @@
 import argparse
+import getpass
 import json
 import os
 import re
@@ -156,7 +157,7 @@ def application(environ, start_response):
 
 def main():
     parser = argparse.ArgumentParser(description='Ryder website data, read over SSH')
-    parser.add_argument('command', choices=['init', 'prune', 'report', 'inquiries', 'seed-intel'])
+    parser.add_argument('command', choices=['init', 'prune', 'report', 'inquiries', 'seed-intel', 'set-intel-owner-password'])
     parser.add_argument('--days', type=int, choices=range(1, 181), metavar='1-180', default=7)
     args = parser.parse_args()
     if args.command == 'init':
@@ -164,6 +165,10 @@ def main():
         return
     if args.command == 'seed-intel':
         intel_invites.seed(invite_connection, sys.stdin)
+        return
+    if args.command == 'set-intel-owner-password':
+        password = getpass.getpass() if sys.stdin.isatty() else sys.stdin.readline().removesuffix('\n')
+        intel_invites.set_owner_password(invite_connection, password)
         return
     now = datetime.now(TZ)
     cutoff = (now.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=args.days - 1)).isoformat()
