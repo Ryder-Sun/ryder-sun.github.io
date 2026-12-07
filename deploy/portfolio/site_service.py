@@ -108,6 +108,7 @@ def invite_connection():
 
 
 def prune(connection, now):
+    intel_invites.prune_activity(connection, int(now.timestamp()))
     connection.execute('DELETE FROM intel_session WHERE expires <= ?', (int(now.timestamp()),))
     connection.execute('DELETE FROM page_view WHERE started < ?', ((now - timedelta(days=30)).isoformat(),))
     connection.execute('DELETE FROM inquiry WHERE created < ?', ((now - timedelta(days=180)).isoformat(),))
@@ -122,7 +123,8 @@ def response(start, status, payload, extra=()):
 
 def application(environ, start_response):
     path = environ.get('PATH_INFO', '')
-    if path in ('/_intel_auth', '/api/intel/redeem', '/api/intel/owner', '/api/intel/invites', '/api/intel/revoke'):
+    if path in ('/_intel_auth', '/api/intel/redeem', '/api/intel/owner', '/api/intel/invites', '/api/intel/revoke',
+                '/api/intel/expiry', '/api/intel/activity'):
         return intel_invites.application(environ, start_response, invite_connection, response, ORIGIN)
     if path not in ('/api/site/contact', '/api/site/metrics'):
         return response(start_response, '404 Not Found', {'error': 'not_found'})

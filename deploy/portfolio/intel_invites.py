@@ -17,10 +17,25 @@ CREATE TABLE IF NOT EXISTS intel_session (
   digest TEXT PRIMARY KEY, invite_id TEXT NOT NULL REFERENCES intel_invite(id),
   expires INTEGER NOT NULL
 );
+CREATE INDEX IF NOT EXISTS intel_session_invite ON intel_session(invite_id);
+CREATE TABLE IF NOT EXISTS intel_registration (
+  invite_id TEXT PRIMARY KEY REFERENCES intel_invite(id),
+  device_digest TEXT NOT NULL, name TEXT NOT NULL, contact TEXT NOT NULL,
+  affiliation TEXT NOT NULL, company TEXT NOT NULL, registered INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS intel_activity (
+  invite_id TEXT NOT NULL REFERENCES intel_invite(id), visit TEXT NOT NULL,
+  section TEXT NOT NULL, started INTEGER NOT NULL, seconds INTEGER NOT NULL,
+  PRIMARY KEY (invite_id, visit)
+);
+CREATE INDEX IF NOT EXISTS intel_activity_started ON intel_activity(started);
 '''
 CODE = re.compile(r'[a-f0-9]{48}')
 COOKIE = '__Host-ryder-intel'
 OWNER_COOKIE = '__Host-ryder-intel-owner'
+DEVICE_COOKIE = '__Host-ryder-intel-device'
+SECTIONS = {'home', 'ai-dynamics', 'industry', 'policy-intel', 'papers'}
+RETENTION = 90 * 86400
 MAX_DAYS = 365
 
 
@@ -45,30 +60,77 @@ def cookie_token(environ, name):
     return item.value if item and CODE.fullmatch(item.value) else None
 
 
-def active_session(connection, environ, name, now):
+def active_session(connection, environ, name, now, *, legacy=False):
     token = cookie_token(environ, name)
     if not token:
         return None
-    return connection.execute('''SELECT i.kind FROM intel_session s JOIN intel_invite i ON i.id=s.invite_id
-        WHERE s.digest=? AND s.expires>? AND i.revoked IS NULL AND (i.expires IS NULL OR i.expires>?)''',
-        (digest(token), now, now)).fetchone()
+    device = cookie_token(environ, DEVICE_COOKIE)
+    return connection.execute('''SELECT i.kind, i.id FROM intel_session s JOIN intel_invite i ON i.id=s.invite_id
+        LEFT JOIN intel_registration r ON r.invite_id=i.id
+        WHERE s.digest=? AND s.expires>? AND i.revoked IS NULL AND (i.expires IS NULL OR i.expires>?)
+          AND ((? AND i.kind='owner') OR (NOT ? AND i.kind!='owner' AND
+               (r.device_digest=? OR (? AND r.invite_id IS NULL))))''',
+        (digest(token), now, now, name == OWNER_COOKIE, name == OWNER_COOKIE,
+         digest(device) if device else '', legacy)).fetchone()
 
 
-def redeem(connection, body, owner, now):
+def profile_field(body, name, maximum, minimum=1):
+    value = body.get(name)
+    if not isinstance(value, str):
+        raise ValueError(name)
+    value = value.strip()
+    if not minimum <= len(value) <= maximum or (value and not value.isprintable()):
+        raise ValueError(name)
+    return value
+
+
+def access_cookie(name, token, duration):
+    return f'{name}={token}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age={duration}'
+
+
+def redeem(connection, body, owner, now, environ):
     code = body.get('code')
     if not isinstance(code, str) or not CODE.fullmatch(code):
-        return None
+        return 'invalid_code', []
     row = connection.execute('''SELECT * FROM intel_invite WHERE digest=? AND revoked IS NULL
         AND (expires IS NULL OR expires>?)''', (digest(code), now)).fetchone()
-    if not row or (row['kind'] == 'owner') != owner or (row['kind'] == 'single' and row['used'] is not None):
-        return None
+    if not row or (row['kind'] == 'owner') != owner:
+        return 'invalid_code', []
+    cookies = []
+    if not owner:
+        device = cookie_token(environ, DEVICE_COOKIE)
+        registration = connection.execute('SELECT device_digest FROM intel_registration WHERE invite_id=?',
+                                          (row['id'],)).fetchone()
+        if registration:
+            if not device or digest(device) != registration['device_digest']:
+                return 'device_mismatch', []
+        else:
+            if row['kind'] == 'single' and row['used'] is not None:
+                previous = active_session(connection, environ, COOKIE, now, legacy=True)
+                if not previous or previous['id'] != row['id']:
+                    return 'device_mismatch', []
+            if body.get('consent') is not True:
+                return 'registration_required', []
+            name = profile_field(body, 'name', 80)
+            contact = profile_field(body, 'contact', 160, 3)
+            affiliation = profile_field(body, 'affiliation', 10)
+            if affiliation not in ('personal', 'company'):
+                raise ValueError('affiliation')
+            company = profile_field(body, 'company', 120) if affiliation == 'company' else ''
+            device = device or secrets.token_hex(24)
+            connection.execute('INSERT INTO intel_registration VALUES (?,?,?,?,?,?,?)',
+                               (row['id'], digest(device), name, contact, affiliation, company, now))
+        cookies.append(('Set-Cookie', access_cookie(DEVICE_COOKIE, device, MAX_DAYS * 86400)))
     if row['used'] is None:
         connection.execute('UPDATE intel_invite SET used=? WHERE id=?', (now, row['id']))
-    duration = 12 * 3600 if owner else (row['expires'] - now if row['expires'] else 30 * 86400)
+    duration = 12 * 3600 if owner else MAX_DAYS * 86400
     token = secrets.token_hex(24)
+    # A renewed session replaces the previous one for this invitation.
+    if not owner:
+        connection.execute('DELETE FROM intel_session WHERE invite_id=?', (row['id'],))
     connection.execute('INSERT INTO intel_session VALUES (?,?,?)', (digest(token), row['id'], now + duration))
-    name = OWNER_COOKIE if owner else COOKIE
-    return f'{name}={token}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age={duration}'
+    cookies.append(('Set-Cookie', access_cookie(OWNER_COOKIE if owner else COOKIE, token, duration)))
+    return None, cookies
 
 
 def parse_body(environ):
@@ -97,9 +159,36 @@ def expires_at(body, now):
 
 
 def list_invites(connection, now):
-    return [dict(row) for row in connection.execute('''SELECT id,label,kind,created,expires,used,revoked
-        FROM intel_invite WHERE kind!='owner' AND (expires IS NULL OR expires>? OR created>?)
-        ORDER BY CASE WHEN kind='permanent' THEN 0 ELSE 1 END, created DESC, id''', (now, now - 30 * 86400))]
+    invites = {row['id']: dict(row, activity=[]) for row in connection.execute('''SELECT i.id,i.label,i.kind,i.created,
+        i.expires,i.used,i.revoked,r.name,r.contact,r.affiliation,r.company FROM intel_invite i
+        LEFT JOIN intel_registration r ON r.invite_id=i.id WHERE i.kind!='owner'
+          AND (i.expires IS NULL OR i.expires>? OR i.created>?)
+        ORDER BY CASE WHEN i.kind='permanent' THEN 0 ELSE 1 END, i.created DESC, i.id''', (now, now - 30 * 86400))}
+    for row in connection.execute('''SELECT invite_id,section,COUNT(*) AS visits,
+        SUM(seconds) AS seconds,MAX(started) AS last FROM intel_activity WHERE started>=?
+        GROUP BY invite_id,section ORDER BY last DESC''', (now - RETENTION,)):
+        if row['invite_id'] in invites:
+            invites[row['invite_id']]['activity'].append({key: row[key] for key in ('section', 'visits', 'seconds', 'last')})
+    return list(invites.values())
+
+
+def record_activity(connection, invite_id, body, now):
+    visit, section, seconds = (body.get(key) for key in ('visit', 'section', 'seconds'))
+    if (not isinstance(visit, str) or not re.fullmatch(r'[a-f0-9]{32}', visit)
+            or not isinstance(section, str) or section not in SECTIONS
+            or type(seconds) is not int or not 0 <= seconds <= 3600):
+        raise ValueError('activity')
+    connection.execute('''INSERT INTO intel_activity VALUES (?,?,?,?,?)
+        ON CONFLICT(invite_id,visit) DO UPDATE SET seconds=max(intel_activity.seconds,excluded.seconds)
+        WHERE intel_activity.section=excluded.section AND intel_activity.started>=?''',
+        (invite_id, visit, section, now, seconds, now - 7200))
+
+
+def prune_activity(connection, now):
+    cutoff = now - RETENTION
+    connection.execute('DELETE FROM intel_activity WHERE started < ?', (cutoff,))
+    connection.execute('''DELETE FROM intel_registration WHERE invite_id IN (
+        SELECT id FROM intel_invite WHERE expires<? OR revoked<?)''', (cutoff, cutoff))
 
 
 def application(environ, start, connect, response, origin):
@@ -128,11 +217,19 @@ def application(environ, start, connect, response, origin):
             connection.execute('BEGIN IMMEDIATE')
             if path in ('/api/intel/redeem', '/api/intel/owner'):
                 owner = path.endswith('/owner')
-                cookie = redeem(connection, body, owner, now)
-                if not cookie:
-                    return send('401 Unauthorized', {'error': 'invalid_code'})
+                error, cookies = redeem(connection, body, owner, now, environ)
+                if error:
+                    status = {'registration_required': '409 Conflict', 'device_mismatch': '403 Forbidden'}
+                    return send(status.get(error, '401 Unauthorized'), {'error': error})
                 connection.commit()
-                return send('200 OK', {}, [('Set-Cookie', cookie)])
+                return send('200 OK', {}, cookies)
+            if path == '/api/intel/activity':
+                visitor = active_session(connection, environ, COOKIE, now)
+                if not visitor:
+                    return send('401 Unauthorized', {'error': 'visitor_required'})
+                record_activity(connection, visitor['id'], body, now)
+                connection.commit()
+                return send('202 Accepted', {})
             if not active_session(connection, environ, OWNER_COOKIE, now):
                 return send('401 Unauthorized', {'error': 'owner_required'})
             if path == '/api/intel/invites':
@@ -144,6 +241,17 @@ def application(environ, start, connect, response, origin):
                 invite_id = create(connection, label.strip(), 'single', expires, now, code)
                 connection.commit()
                 return send('201 Created', {'id': invite_id, 'code': code})
+            if path == '/api/intel/expiry':
+                invite_id = body.get('id')
+                if not isinstance(invite_id, str) or not re.fullmatch(r'[a-f0-9]{24}', invite_id):
+                    raise ValueError('id')
+                expires = expires_at(body, now)
+                result = connection.execute('''UPDATE intel_invite SET expires=?
+                    WHERE id=? AND kind='single' AND revoked IS NULL AND expires>?''', (expires, invite_id, now))
+                if result.rowcount != 1:
+                    return send('409 Conflict', {'error': 'invite_expired'})
+                connection.commit()
+                return send('200 OK', {})
             if path == '/api/intel/revoke':
                 invite_id = body.get('id')
                 if not isinstance(invite_id, str) or not re.fullmatch(r'[a-f0-9]{24}', invite_id):

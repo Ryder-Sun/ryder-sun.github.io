@@ -1,14 +1,27 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
 import Button from "../../components/Button.vue";
 import LangSwitch from "../../components/LangSwitch.vue";
 import Logo from "../../components/Logo.vue";
 import { locale } from "../../i18n/store";
 import { useTranslations } from "../../i18n/composables/useTranslations";
 
-type Invite = { id: string; label: string; kind: "single" | "permanent"; expires: number | null; used: number | null; revoked: number | null };
+type Activity = { section: string; visits: number; seconds: number; last: number };
+type Invite = {
+  id: string; label: string; kind: "single" | "permanent"; expires: number | null;
+  used: number | null; revoked: number | null; name: string | null; contact: string | null;
+  affiliation: "personal" | "company" | null; company: string | null; activity: Activity[];
+};
 const ownerPage = location.pathname === "/intel-invites";
 const code = ref("");
+const registration = ref(false);
+const name = ref("");
+const contact = ref("");
+const affiliation = ref<"personal" | "company">("personal");
+const company = ref("");
+const consent = ref(false);
+const editing = ref("");
+const editExpiry = ref("");
 const label = ref("");
 const expires = ref(localValue(new Date(Date.now() + 7 * 86400000)));
 const authenticated = ref(false);
@@ -27,22 +40,38 @@ const t = computed(() => locale.value === "zh" ? {
   description: "输入邀请码，查看完整情报。", code: "邀请码", ownerCode: "管理码", enter: "进入情报引擎", manageEnter: "进入管理",
   logging: "正在验证…", loading: "正在读取邀请…", badCode: "邀请码无效、已用过或已失效。", badOwner: "管理码无效。",
   limited: "操作过于频繁，请稍后重试。", unavailable: "连接暂时不可用，请重试。",
-  label: "受邀人备注", expires: "访问截止时间", create: "生成一次性邀请", new: "分享这条邀请",
+  label: "受邀人备注", expires: "访问截止时间", create: "生成专属邀请", new: "分享这条邀请",
   copy: "复制链接", copied: "已复制", manual: "请选择并复制链接。", codeOnly: "邀请码",
   list: "已发出的邀请", empty: "还没有邀请。", unused: "未使用", active: "已兑换", revoked: "已撤销",
   expired: "已到期", permanent: "永久有效", revoke: "撤销", confirm: "确认撤销", cancel: "取消",
   revokeDone: "已撤销，已登录的访客也将失去访问权限。", invalidForm: "填写备注并选择未来一年内的截止时间。",
+  name: "姓名", contact: "联系方式（邮箱、微信或手机）", affiliation: "访问名义", company: "公司名称",
+  personal: "个人", organization: "公司", registration: "首次登记",
+  bound: "邀请已绑定其他浏览器。请使用原浏览器，或联系邀请人换发。",
+  privacy: "隐私说明", consent: "我同意登记这些信息，并记录我在情报引擎内的板块访问次数和停留时间。",
+  device: "登记后绑定当前浏览器，有效期内可反复进入。", invalidProfile: "请检查姓名、联系方式和公司名称。",
+  activity: "访问记录（近 90 天）", noActivity: "暂无访问记录。", visits: "次访问", time: "分钟可见停留",
+  last: "最近访问", edit: "调整有效期", save: "保存", changed: "有效期已更新。", noEdit: "该邀请已到期或撤销。",
+  sections: { home: "情报总览", "ai-dynamics": "AI 资讯", industry: "产业动态", "policy-intel": "政策情报", papers: "前沿论文" },
 } : {
   home: "Home", preview: "Public preview", login: "Intelligence Engine", manage: "Manage invites",
   description: "Enter your invite code to open the full intelligence site.", code: "Invite code", ownerCode: "Admin code",
   enter: "Open Intelligence Engine", manageEnter: "Continue", logging: "Checking…", loading: "Loading invites…",
   badCode: "This invite code is invalid, already used, or expired.", badOwner: "This admin code is invalid.",
   limited: "Too many attempts. Try again shortly.", unavailable: "Couldn’t connect. Try again.",
-  label: "Recipient note", expires: "Access expires", create: "Create one-time invite", new: "Share this invitation",
+  label: "Recipient note", expires: "Access expires", create: "Create an invite", new: "Share this invitation",
   copy: "Copy link", copied: "Copied", manual: "Select and copy the link.", codeOnly: "Invite code",
   list: "Invitations", empty: "No invitations yet.", unused: "Unused", active: "Redeemed", revoked: "Revoked",
   expired: "Expired", permanent: "No expiry", revoke: "Revoke", confirm: "Confirm revoke", cancel: "Cancel",
   revokeDone: "Invitation revoked, including any active sessions.", invalidForm: "Enter a note and an expiry within the next year.",
+  name: "Name", contact: "Contact (email, WeChat, or phone)", affiliation: "Visiting as", company: "Company name",
+  personal: "Individual", organization: "Company", registration: "First-time registration",
+  bound: "This invite is linked to another browser. Use that browser or ask your inviter for a replacement.",
+  privacy: "Privacy notice", consent: "I agree to provide these details and have my section visits and viewing time recorded.",
+  device: "Register to bind this browser. You can return until your access expires.", invalidProfile: "Check your name, contact details, and company.",
+  activity: "Activity (last 90 days)", noActivity: "No visits recorded.", visits: "visits", time: "minutes visible",
+  last: "Last visit", edit: "Change expiry", save: "Save", changed: "Expiry updated.", noEdit: "The invite already expired or was revoked.",
+  sections: { home: "Overview", "ai-dynamics": "AI news", industry: "Industry", "policy-intel": "Policy", papers: "Research papers" },
 });
 
 useTranslations();
@@ -63,7 +92,7 @@ function dateLabel(timestamp: number) {
   }).format(timestamp * 1000);
 }
 
-async function request(route: string, body?: Record<string, string>) {
+async function request(route: string, body?: Record<string, string | boolean>) {
   return fetch(`/api/intel/${route}`, {
     method: body ? "POST" : "GET", cache: "no-store",
     headers: body ? { "Content-Type": "application/json" } : undefined,
@@ -94,38 +123,52 @@ async function signIn() {
   error.value = "";
   busy.value = true;
   try {
-    const response = await request(ownerPage ? "owner" : "redeem", { code: code.value.trim().toLowerCase() });
+    const payload: Record<string, string | boolean> = { code: code.value.trim().toLowerCase() };
+    if (!ownerPage && registration.value) Object.assign(payload, {
+      name: name.value, contact: contact.value, affiliation: affiliation.value,
+      company: company.value, consent: consent.value,
+    });
+    const response = await request(ownerPage ? "owner" : "redeem", payload);
     if (response.ok) {
       code.value = "";
       if (ownerPage) await refresh();
       else location.replace("/intel/");
     } else {
-      error.value = response.status === 401 ? (ownerPage ? t.value.badOwner : t.value.badCode) : resultMessage(response.status);
+      if (!ownerPage && response.status === 409) {
+        registration.value = true;
+        await nextTick();
+        document.getElementById("invite-name")?.focus();
+        return;
+      }
+      error.value = response.status === 401 ? (ownerPage ? t.value.badOwner : t.value.badCode)
+        : !ownerPage && response.status === 403 ? t.value.bound
+        : response.status === 422 ? t.value.invalidProfile : resultMessage(response.status);
       await nextTick();
-      codeField.value?.focus();
+      if (!registration.value) codeField.value?.focus();
     }
   } catch { error.value = t.value.unavailable; }
   finally { busy.value = false; }
 }
 
-async function manage(action: "invites" | "revoke", id = "") {
+async function manage(action: "invites" | "revoke" | "expiry", id = "") {
   if (busy.value) return;
   error.value = "";
   notice.value = "";
-  const date = new Date(expires.value);
-  if (action === "invites" && (!label.value.trim() || !Number.isFinite(date.getTime()) || date <= new Date())) {
+  const date = new Date(action === "expiry" ? editExpiry.value : expires.value);
+  if (action !== "revoke" && ((action === "invites" && !label.value.trim()) || !Number.isFinite(date.getTime()) || date <= new Date())) {
     error.value = t.value.invalidForm;
     return;
   }
   busy.value = true;
   try {
-    const response = await request(action, action === "invites" ? { label: label.value, expires: date.toISOString() } : { id });
+    const response = await request(action, action === "invites" ? { label: label.value, expires: date.toISOString() }
+      : action === "expiry" ? { id, expires: date.toISOString() } : { id });
     if (response.status === 401) {
       await refresh();
       return;
     }
     if (!response.ok) {
-      error.value = response.status === 422 ? t.value.invalidForm : resultMessage(response.status);
+      error.value = response.status === 422 ? t.value.invalidForm : response.status === 409 ? t.value.noEdit : resultMessage(response.status);
       return;
     }
     if (action === "invites") {
@@ -133,6 +176,9 @@ async function manage(action: "invites" | "revoke", id = "") {
       created.value = { code: data.code, link: `${location.origin}/intel-access#${data.code}` };
       copyState.value = false;
       label.value = "";
+    } else if (action === "expiry") {
+      editing.value = "";
+      notice.value = t.value.changed;
     } else {
       pending.value = "";
       created.value = undefined;
@@ -154,19 +200,28 @@ async function copyLink() {
   }
 }
 
+function readInviteLink() {
+  const fragment = location.hash.slice(1);
+  if (!fragment) return;
+  history.replaceState(null, "", location.pathname);
+  if (/^[a-f0-9]{48}$/i.test(fragment)) {
+    code.value = fragment;
+    registration.value = false;
+    error.value = "";
+  }
+}
+
 onMounted(async () => {
   if (!ownerPage) {
-    const fragment = location.hash.slice(1);
-    if (fragment) {
-      history.replaceState(null, "", location.pathname);
-      if (/^[a-f0-9]{48}$/i.test(fragment)) code.value = fragment;
-    }
+    readInviteLink();
+    window.addEventListener("hashchange", readInviteLink);
     return;
   }
   try { await refresh(); }
   catch { error.value = t.value.unavailable; }
   finally { loading.value = false; }
 });
+onUnmounted(() => window.removeEventListener("hashchange", readInviteLink));
 </script>
 
 <template>
@@ -182,8 +237,18 @@ onMounted(async () => {
       <label>
         <span>{{ ownerPage ? t.ownerCode : t.code }}</span>
         <input ref="codeField" v-model="code" type="password" autocomplete="off" autocapitalize="off"
-          spellcheck="false" required maxlength="64" :aria-invalid="!!error" :aria-describedby="error ? 'access-error' : undefined" />
+          spellcheck="false" required maxlength="64" :aria-invalid="!!error" :aria-describedby="error ? 'access-error' : undefined"
+          @input="registration = false" />
       </label>
+      <fieldset v-if="registration" class="registration">
+        <legend>{{ t.registration }}</legend>
+        <p class="invite-meta">{{ t.device }}</p>
+        <label><span>{{ t.name }}</span><input id="invite-name" v-model.trim="name" autocomplete="name" maxlength="80" required /></label>
+        <label><span>{{ t.contact }}</span><input v-model.trim="contact" minlength="3" maxlength="160" required /></label>
+        <label><span>{{ t.affiliation }}</span><select v-model="affiliation"><option value="personal">{{ t.personal }}</option><option value="company">{{ t.organization }}</option></select></label>
+        <label v-if="affiliation === 'company'"><span>{{ t.company }}</span><input v-model.trim="company" autocomplete="organization" maxlength="120" required /></label>
+        <label class="registration-consent"><input v-model="consent" type="checkbox" required /><span>{{ t.consent }} <a href="/privacy" target="_blank" rel="noopener">{{ t.privacy }}</a></span></label>
+      </fieldset>
       <Button variant="accent" type="submit" :disabled="busy">{{ busy ? t.logging : ownerPage ? t.manageEnter : t.enter }}</Button>
     </form>
     <template v-else>
@@ -211,8 +276,27 @@ onMounted(async () => {
                 <button type="button" :disabled="busy" @click="manage('revoke', invite.id)">{{ t.confirm }}</button>
                 <button type="button" @click="pending = ''">{{ t.cancel }}</button>
               </template>
-              <button v-else type="button" @click="pending = invite.id">{{ t.revoke }}</button>
+              <template v-else>
+                <button v-if="invite.expires" type="button" @click="editing = invite.id; editExpiry = localValue(new Date(invite.expires * 1000))">{{ t.edit }}</button>
+                <button type="button" @click="pending = invite.id">{{ t.revoke }}</button>
+              </template>
             </div>
+            <form v-if="editing === invite.id" class="invite-edit" @submit.prevent="manage('expiry', invite.id)">
+              <label><span>{{ t.expires }}</span><input v-model="editExpiry" type="datetime-local" required /></label>
+              <button type="submit" :disabled="busy">{{ t.save }}</button>
+              <button type="button" @click="editing = ''">{{ t.cancel }}</button>
+            </form>
+            <details v-if="invite.name" class="invite-details">
+              <summary>{{ invite.name }} · {{ invite.affiliation === 'company' ? invite.company : t.personal }} · {{ t.activity }}</summary>
+              <p class="invite-meta">{{ invite.contact }}</p>
+              <p v-if="!invite.activity.length" class="invite-meta">{{ t.noActivity }}</p>
+              <ul v-else>
+                <li v-for="entry in invite.activity" :key="entry.section">
+                  {{ t.sections[entry.section as keyof typeof t.sections] }} · {{ entry.visits }} {{ t.visits }} · {{ (entry.seconds / 60).toFixed(1) }} {{ t.time }}
+                  <span class="invite-meta">{{ t.last }} {{ dateLabel(entry.last) }}</span>
+                </li>
+              </ul>
+            </details>
           </li>
         </ul>
       </section>
@@ -235,11 +319,21 @@ h2 { font-size: 1.4rem; font-weight: 900; }
 .access-form, .admin-form { margin-top: 1.7rem; padding-top: 1.4rem; border-top: 1px solid var(--color-grayscale-500); display: grid; gap: 1rem; }
 .admin-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
 label { display: grid; gap: .42rem; min-width: 0; font-weight: 800; }
-input { min-width: 0; width: 100%; min-height: 2.8rem; padding: .6rem .8rem; border: 1px solid var(--color-beige-700); border-radius: .65rem; background: var(--color-beige-500); font: inherit; }
+input, select { min-width: 0; width: 100%; min-height: 2.8rem; padding: .6rem .8rem; border: 1px solid var(--color-beige-700); border-radius: .65rem; background: var(--color-beige-500); font: inherit; }
 input[aria-invalid="true"] { border-color: #8a341f; }
 .button { --color-accent-text-400: var(--color-black-400); }
 .button:disabled, button:disabled { opacity: .65; }
 .error, .notice { margin-top: 1rem; font-weight: 800; line-height: 1.4; }
+.registration { display: grid; gap: .8rem; min-width: 0; border: 0; margin: 0; padding: 0; }
+.registration legend { margin-bottom: .4rem; font-weight: 900; }
+.registration-consent { display: flex; align-items: baseline; gap: .5rem; font-size: .86rem; font-weight: 650; }
+.registration-consent input { width: 1rem; min-height: 1rem; flex: 0 0 1rem; accent-color: var(--color-dark-blue-500); }
+.registration-consent a { text-decoration: underline; }
+.invite-details, .invite-edit { flex-basis: 100%; }
+.invite-details summary { font-weight: 800; cursor: pointer; }
+.invite-details li { display: block; }
+.invite-edit { display: flex; flex-wrap: wrap; align-items: end; gap: .55rem; }
+.invite-edit button { padding: .5rem .75rem; font-weight: 800; border-radius: 99px; background: var(--color-beige-500); }
 .error { color: #8a341f; }
 .share, .invites { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--color-grayscale-500); }
 .share-line { display: flex; gap: .55rem; margin-block: .65rem; }
