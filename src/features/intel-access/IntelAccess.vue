@@ -36,6 +36,8 @@ const copyField = ref<HTMLInputElement>();
 const codeField = ref<HTMLInputElement>();
 const pending = ref("");
 const invites = ref<Invite[]>([]);
+const search = ref("");
+const expandedPerson = ref("");
 const created = ref<{ code: string; link: string }>();
 const copyState = ref(false);
 const t = computed(() => locale.value === "zh" ? {
@@ -45,7 +47,7 @@ const t = computed(() => locale.value === "zh" ? {
   limited: "操作过于频繁，请稍后重试。", unavailable: "连接暂时不可用，请重试。",
   label: "受邀人备注", expires: "访问截止时间", create: "生成专属邀请", new: "分享这条邀请",
   copy: "复制链接", copied: "已复制", manual: "请选择并复制链接。", codeOnly: "邀请码",
-  list: "已发出的邀请", empty: "还没有邀请。", unused: "未使用", active: "已兑换", revoked: "已撤销",
+  list: "受邀人员", empty: "还没有邀请。", unused: "待登记", active: "访问有效", revoked: "已撤销",
   expired: "已到期", permanent: "永久有效", revoke: "撤销", confirm: "确认撤销", cancel: "取消",
   revokeDone: "已撤销，已登录的访客也将失去访问权限。", invalidForm: "填写备注并选择未来一年内的截止时间。",
   name: "姓名", contact: "联系方式（邮箱、微信或手机）", affiliation: "访问名义", company: "公司名称",
@@ -55,6 +57,9 @@ const t = computed(() => locale.value === "zh" ? {
   device: "登记后绑定当前浏览器，有效期内可反复进入。", invalidProfile: "请检查姓名、联系方式和公司名称。",
   activity: "访问记录（近 90 天）", noActivity: "暂无访问记录。", visits: "次访问", time: "分钟可见停留",
   refreshActivity: "刷新访问记录", opened: "次打开",
+  overview: "行为总览", window: "近 90 天", visitors: "有访问记录的人", sectionViews: "板块访问", postOpens: "帖子打开",
+  viewingTime: "可见停留分钟", sectionBreakdown: "各板块活动", person: "人员", access: "访问权限", details: "详情", hide: "收起",
+  search: "搜索姓名、联系方式或邀请备注", noResults: "没有匹配的人员或邀请。", issue: "新建邀请", invitations: "邀请", moreInvites: "个邀请",
   last: "最近访问", edit: "调整有效期", save: "保存", changed: "有效期已更新。", noEdit: "该邀请已到期或撤销。",
   sections: { home: "情报总览", "ai-dynamics": "AI 资讯", industry: "产业动态", "policy-intel": "政策情报", papers: "前沿论文" },
 } : {
@@ -65,7 +70,7 @@ const t = computed(() => locale.value === "zh" ? {
   limited: "Too many attempts. Try again shortly.", unavailable: "Couldn’t connect. Try again.",
   label: "Recipient note", expires: "Access expires", create: "Create an invite", new: "Share this invitation",
   copy: "Copy link", copied: "Copied", manual: "Select and copy the link.", codeOnly: "Invite code",
-  list: "Invitations", empty: "No invitations yet.", unused: "Unused", active: "Redeemed", revoked: "Revoked",
+  list: "Invitees", empty: "No invitations yet.", unused: "Pending registration", active: "Active access", revoked: "Revoked",
   expired: "Expired", permanent: "No expiry", revoke: "Revoke", confirm: "Confirm revoke", cancel: "Cancel",
   revokeDone: "Invitation revoked, including any active sessions.", invalidForm: "Enter a note and an expiry within the next year.",
   name: "Name", contact: "Contact (email, WeChat, or phone)", affiliation: "Visiting as", company: "Company name",
@@ -75,11 +80,75 @@ const t = computed(() => locale.value === "zh" ? {
   device: "Register to bind this browser. You can return until your access expires.", invalidProfile: "Check your name, contact details, and company.",
   activity: "Activity (last 90 days)", noActivity: "No visits recorded.", visits: "visits", time: "minutes visible",
   refreshActivity: "Refresh activity", opened: "opens",
+  overview: "Activity overview", window: "Last 90 days", visitors: "Visitors with activity", sectionViews: "Section views", postOpens: "Post opens",
+  viewingTime: "Visible minutes", sectionBreakdown: "Activity by section", person: "Person", access: "Access", details: "Details", hide: "Hide",
+  search: "Search by name, contact, or invite note", noResults: "No matching people or invitations.", issue: "New invitation", invitations: "Invitations", moreInvites: "invitations",
   last: "Last visit", edit: "Change expiry", save: "Save", changed: "Expiry updated.", noEdit: "The invite already expired or was revoked.",
   sections: { home: "Overview", "ai-dynamics": "AI news", industry: "Industry", "policy-intel": "Policy", papers: "Research papers" },
 });
 
 useTranslations();
+
+const people = computed(() => {
+  const groups = new Map<string, Invite[]>();
+  for (const invite of invites.value) {
+    const key = invite.name && invite.contact
+      ? JSON.stringify([invite.name.trim().toLowerCase(), invite.contact.trim().toLowerCase()]) : invite.id;
+    const group = groups.get(key);
+    if (group) group.push(invite);
+    else groups.set(key, [invite]);
+  }
+  return [...groups].map(([key, group]) => {
+    const profile = group[0]!;
+    const representative = group.find(canManage) ?? profile;
+    const activity = new Map<string, Activity>();
+    let views = 0, opens = 0, last = 0;
+    for (const invite of group) {
+      for (const entry of invite.activity) {
+        const target = JSON.stringify([entry.section, entry.detail || ""]);
+        const combined = activity.get(target);
+        if (combined) {
+          combined.visits += entry.visits;
+          combined.seconds += entry.seconds;
+          combined.last = Math.max(combined.last, entry.last);
+        } else activity.set(target, { ...entry });
+        if (entry.detail) opens += entry.visits;
+        else views += entry.visits;
+        last = Math.max(last, entry.last);
+      }
+    }
+    return { key, profile, representative, group, views, opens, last,
+      activity: [...activity.values()].sort((a, b) => b.last - a.last) };
+  }).sort((a, b) => Number(Boolean(b.profile.name)) - Number(Boolean(a.profile.name)) || b.last - a.last);
+});
+
+const filteredPeople = computed(() => {
+  const query = search.value.trim().toLowerCase();
+  return people.value.filter(person => !query || person.group.some(invite =>
+    [invite.name, invite.contact, invite.company, invite.label].some(value => value?.toLowerCase().includes(query))));
+});
+
+const overview = computed(() => {
+  const totals = { visitors: 0, views: 0, opens: 0, seconds: 0 };
+  const sections = new Map(Object.entries(t.value.sections).map(([key, label]) => [key, { key, label, views: 0, opens: 0 }]));
+  for (const person of people.value) {
+    if (person.profile.name && person.last) totals.visitors++;
+    totals.views += person.views;
+    totals.opens += person.opens;
+    for (const entry of person.activity) {
+      const section = sections.get(entry.section);
+      if (!section) continue;
+      if (entry.detail) section.opens += entry.visits;
+      else { section.views += entry.visits; totals.seconds += entry.seconds; }
+    }
+  }
+  const bars = [...sections.values()];
+  return { ...totals, bars, max: Math.max(1, ...bars.flatMap(section => [section.views, section.opens])) };
+});
+
+function canManage(invite: Invite) {
+  return !invite.revoked && (!invite.expires || invite.expires * 1000 > Date.now());
+}
 
 function localValue(date: Date) {
   return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
@@ -279,58 +348,143 @@ onUnmounted(() => {
       <Button variant="accent" type="submit" :disabled="busy">{{ busy ? t.logging : ownerPage ? t.manageEnter : t.enter }}</Button>
     </form>
     <template v-else>
-      <form class="admin-form" @submit.prevent="manage('invites')">
-        <label><span>{{ t.label }}</span><input v-model.trim="label" required maxlength="80" /></label>
-        <label><span>{{ t.expires }}</span><input v-model="expires" type="datetime-local" required /></label>
-        <Button variant="accent" type="submit" :disabled="busy">{{ t.create }}</Button>
-      </form>
-      <section v-if="created" class="share">
-        <h2>{{ t.new }}</h2>
-        <div class="share-line">
-          <input ref="copyField" readonly :value="created.link" :aria-label="t.new" @focus="copyField?.select()" />
-          <Button variant="theme" type="button" @click="copyLink">{{ copyState ? t.copied : t.copy }}</Button>
-        </div>
-        <label class="code-line"><span>{{ t.codeOnly }}</span><input readonly :value="created.code" @focus="($event.target as HTMLInputElement).select()" /></label>
-      </section>
-      <section class="invites">
+      <section class="overview" aria-labelledby="activity-overview">
         <div class="invite-list-header">
-          <h2>{{ t.list }}</h2>
+          <h2 id="activity-overview">{{ t.overview }}</h2>
+          <span class="invite-meta">{{ t.window }}</span>
+        </div>
+        <dl class="overview-totals">
+          <div><dt>{{ t.visitors }}</dt><dd>{{ overview.visitors }}</dd></div>
+          <div><dt>{{ t.sectionViews }}</dt><dd>{{ overview.views }}</dd></div>
+          <div><dt>{{ t.postOpens }}</dt><dd>{{ overview.opens }}</dd></div>
+          <div><dt>{{ t.viewingTime }}</dt><dd>{{ (overview.seconds / 60).toFixed(1) }}</dd></div>
+        </dl>
+        <figure class="section-chart">
+          <figcaption>{{ t.sectionBreakdown }}</figcaption>
+          <div class="chart-legend" aria-hidden="true">
+            <span class="views-key">{{ t.sectionViews }}</span><span class="opens-key">{{ t.postOpens }}</span>
+          </div>
+          <ul>
+            <li v-for="bar in overview.bars" :key="bar.key">
+              <span>{{ bar.label }}</span>
+              <div class="chart-bars">
+                <progress class="views-bar" :aria-label="bar.label + ' · ' + t.sectionViews" :value="bar.views" :max="overview.max" />
+                <progress class="opens-bar" :aria-label="bar.label + ' · ' + t.postOpens" :value="bar.opens" :max="overview.max" />
+              </div>
+              <div class="chart-values" aria-hidden="true"><span>{{ bar.views }}</span><span>{{ bar.opens }}</span></div>
+            </li>
+          </ul>
+        </figure>
+      </section>
+      <section class="invites" aria-labelledby="invitees">
+        <div class="invite-list-header">
+          <h2 id="invitees">{{ t.list }}</h2>
           <Button variant="theme" type="button" :disabled="busy || refreshing" @click="refreshActivity(true)">{{ t.refreshActivity }}</Button>
         </div>
-        <p v-if="!invites.length">{{ t.empty }}</p>
-        <ul v-else>
-          <li v-for="invite in invites" :key="invite.id">
-            <div><strong>{{ invite.label }}</strong><span class="invite-meta">{{ status(invite) }}<template v-if="invite.expires"> · {{ dateLabel(invite.expires) }}</template></span></div>
-            <div v-if="!invite.revoked && (!invite.expires || invite.expires * 1000 > Date.now())" class="invite-actions">
-              <template v-if="pending === invite.id">
-                <button type="button" :disabled="busy" @click="manage('revoke', invite.id)">{{ t.confirm }}</button>
-                <button type="button" @click="pending = ''">{{ t.cancel }}</button>
-              </template>
-              <template v-else>
-                <button v-if="invite.expires" type="button" @click="editing = invite.id; editExpiry = localValue(new Date(invite.expires * 1000))">{{ t.edit }}</button>
-                <button type="button" @click="pending = invite.id">{{ t.revoke }}</button>
-              </template>
+        <details class="issue">
+          <summary>{{ t.issue }}</summary>
+          <form class="admin-form" @submit.prevent="manage('invites')">
+            <label><span>{{ t.label }}</span><input v-model.trim="label" required maxlength="80" /></label>
+            <label><span>{{ t.expires }}</span><input v-model="expires" type="datetime-local" required /></label>
+            <Button variant="accent" type="submit" :disabled="busy">{{ t.create }}</Button>
+          </form>
+          <section v-if="created" class="share">
+            <h3>{{ t.new }}</h3>
+            <div class="share-line">
+              <input ref="copyField" readonly :value="created.link" :aria-label="t.new" @focus="copyField?.select()" />
+              <Button variant="theme" type="button" @click="copyLink">{{ copyState ? t.copied : t.copy }}</Button>
             </div>
-            <form v-if="editing === invite.id" class="invite-edit" @submit.prevent="manage('expiry', invite.id)">
-              <label><span>{{ t.expires }}</span><input v-model="editExpiry" type="datetime-local" required /></label>
-              <button type="submit" :disabled="busy">{{ t.save }}</button>
-              <button type="button" @click="editing = ''">{{ t.cancel }}</button>
-            </form>
-            <details v-if="invite.name" class="invite-details">
-              <summary>{{ invite.name }} · {{ invite.affiliation === 'company' ? invite.company : t.personal }} · {{ t.activity }}</summary>
-              <p class="invite-meta">{{ invite.contact }}</p>
-              <p v-if="!invite.activity.length" class="invite-meta">{{ t.noActivity }}</p>
-              <ul v-else>
-                <li v-for="entry in invite.activity" :key="JSON.stringify([entry.section, entry.detail])">
-                  {{ t.sections[entry.section as keyof typeof t.sections] }} ·
-                  <template v-if="entry.detail">{{ entry.detail }} · {{ entry.visits }} {{ t.opened }}</template>
-                  <template v-else>{{ entry.visits }} {{ t.visits }} · {{ (entry.seconds / 60).toFixed(1) }} {{ t.time }}</template>
-                  <span class="invite-meta">{{ t.last }} {{ dateLabel(entry.last) }}</span>
-                </li>
-              </ul>
-            </details>
-          </li>
-        </ul>
+            <label class="code-line"><span>{{ t.codeOnly }}</span><input readonly :value="created.code" @focus="($event.target as HTMLInputElement).select()" /></label>
+          </section>
+        </details>
+        <input v-if="people.length" v-model="search" class="person-search" type="search" :aria-label="t.search" :placeholder="t.search" />
+        <p v-if="!filteredPeople.length" class="empty-state">{{ people.length ? t.noResults : t.empty }}</p>
+        <table v-else class="people-table" :aria-label="t.list">
+          <thead>
+            <tr>
+              <th scope="col">{{ t.person }}</th>
+              <th scope="col">{{ t.access }}</th>
+              <th scope="col" class="desktop-value">{{ t.sectionViews }}</th>
+              <th scope="col" class="desktop-value">{{ t.postOpens }}</th>
+              <th scope="col" class="desktop-value">{{ t.last }}</th>
+              <th scope="col">{{ t.details }}</th>
+            </tr>
+          </thead>
+          <tbody v-for="person in filteredPeople" :key="person.key">
+            <tr>
+              <th scope="row">
+                {{ person.profile.name || person.profile.label }}
+                <span v-if="person.profile.name" class="invite-meta">
+                  {{ person.profile.affiliation === 'company' ? person.profile.company : t.personal }}
+                </span>
+              </th>
+              <td>
+                <span class="access-status" :class="{ 'access-live': canManage(person.representative) && person.representative.used }">
+                  {{ status(person.representative) }}
+                </span>
+                <span v-if="person.representative.expires" class="invite-meta expiry">{{ dateLabel(person.representative.expires) }}</span>
+                <span v-if="person.group.length > 1" class="invite-meta">{{ person.group.length }} {{ t.moreInvites }}</span>
+              </td>
+              <td class="desktop-value numeric">{{ person.views }}</td>
+              <td class="desktop-value numeric">{{ person.opens }}</td>
+              <td class="desktop-value">{{ person.last ? dateLabel(person.last) : '—' }}</td>
+              <td>
+                <button class="row-toggle" type="button" :aria-expanded="expandedPerson === person.key"
+                  :aria-label="(expandedPerson === person.key ? t.hide : t.details) + ' · ' + (person.profile.name || person.profile.label)"
+                  @click="expandedPerson = expandedPerson === person.key ? '' : person.key">
+                  {{ expandedPerson === person.key ? t.hide : t.details }}
+                </button>
+              </td>
+            </tr>
+            <tr v-if="expandedPerson === person.key" class="person-expanded">
+              <td colspan="6">
+                <div class="person-details">
+                  <div v-if="person.profile.name">
+                    <h3>{{ t.activity }}</h3>
+                    <p v-if="person.profile.contact" class="invite-meta">{{ person.profile.contact }}</p>
+                    <p v-if="!person.activity.length" class="empty-state">{{ t.noActivity }}</p>
+                    <ul v-else class="activity-log">
+                      <li v-for="entry in person.activity" :key="JSON.stringify([entry.section, entry.detail])">
+                        <span>
+                          {{ t.sections[entry.section as keyof typeof t.sections] }} ·
+                          <template v-if="entry.detail">{{ entry.detail }} · {{ entry.visits }} {{ t.opened }}</template>
+                          <template v-else>{{ entry.visits }} {{ t.visits }} · {{ (entry.seconds / 60).toFixed(1) }} {{ t.time }}</template>
+                        </span>
+                        <span class="invite-meta">{{ dateLabel(entry.last) }}</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h3>{{ t.invitations }}</h3>
+                    <ul class="person-invites">
+                      <li v-for="invite in person.group" :key="invite.id">
+                        <div>
+                          <strong>{{ invite.label }}</strong>
+                          <span class="invite-meta">{{ status(invite) }}<template v-if="invite.expires"> · {{ dateLabel(invite.expires) }}</template></span>
+                        </div>
+                        <div v-if="canManage(invite)" class="invite-actions">
+                          <template v-if="pending === invite.id">
+                            <button type="button" :disabled="busy" @click="manage('revoke', invite.id)">{{ t.confirm }}</button>
+                            <button type="button" @click="pending = ''">{{ t.cancel }}</button>
+                          </template>
+                          <template v-else>
+                            <button v-if="invite.expires" type="button" @click="editing = invite.id; editExpiry = localValue(new Date(invite.expires * 1000))">{{ t.edit }}</button>
+                            <button type="button" @click="pending = invite.id">{{ t.revoke }}</button>
+                          </template>
+                        </div>
+                        <form v-if="editing === invite.id" class="invite-edit" @submit.prevent="manage('expiry', invite.id)">
+                          <label><span>{{ t.expires }}</span><input v-model="editExpiry" type="datetime-local" required /></label>
+                          <button type="submit" :disabled="busy">{{ t.save }}</button>
+                          <button type="button" @click="editing = ''">{{ t.cancel }}</button>
+                        </form>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </section>
     </template>
     <p v-if="error" id="access-error" class="error" role="alert">{{ error }}</p>
@@ -344,12 +498,14 @@ onUnmounted(() => {
 .header-links { display: flex; align-items: center; gap: clamp(.6rem, 2.5vw, 1.25rem); font-weight: 800; }
 .header-links > a:hover { text-decoration: underline; text-underline-offset: .3em; }
 .access { width: min(100% - 2rem, 28rem); margin: clamp(4rem, 11vh, 8rem) auto 3rem; }
-.access-admin { width: min(100% - 2rem, 63rem); margin-top: clamp(3rem, 8vh, 6rem); }
+.access-admin { width: min(100% - 2rem, 69rem); margin-top: clamp(1.5rem, 5vh, 3rem); }
 h1 { font-size: clamp(2.75rem, 8vw, 5rem); font-weight: 900; line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
+.access-admin h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); }
 h2 { font-size: 1.4rem; font-weight: 900; }
+h3 { font-size: 1rem; font-weight: 850; }
 .intro { margin-top: 1rem; color: var(--color-text-300); font-size: 1.08rem; line-height: 1.55; }
 .access-form, .admin-form { margin-top: 1.7rem; padding-top: 1.4rem; border-top: 1px solid var(--color-grayscale-500); display: grid; gap: 1rem; }
-.admin-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
+.admin-form { margin: 0; border: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
 label { display: grid; gap: .42rem; min-width: 0; font-weight: 800; }
 input, select { min-width: 0; width: 100%; min-height: 2.8rem; padding: .6rem .8rem; border: 1px solid var(--color-beige-700); border-radius: .65rem; background: var(--color-beige-500); font: inherit; }
 input[aria-invalid="true"] { border-color: #8a341f; }
@@ -361,20 +517,64 @@ input[aria-invalid="true"] { border-color: #8a341f; }
 .registration-consent { display: flex; align-items: baseline; gap: .5rem; font-size: .86rem; font-weight: 650; }
 .registration-consent input { width: 1rem; min-height: 1rem; flex: 0 0 1rem; accent-color: var(--color-dark-blue-500); }
 .registration-consent a { text-decoration: underline; }
-.invite-details, .invite-edit { flex-basis: 100%; }
-.invite-details summary { font-weight: 800; cursor: pointer; }
-.invite-details li { display: block; }
-.invite-edit { display: flex; flex-wrap: wrap; align-items: end; gap: .55rem; }
-.invite-edit button { padding: .5rem .75rem; font-weight: 800; border-radius: 99px; background: var(--color-beige-500); }
+.overview { margin-top: 1.75rem; border-top: 1px solid var(--color-beige-700); padding-top: 1rem; }
+.overview-totals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem 1rem; margin: .75rem 0 1.25rem; }
+.overview-totals > div { padding: .5rem 0; }
+.overview-totals dt { font-size: .85rem; color: var(--color-text-300); }
+.overview-totals dd { margin: .25rem 0 0; font-size: clamp(1.85rem, 3.7vw, 2.75rem); font-weight: 850; line-height: 1; }
+.numeric, .overview-totals dd, .chart-values { font-variant-numeric: tabular-nums; }
+.section-chart { --chart-views: var(--color-dark-blue-500); --chart-opens: #a44a26; display: grid; grid-template-columns: 1fr auto; gap: .65rem 1.25rem; margin: 0; padding: 1rem; background: var(--color-beige-500); border-radius: .8rem; }
+.section-chart figcaption { font-weight: 850; }
+.chart-legend { display: flex; gap: .45rem 1rem; flex-wrap: wrap; font-size: .8rem; align-items: center; }
+.chart-legend span { display: flex; align-items: center; gap: .4rem; }
+.chart-legend span::before { content: ""; inline-size: .65rem; block-size: .65rem; background: var(--series); border-radius: 2px; }
+.views-key, .views-bar { --series: var(--chart-views); }
+.opens-key, .opens-bar { --series: var(--chart-opens); }
+.section-chart ul { grid-column: 1 / -1; display: grid; gap: .45rem; padding: 0; margin: 0; list-style: none; }
+.section-chart li { display: grid; grid-template-columns: minmax(5.5rem, 19%) minmax(0, 1fr) minmax(1.8rem, auto); align-items: center; gap: .7rem; font-size: .86rem; }
+.chart-bars, .chart-values { display: grid; gap: .18rem; }
+.chart-values { font-size: .72rem; line-height: 1; text-align: end; }
+.chart-bars progress { display: block; appearance: none; width: 100%; height: .42rem; border: 0; border-radius: .1rem; overflow: hidden; accent-color: var(--series); background: var(--color-beige-700); }
+.chart-bars progress::-webkit-progress-bar { background: var(--color-beige-700); }
+.chart-bars progress::-webkit-progress-value { background: var(--series); }
+.chart-bars progress::-moz-progress-bar { background: var(--series); }
 .error { color: #8a341f; }
-.share, .invites { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--color-grayscale-500); }
+.share, .invites { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--color-beige-700); }
 .invite-list-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
 .share-line { display: flex; gap: .55rem; margin-block: .65rem; }
 .code-line { font-size: .9rem; }
-.invites li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem; padding-block: .75rem; border-bottom: 1px solid var(--color-grayscale-500); overflow-wrap: anywhere; }
-.invite-meta { display: block; color: var(--color-text-300); font-size: .88rem; }
-.invite-actions { display: flex; gap: .4rem; }
-.invite-actions button { padding: .45rem .65rem; border-radius: 99px; background: var(--color-beige-500); color: #81351f; font-weight: 800; }
-:where(input, button, a):focus-visible { outline: 2px solid var(--color-dark-blue-500); outline-offset: 3px; }
-@media (max-width: 620px) { .admin-form { grid-template-columns: minmax(0, 1fr); } }
+.issue { margin: .85rem 0; padding: .75rem 1rem; border: 1px solid var(--color-beige-700); border-radius: .65rem; }
+.issue summary { cursor: pointer; font-weight: 850; }
+.person-search { margin: 0 0 .75rem; max-width: 28rem; }
+.people-table { width: 100%; border-collapse: collapse; text-align: start; }
+.people-table th, .people-table td { padding: .7rem .6rem; border-bottom: 1px solid var(--color-beige-700); vertical-align: middle; overflow-wrap: anywhere; }
+.people-table th { text-align: start; }
+.people-table thead { background: var(--color-beige-500); font-size: .84rem; }
+.invite-meta { display: block; color: var(--color-text-300); font-size: .84rem; }
+.access-status { display: inline-block; font-size: .85rem; font-weight: 750; }
+.access-live { color: var(--color-dark-blue-500); }
+.expiry { margin-top: .15rem; }
+.row-toggle { padding: .5rem .65rem; border: 1px solid var(--color-beige-700); border-radius: .5rem; font-weight: 800; }
+.row-toggle[aria-expanded="true"] { background: var(--color-beige-500); }
+.people-table .person-expanded td { background: var(--color-beige-500); padding: 1rem; }
+.person-details { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 1.4rem; }
+.activity-log, .person-invites { margin: .45rem 0 0; padding: 0; list-style: none; }
+.activity-log li, .person-invites li { padding: .6rem 0; border-bottom: 1px solid var(--color-beige-700); font-size: .88rem; }
+.person-invites li:last-child, .activity-log li:last-child { border: 0; }
+.activity-log li > span + span, .person-invites .invite-actions { margin-top: .25rem; }
+.empty-state { padding: .65rem 0; color: var(--color-text-300); }
+.invite-edit { display: flex; flex-wrap: wrap; align-items: end; gap: .55rem; margin-top: .6rem; }
+.invite-edit button { padding: .45rem .65rem; font-weight: 800; border-radius: .5rem; background: var(--color-beige-700); }
+.invite-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.invite-actions button { padding: .45rem .65rem; border: 1px solid var(--color-beige-700); border-radius: .5rem; color: #81351f; font-weight: 800; }
+:where(input, button, a, summary):focus-visible { outline: 2px solid var(--color-dark-blue-500); outline-offset: 3px; }
+@media (max-width: 700px) {
+  .admin-form, .person-details { grid-template-columns: minmax(0, 1fr); }
+  .overview-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .people-table .desktop-value { display: none; }
+}
+@media (max-width: 450px) {
+  .section-chart { grid-template-columns: minmax(0, 1fr); }
+  .section-chart li { grid-template-columns: minmax(4.75rem, 26%) minmax(0, 1fr) minmax(1.1rem, auto); }
+}
 </style>
