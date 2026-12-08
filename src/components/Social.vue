@@ -50,11 +50,15 @@ const getAriaLabel = (name: string) => `${t("go-to")} ${name.charAt(0).toUpperCa
         <component :is="icons[item.name]" :aria-label="getAriaLabel(item.name)" external />
       </ButtonRound>
     </Link>
+    <a class="social-extra" href="https://www.douyin.com/user/MS4wLjABAAAAwPg623JYalQjMBbs1_6UBxP78FFZp5TsTWlDN2-mr-_FEr61Z4e7z1RANV3K2PDL?from_tab_name=main" target="_blank" rel="noopener noreferrer" aria-label="抖音"><ButtonRound render-as="div" :variant="props.variant ?? 'theme'"><span aria-hidden="true">抖</span></ButtonRound></a>
+    <a class="social-extra" href="https://www.xiaohongshu.com/user/profile/6a186fd70000000001007801" target="_blank" rel="noopener noreferrer" aria-label="小红书"><ButtonRound render-as="div" :variant="props.variant ?? 'theme'"><span aria-hidden="true">小红书</span></ButtonRound></a>
   </div>
 </template>
 
 <style scoped lang="scss">
+.social-extra { display: inline-flex; font-size: .65rem; font-weight: 900; white-space: nowrap; }
 .social {
+  flex-wrap: wrap;
   display: flex;
   gap: var(--space-md);
 }

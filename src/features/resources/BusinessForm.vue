@@ -6,6 +6,7 @@ import { t } from "../../i18n/utils/translate";
 const purposes = ["promotion", "collaboration", "speaking", "other"] as const;
 const methods = ["email", "wechat", "other"] as const;
 const form = reactive({ purpose: "", name: "", organization: "", method: "email", contact: "", details: "", product: "", brief: "", website: "", consent: false });
+const extra = reactive({ briefUrl: "", payment: "", budget: "", timeline: "", deliverables: "" });
 const promotion = computed(() => form.purpose === "promotion");
 const status = ref<"idle" | "sending" | "success" | "error" | "limited">("idle");
 const result = ref<HTMLElement | null>(null);
@@ -13,7 +14,7 @@ let requestId = "";
 
 async function submit() {
   if (status.value === "sending") return;
-  const payload = { ...form, product: promotion.value ? form.product : "", brief: promotion.value ? form.brief : "" };
+  const payload = { ...form, product: promotion.value ? form.product : "", brief: [form.brief, extra.briefUrl && `在线文档: ${extra.briefUrl}`, extra.payment && `结款方式: ${extra.payment}`, extra.budget && `预算: ${extra.budget}`, extra.timeline && `时间: ${extra.timeline}`, extra.deliverables && `交付: ${extra.deliverables}`].filter(Boolean).join("\n") };
   if (payload.details.trim().length < 10) {
     status.value = "error";
   } else {
@@ -40,7 +41,7 @@ async function submit() {
   <section v-if="status === 'success'" class="business-result" tabindex="-1" ref="result" role="status">
     <h2>{{ t("business-success") }}</h2>
     <p>{{ t("business-follow-up") }}</p>
-    <Button render-as="a" variant="theme" href="/resources">{{ t("resources-title") }}</Button>
+    <Button render-as="a" variant="theme" href="/">{{ t("back-to-home") }}</Button>
   </section>
   <form v-else class="business-form" @submit.prevent="submit">
     <div class="form-grid">
@@ -85,8 +86,20 @@ async function submit() {
     </label>
     <label class="field" v-if="promotion">
       <span>{{ t("business-brief") }} <small>{{ t("business-optional") }}</small></span>
-      <textarea name="brief" v-model="form.brief" :placeholder="t('business-brief-hint')" maxlength="1500" rows="3" />
+      <textarea name="brief" v-model="form.brief" :placeholder="t('business-brief-hint')" maxlength="600" rows="3" />
     </label>
+    <fieldset class="project-fields">
+      <legend>{{ t("business-project") }}</legend>
+      <label class="field"><span>{{ t("business-document") }} <small>{{ t("business-optional") }}</small></span><input v-model.trim="extra.briefUrl" type="url" maxlength="300" placeholder="https://" /></label>
+      <div class="form-grid">
+        <label class="field"><span>{{ t("business-payment") }} <small>{{ t("business-optional") }}</small></span><select v-model="extra.payment"><option value="">{{ t("business-select") }}</option><option value="CPE">CPE</option><option value="一口价 / Fixed fee">{{ t("business-fixed") }}</option><option value="置换 / Exchange">{{ t("business-exchange") }}</option><option value="其他 / Other">{{ t("business-other") }}</option></select></label>
+        <label class="field"><span>{{ t("business-budget") }} <small>{{ t("business-optional") }}</small></span><input v-model.trim="extra.budget" maxlength="120" /></label>
+      </div>
+      <div class="form-grid">
+        <label class="field"><span>{{ t("business-timeline") }} <small>{{ t("business-optional") }}</small></span><input v-model.trim="extra.timeline" maxlength="120" /></label>
+        <label class="field"><span>{{ t("business-deliverables") }} <small>{{ t("business-optional") }}</small></span><input v-model.trim="extra.deliverables" maxlength="200" /></label>
+      </div>
+    </fieldset>
     <div class="form-decoy" aria-hidden="true" inert>
       <label>Website<input name="website" v-model="form.website" tabindex="-1" autocomplete="off" /></label>
     </div>
@@ -105,7 +118,9 @@ async function submit() {
 
 <style scoped lang="scss">
 .business-form, .business-result { max-width: 47rem; border-top: 1px solid var(--color-grayscale-500); padding-top: 1.75rem; }
-.business-form { display: grid; gap: 1.1rem; }
+.business-form { display: grid; gap: 1.25rem; padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid var(--color-beige-700); border-radius: 1.5rem; background: var(--color-background-400); }
+.project-fields { display: grid; gap: 1.1rem; padding: 1.25rem; border: 1px solid var(--color-beige-700); border-radius: 1rem; }
+.project-fields legend { padding-inline: .5rem; font-size: 1.15rem; font-weight: 900; }
 .form-grid { display: grid; gap: 1.1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .field { display: grid; gap: .45rem; min-width: 0; font-weight: 800; }
 .field small { color: var(--color-text-300); font-size: .8em; font-weight: 600; }

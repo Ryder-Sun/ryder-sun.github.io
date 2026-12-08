@@ -68,7 +68,6 @@ onBeforeUnmount(() => {
           <strong>{{ soundState }}</strong>
         </button>
 
-        <a class="more-menu-row" href="/resources"><span>{{ t("resources-title") }}</span></a>
         <a class="more-menu-row" href="/intel-preview"><span>{{ t("intel-preview") }}</span></a>
         <a class="more-menu-row" href="/business"><span>{{ t("business-contact") }}</span></a>
         <a v-if="githubUrl" class="more-menu-row" :href="githubUrl" target="_blank" rel="noopener noreferrer">

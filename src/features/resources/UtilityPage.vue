@@ -9,7 +9,6 @@ import { useTranslations } from "../../i18n/composables/useTranslations";
 import { t } from "../../i18n/utils/translate";
 import BusinessForm from "./BusinessForm.vue";
 import IntelPreview from "./IntelPreview.vue";
-import { sections } from "./resources";
 
 const business = /^\/business(?:\.html|\/)?$/.test(window.location.pathname);
 const intel = /^\/intel-preview(?:\.html|\/)?$/.test(window.location.pathname);
@@ -26,7 +25,6 @@ watchEffect(() => {
   <header class="utility-header">
     <a class="utility-logo" href="/" :aria-label="t('back-to-home')"><Logo /></a>
     <nav :aria-label="t('site-navigation')">
-      <a :aria-current="!business && !intel ? 'page' : undefined" href="/resources">{{ t("resources-title") }}</a>
       <a :aria-current="business ? 'page' : undefined" href="/business">{{ t("business-contact") }}</a>
       <LangSwitch />
     </nav>
@@ -44,25 +42,7 @@ watchEffect(() => {
       </div>
       <IntelPreview />
     </template>
-    <template v-else>
-      <nav class="section-links" :aria-label="t('resource-categories')">
-        <Button v-for="section in sections" :key="section.id" render-as="a" variant="theme" size="sm" :href="`#${section.id}`">
-          {{ section.title[locale] }}
-        </Button>
-        <Button render-as="a" variant="border" size="sm" href="/intel-preview">{{ t("intel-preview") }}</Button>
-      </nav>
-      <section v-for="section in sections" :id="section.id" :key="section.id" class="resource-section">
-        <h2>{{ section.title[locale] }}</h2>
-        <ul>
-          <li v-for="item in section.items" :key="item.url">
-            <a class="resource-entry" :href="item.url">
-              <div><h3>{{ item.title }}</h3><p>{{ item[locale] }}</p></div>
-              <span class="resource-source">{{ locale === 'zh' ? item.zhSource : item.source }} <span aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-        </ul>
-      </section>
-    </template>
+
   </main>
   <footer class="utility-footer">
     <Social variant="theme" />

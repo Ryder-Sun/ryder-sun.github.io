@@ -37,7 +37,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: resolve(import.meta.dirname, "index.html"),
-        resources: resolve(import.meta.dirname, "resources.html"),
         business: resolve(import.meta.dirname, "business.html"),
         intelAccess: resolve(import.meta.dirname, "intel-access.html"),
         intelPreview: resolve(import.meta.dirname, "intel-preview.html"),

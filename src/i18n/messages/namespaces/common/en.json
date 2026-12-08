@@ -79,5 +79,13 @@
   "version": "Version",
   "view-all-projects": "View all projects",
   "view-project-reports": "View GitHub reports",
-  "view-project": "View project"
+  "view-project": "View project",
+  "business-project": "Project details",
+  "business-document": "Online brief link",
+  "business-payment": "Payment model",
+  "business-fixed": "Fixed fee",
+  "business-exchange": "Exchange",
+  "business-budget": "Budget range",
+  "business-timeline": "Timeline",
+  "business-deliverables": "Expected deliverables"
 }

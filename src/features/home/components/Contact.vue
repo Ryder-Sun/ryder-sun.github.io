@@ -24,7 +24,6 @@ onUnmounted(() => {
       <h2 class="contact-title" v-html="t('lets-work-together')"></h2>
       <div class="contact-actions">
         <Button render-as="a" variant="background" href="/business" data-cursor="circle-white">{{ t("business-contact") }}</Button>
-        <Button render-as="a" variant="background" href="/resources" data-cursor="circle-white">{{ t("resources-title") }}</Button>
       </div>
       <Social variant="background" />
     </div>

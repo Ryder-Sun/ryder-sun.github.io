@@ -79,5 +79,13 @@
   "version": "版本",
   "view-all-projects": "查看全部项目",
   "view-project-reports": "查看 GitHub 分析",
-  "view-project": "查看项目"
+  "view-project": "查看项目",
+  "business-project": "合作细节",
+  "business-document": "在线 Brief 链接",
+  "business-payment": "结款方式",
+  "business-fixed": "一口价",
+  "business-exchange": "置换",
+  "business-budget": "预算范围",
+  "business-timeline": "预计时间",
+  "business-deliverables": "期望交付内容"
 }
