@@ -87,5 +87,10 @@
   "business-exchange": "Exchange",
   "business-budget": "Budget range",
   "business-timeline": "Timeline",
-  "business-deliverables": "Expected deliverables"
+  "business-deliverables": "Expected deliverables",
+  "business-my-wechat": "My WeChat",
+  "business-copy-wechat": "Copy WeChat ID NoneAlieZ",
+  "business-copied": "Copied",
+  "business-copy-error": "Copy failed. Please copy the ID manually.",
+  "business-copy-hint": "Click to copy"
 }

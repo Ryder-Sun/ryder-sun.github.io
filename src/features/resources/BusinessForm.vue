@@ -11,6 +11,16 @@ const promotion = computed(() => form.purpose === "promotion");
 const status = ref<"idle" | "sending" | "success" | "error" | "limited">("idle");
 const result = ref<HTMLElement | null>(null);
 let requestId = "";
+const copyStatus = ref<"idle" | "copied" | "error">("idle");
+
+async function copyWechat() {
+  try {
+    await navigator.clipboard.writeText("NoneAlieZ");
+    copyStatus.value = "copied";
+  } catch {
+    copyStatus.value = "error";
+  }
+}
 
 async function submit() {
   if (status.value === "sending") return;
@@ -80,6 +90,13 @@ async function submit() {
           :autocomplete="form.method === 'email' ? 'email' : 'off'" minlength="3" maxlength="160" required />
       </label>
     </div>
+    <div v-if="form.method === 'wechat'" class="wechat-contact">
+      <span>{{ t("business-my-wechat") }}</span>
+      <button type="button" class="wechat-copy" @click="copyWechat" :aria-label="t('business-copy-wechat')">
+        NoneAlieZ <span aria-hidden="true">⧉</span>
+      </button>
+      <span class="wechat-status" role="status">{{ copyStatus === "copied" ? t("business-copied") : copyStatus === "error" ? t("business-copy-error") : t("business-copy-hint") }}</span>
+    </div>
     <label class="field">
       <span>{{ t("business-details") }}</span>
       <textarea name="details" v-model="form.details" :placeholder="t('business-details-hint')" minlength="10" maxlength="2500" rows="4" required />
@@ -121,6 +138,10 @@ async function submit() {
 .business-form { display: grid; gap: 1.25rem; padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid var(--color-beige-700); border-radius: 1.5rem; background: var(--color-background-400); }
 .project-fields { display: grid; gap: 1.1rem; padding: 1.25rem; border: 1px solid var(--color-beige-700); border-radius: 1rem; }
 .project-fields legend { padding-inline: .5rem; font-size: 1.15rem; font-weight: 900; }
+.wechat-contact { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; padding: .85rem 1rem; border-radius: .75rem; background: var(--color-beige-500); font-weight: 700; }
+.wechat-copy { padding: .35rem .65rem; border: 1px solid currentColor; border-radius: .5rem; font-weight: 900; cursor: pointer; }
+.wechat-copy:focus-visible { outline: 2px solid var(--color-dark-blue-500); outline-offset: 2px; }
+.wechat-status { font-size: .85rem; color: var(--color-text-300); }
 .form-grid { display: grid; gap: 1.1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .field { display: grid; gap: .45rem; min-width: 0; font-weight: 800; }
 .field small { color: var(--color-text-300); font-size: .8em; font-weight: 600; }

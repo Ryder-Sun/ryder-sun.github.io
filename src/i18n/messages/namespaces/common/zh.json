@@ -87,5 +87,10 @@
   "business-exchange": "置换",
   "business-budget": "预算范围",
   "business-timeline": "预计时间",
-  "business-deliverables": "期望交付内容"
+  "business-deliverables": "期望交付内容",
+  "business-my-wechat": "我的微信",
+  "business-copy-wechat": "复制微信号 NoneAlieZ",
+  "business-copied": "已复制",
+  "business-copy-error": "复制失败，请手动复制微信号",
+  "business-copy-hint": "点击复制"
 }
