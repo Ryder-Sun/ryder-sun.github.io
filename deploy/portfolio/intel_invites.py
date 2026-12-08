@@ -32,6 +32,8 @@ CREATE TABLE IF NOT EXISTS intel_activity (
 CREATE INDEX IF NOT EXISTS intel_activity_started ON intel_activity(started);
 '''
 CODE = re.compile(r'[a-f0-9]{48}')
+SHORT_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
+SHORT_CODE = re.compile(fr'[{SHORT_ALPHABET}]{{2}}-?[{SHORT_ALPHABET}]{{2}}')
 COOKIE = '__Host-ryder-intel'
 OWNER_COOKIE = '__Host-ryder-intel-owner'
 DEVICE_COOKIE = '__Host-ryder-intel-device'
@@ -124,6 +126,37 @@ def access_cookie(name, token, duration):
     return f'{name}={token}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age={duration}'
 
 
+def short_code(credential_digest):
+    value = int(credential_digest[:5], 16)
+    letters = ''.join(SHORT_ALPHABET[(value >> shift) & 31] for shift in (15, 10, 5, 0))
+    return letters[:2] + '-' + letters[2:]
+
+
+def guest_credential(connection, body, now, device):
+    code = body.get('code')
+    if not isinstance(code, str):
+        return None, 'invalid_code'
+    if CODE.fullmatch(code):
+        return digest(code), None
+    code = code.upper()
+    if not SHORT_CODE.fullmatch(code):
+        return None, 'invalid_code'
+    code = code[:2] + '-' + code[-2:]
+    proof = body.get('proof')
+    if isinstance(proof, str) and CODE.fullmatch(proof):
+        credential_digest = digest(proof)
+        if secrets.compare_digest(short_code(credential_digest), code):
+            return credential_digest, None
+        return None, 'invalid_code'
+    if device:
+        rows = connection.execute('''SELECT i.digest FROM intel_registration r JOIN intel_invite i ON i.id=r.invite_id
+            WHERE r.device_digest=? AND i.revoked IS NULL AND (i.expires IS NULL OR i.expires>?)''', (digest(device), now))
+        matches = [row['digest'] for row in rows if short_code(row['digest']) == code]
+        if len(matches) == 1:
+            return matches[0], None
+    return None, 'invite_link_required'
+
+
 def redeem(connection, body, owner, now, environ):
     if owner:
         # Run the expensive hash outside SQLite's write lock.
@@ -132,10 +165,10 @@ def redeem(connection, body, owner, now, environ):
             return 'invalid_code', []
         credential_digest = verified['digest']
     else:
-        code = body.get('code')
-        if not isinstance(code, str) or not CODE.fullmatch(code):
-            return 'invalid_code', []
-        credential_digest = digest(code)
+        device = cookie_token(environ, DEVICE_COOKIE)
+        credential_digest, error = guest_credential(connection, body, now, device)
+        if error:
+            return error, []
     connection.execute('BEGIN IMMEDIATE')
     row = connection.execute('''SELECT * FROM intel_invite WHERE digest=? AND revoked IS NULL
         AND (expires IS NULL OR expires>?)''', (credential_digest, now)).fetchone()
@@ -143,7 +176,6 @@ def redeem(connection, body, owner, now, environ):
         return 'invalid_code', []
     cookies = []
     if not owner:
-        device = cookie_token(environ, DEVICE_COOKIE)
         registration = connection.execute('SELECT device_digest FROM intel_registration WHERE invite_id=?',
                                           (row['id'],)).fetchone()
         if registration:
@@ -265,7 +297,8 @@ def application(environ, start, connect, response, origin):
                 owner = path.endswith('/owner')
                 error, cookies = redeem(connection, body, owner, now, environ)
                 if error:
-                    status = {'registration_required': '409 Conflict', 'device_mismatch': '403 Forbidden'}
+                    status = {'registration_required': '409 Conflict', 'device_mismatch': '403 Forbidden',
+                              'invite_link_required': '403 Forbidden'}
                     return send(status.get(error, '401 Unauthorized'), {'error': error})
                 connection.commit()
                 return send('200 OK', {}, cookies)
@@ -287,7 +320,7 @@ def application(environ, start, connect, response, origin):
                 code = secrets.token_hex(24)
                 invite_id = create(connection, label.strip(), 'single', expires, now, code)
                 connection.commit()
-                return send('201 Created', {'id': invite_id, 'code': code})
+                return send('201 Created', {'id': invite_id, 'code': code, 'shortCode': short_code(digest(code))})
             if path == '/api/intel/expiry':
                 invite_id = body.get('id')
                 if not isinstance(invite_id, str) or not re.fullmatch(r'[a-f0-9]{24}', invite_id):

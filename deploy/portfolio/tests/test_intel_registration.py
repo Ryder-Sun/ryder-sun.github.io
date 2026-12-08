@@ -83,6 +83,24 @@ class RegistrationTest(unittest.TestCase):
         self.assertEqual(self.request('', cookies=renewed, auth=True)[0], 204)
         self.assertEqual(self.request('', cookies=valid, auth=True)[0], 401)
 
+    def test_short_code_needs_the_link_or_the_registered_browser(self):
+        invite = self.create()
+        short = invite['shortCode']
+        self.assertRegex(short, r'^[2-9A-HJ-NP-Z]{2}-[2-9A-HJ-NP-Z]{2}$')
+        denied = self.request('redeem', {'code': short, **PROFILE})
+        self.assertEqual((denied[0], denied[2]['error']), (403, 'invite_link_required'))
+        linked = {'code': short, 'proof': invite['code']}
+        self.assertEqual(self.request('redeem', linked)[0], 409)
+        self.assertEqual(self.request('redeem', {**linked, 'code': '00-00'})[0], 401)
+        guest = self.cookies(self.request('redeem', {**linked, **PROFILE}))
+        self.assertEqual(self.request('redeem', linked)[0], 403)
+        self.assertEqual(self.request('redeem', {'code': short})[0], 403)
+        device = next(cookie for cookie in guest.split('; ') if cookie.startswith(intel_invites.DEVICE_COOKIE + '='))
+        returning = self.cookies(self.request('redeem', {'code': short.lower().replace('-', '')}, device))
+        self.assertEqual(self.request('', cookies=returning, auth=True)[0], 204)
+        self.assertEqual(self.request('revoke', {'id': invite['id']}, self.owner)[0], 200)
+        self.assertEqual(self.request('redeem', {'code': short}, device)[0], 403)
+
     def test_activity_is_per_invite_and_owner_only_and_expiry_can_change(self):
         invite = self.create()
         guest = self.cookies(self.request('redeem', {'code': invite['code'], **PROFILE}))

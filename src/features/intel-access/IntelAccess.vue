@@ -13,7 +13,12 @@ type Invite = {
   affiliation: "personal" | "company" | null; company: string | null; activity: Activity[];
 };
 const ownerPage = location.pathname === "/intel-invites";
+if (!ownerPage) {
+  locale.value = "zh";
+  document.documentElement.lang = "zh-CN";
+}
 const code = ref("");
+const inviteProof = ref("");
 const registration = ref(false);
 const name = ref("");
 const contact = ref("");
@@ -42,8 +47,11 @@ const created = ref<{ code: string; link: string }>();
 const copyState = ref(false);
 const t = computed(() => locale.value === "zh" ? {
   home: "返回主页", preview: "公开情报", login: "情报引擎", manage: "邀请管理",
-  description: "输入邀请码，查看完整情报。", code: "邀请码", ownerPassword: "管理密码", enter: "进入情报引擎", manageEnter: "进入管理",
-  logging: "正在验证…", loading: "正在读取邀请…", badCode: "邀请码无效、已用过或已失效。", badOwner: "管理密码不正确。",
+  description: "首次使用短码，请打开专属邀请链接并完成登记。", code: "邀请码", ownerPassword: "管理密码", enter: "进入情报引擎", manageEnter: "进入管理",
+  returning: "有效期内，用同一浏览器可以直接回访。如需重新验证，可以再输入原邀请码。换浏览器、清除网站数据或邀请过期后，请联系邀请人。",
+  linkNeeded: "请打开邀请人发给你的专属链接，再使用这个短码。",
+  shareHint: "首次访问请分享完整邀请链接。",
+  logging: "正在验证…", loading: "正在读取邀请…", badCode: "邀请码无效或已过期。", badOwner: "管理密码不正确。",
   limited: "操作过于频繁，请稍后重试。", unavailable: "连接暂时不可用，请重试。",
   label: "受邀人备注", expires: "访问截止时间", create: "生成专属邀请", new: "分享这条邀请",
   copy: "复制链接", copied: "已复制", manual: "请选择并复制链接。", codeOnly: "邀请码",
@@ -64,9 +72,12 @@ const t = computed(() => locale.value === "zh" ? {
   sections: { home: "情报总览", "ai-dynamics": "AI 资讯", industry: "产业动态", "policy-intel": "政策情报", papers: "前沿论文" },
 } : {
   home: "Home", preview: "Public preview", login: "Intelligence Engine", manage: "Manage invites",
-  description: "Enter your invite code to open the full intelligence site.", code: "Invite code", ownerPassword: "Admin password",
+  description: "If this is your first visit with a short code, open your invitation link and register.", code: "Invite code", ownerPassword: "Admin password",
+  returning: "Return in the same browser until your invitation expires. You can reuse your code if prompted. Contact your inviter if you switch browsers, clear site data, or your invitation expires.",
+  linkNeeded: "Open the invitation link from your inviter to use this short code.",
+  shareHint: "Share the full invitation link for a first visit.",
   enter: "Open Intelligence Engine", manageEnter: "Continue", logging: "Checking…", loading: "Loading invites…",
-  badCode: "This invite code is invalid, already used, or expired.", badOwner: "The admin password is incorrect.",
+  badCode: "This invite code is invalid or has expired.", badOwner: "The admin password is incorrect.",
   limited: "Too many attempts. Try again shortly.", unavailable: "Couldn’t connect. Try again.",
   label: "Recipient note", expires: "Access expires", create: "Create an invite", new: "Share this invitation",
   copy: "Copy link", copied: "Copied", manual: "Select and copy the link.", codeOnly: "Invite code",
@@ -212,6 +223,7 @@ async function signIn() {
   busy.value = true;
   try {
     const payload: Record<string, string | boolean> = ownerPage ? { password: code.value } : { code: code.value.trim().toLowerCase() };
+    if (!ownerPage && inviteProof.value) payload.proof = inviteProof.value;
     if (!ownerPage && registration.value) Object.assign(payload, {
       name: name.value, contact: contact.value, affiliation: affiliation.value,
       company: company.value, consent: consent.value,
@@ -228,8 +240,9 @@ async function signIn() {
         document.getElementById("invite-name")?.focus();
         return;
       }
+      const result = !ownerPage && response.status === 403 ? await response.json() : null;
       error.value = response.status === 401 ? (ownerPage ? t.value.badOwner : t.value.badCode)
-        : !ownerPage && response.status === 403 ? t.value.bound
+        : result ? (result.error === "invite_link_required" ? t.value.linkNeeded : t.value.bound)
         : response.status === 422 ? t.value.invalidProfile : resultMessage(response.status);
       await nextTick();
       if (!registration.value) codeField.value?.focus();
@@ -261,7 +274,8 @@ async function manage(action: "invites" | "revoke" | "expiry", id = "") {
     }
     if (action === "invites") {
       const data = await response.json();
-      created.value = { code: data.code, link: `${location.origin}/intel-access#${data.code}` };
+      const fragment = data.shortCode ? `${data.shortCode}.${data.code}` : data.code;
+      created.value = { code: data.shortCode || data.code, link: `${location.origin}/intel-access#${fragment}` };
       copyState.value = false;
       label.value = "";
     } else if (action === "expiry") {
@@ -292,8 +306,10 @@ function readInviteLink() {
   const fragment = location.hash.slice(1);
   if (!fragment) return;
   history.replaceState(null, "", location.pathname);
-  if (/^[a-f0-9]{48}$/i.test(fragment)) {
-    code.value = fragment;
+  const short = /^([2-9A-HJ-NP-Z]{2}-[2-9A-HJ-NP-Z]{2})\.([a-f0-9]{48})$/i.exec(fragment);
+  if (short || /^[a-f0-9]{48}$/i.test(fragment)) {
+    inviteProof.value = short?.[2]?.toLowerCase() ?? "";
+    code.value = short?.[1]?.toUpperCase() ?? fragment;
     registration.value = false;
     error.value = "";
   }
@@ -321,19 +337,22 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <header class="access-header">
-    <a class="brand" href="/" :aria-label="t.home"><Logo /></a>
+  <header :class="['access-header', { 'access-header-guest': !ownerPage }]">
+    <a v-if="ownerPage" class="brand" href="/" :aria-label="t.home"><Logo /></a>
     <div class="header-links"><a href="/intel-preview">{{ t.preview }}</a><LangSwitch /></div>
   </header>
   <main :class="['access', { 'access-admin': authenticated }]">
     <h1>{{ ownerPage ? t.manage : t.login }}</h1>
     <p v-if="!ownerPage" class="intro">{{ t.description }}</p>
+    <p v-if="!ownerPage" id="invite-returning" class="returning">{{ t.returning }}</p>
     <p v-if="loading" role="status" class="intro">{{ t.loading }}</p>
     <form v-else-if="!authenticated" class="access-form" @submit.prevent="signIn">
       <label>
         <span>{{ ownerPage ? t.ownerPassword : t.code }}</span>
-        <input ref="codeField" v-model="code" type="password" :autocomplete="ownerPage ? 'current-password' : 'off'" autocapitalize="off"
-          spellcheck="false" required :maxlength="ownerPage ? 128 : 64" :aria-invalid="!!error" :aria-describedby="error ? 'access-error' : undefined"
+        <input ref="codeField" v-model="code" :type="ownerPage || code.length > 5 ? 'password' : 'text'"
+          :autocomplete="ownerPage ? 'current-password' : 'off'" :autocapitalize="ownerPage ? 'off' : 'characters'"
+          :placeholder="ownerPage ? undefined : 'AB-CD'" spellcheck="false" required :maxlength="ownerPage ? 128 : 64"
+          :aria-invalid="!!error" :aria-describedby="error ? 'access-error' : ownerPage ? undefined : 'invite-returning'"
           @input="registration = false" />
       </label>
       <fieldset v-if="registration" class="registration">
@@ -390,6 +409,7 @@ onUnmounted(() => {
           </form>
           <section v-if="created" class="share">
             <h3>{{ t.new }}</h3>
+            <p class="invite-meta">{{ t.shareHint }}</p>
             <div class="share-line">
               <input ref="copyField" readonly :value="created.link" :aria-label="t.new" @focus="copyField?.select()" />
               <Button variant="theme" type="button" @click="copyLink">{{ copyState ? t.copied : t.copy }}</Button>
@@ -494,6 +514,7 @@ onUnmounted(() => {
 
 <style scoped>
 .access-header { max-width: 74rem; margin-inline: auto; padding: 1.25rem var(--space-outer); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.access-header-guest { justify-content: flex-end; }
 .brand { width: clamp(5.3rem, 18vw, 8rem); }
 .header-links { display: flex; align-items: center; gap: clamp(.6rem, 2.5vw, 1.25rem); font-weight: 800; }
 .header-links > a:hover { text-decoration: underline; text-underline-offset: .3em; }
@@ -504,6 +525,7 @@ h1 { font-size: clamp(2.75rem, 8vw, 5rem); font-weight: 900; line-height: 1; let
 h2 { font-size: 1.4rem; font-weight: 900; }
 h3 { font-size: 1rem; font-weight: 850; }
 .intro { margin-top: 1rem; color: var(--color-text-300); font-size: 1.08rem; line-height: 1.55; }
+.returning { margin-top: .7rem; color: var(--color-text-300); font-size: .9rem; line-height: 1.6; }
 .access-form, .admin-form { margin-top: 1.7rem; padding-top: 1.4rem; border-top: 1px solid var(--color-grayscale-500); display: grid; gap: 1rem; }
 .admin-form { margin: 0; border: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
 label { display: grid; gap: .42rem; min-width: 0; font-weight: 800; }
