@@ -132,7 +132,7 @@ def short_code(credential_digest):
     return letters[:2] + '-' + letters[2:]
 
 
-def guest_credential(connection, body, now, device):
+def guest_credential(connection, body, device):
     code = body.get('code')
     if not isinstance(code, str):
         return None, 'invalid_code'
@@ -150,11 +150,24 @@ def guest_credential(connection, body, now, device):
         return None, 'invalid_code'
     if device:
         rows = connection.execute('''SELECT i.digest FROM intel_registration r JOIN intel_invite i ON i.id=r.invite_id
-            WHERE r.device_digest=? AND i.revoked IS NULL AND (i.expires IS NULL OR i.expires>?)''', (digest(device), now))
+            WHERE r.device_digest=? AND i.revoked IS NULL''', (digest(device),))
         matches = [row['digest'] for row in rows if short_code(row['digest']) == code]
         if len(matches) == 1:
             return matches[0], None
     return None, 'invite_link_required'
+
+
+def trial_ended(connection, environ, now):
+    device = cookie_token(environ, DEVICE_COOKIE)
+    if not device:
+        return False
+    session = cookie_token(environ, COOKIE)
+    row = connection.execute('''SELECT i.revoked, i.expires
+        FROM intel_registration r JOIN intel_invite i ON i.id=r.invite_id
+        LEFT JOIN intel_session s ON s.invite_id=i.id AND s.digest=?
+        WHERE r.device_digest=? ORDER BY s.digest IS NOT NULL DESC, r.registered DESC, i.created DESC, i.id
+        LIMIT 1''', (digest(session) if session else '', digest(device))).fetchone()
+    return bool(row and (row['revoked'] is not None or (row['expires'] is not None and row['expires'] <= now)))
 
 
 def redeem(connection, body, owner, now, environ):
@@ -166,14 +179,15 @@ def redeem(connection, body, owner, now, environ):
         credential_digest = verified['digest']
     else:
         device = cookie_token(environ, DEVICE_COOKIE)
-        credential_digest, error = guest_credential(connection, body, now, device)
+        credential_digest, error = guest_credential(connection, body, device)
         if error:
             return error, []
     connection.execute('BEGIN IMMEDIATE')
-    row = connection.execute('''SELECT * FROM intel_invite WHERE digest=? AND revoked IS NULL
-        AND (expires IS NULL OR expires>?)''', (credential_digest, now)).fetchone()
+    row = connection.execute('SELECT * FROM intel_invite WHERE digest=? AND revoked IS NULL', (credential_digest,)).fetchone()
     if not row or (row['kind'] == 'owner') != owner:
         return 'invalid_code', []
+    if row['expires'] is not None and row['expires'] <= now:
+        return ('invalid_code' if owner else 'trial_ended'), []
     cookies = []
     if not owner:
         registration = connection.execute('SELECT device_digest FROM intel_registration WHERE invite_id=?',
@@ -288,6 +302,8 @@ def application(environ, start, connect, response, origin):
                 if not active_session(connection, environ, OWNER_COOKIE, now):
                     return send('401 Unauthorized', {'error': 'owner_required'})
                 return send('200 OK', {'invites': list_invites(connection, now)})
+            if path == '/api/intel/status' and method == 'GET':
+                return send('200 OK', {'ended': trial_ended(connection, environ, now)})
             if method != 'POST':
                 return send('405 Method Not Allowed', {'error': 'method'})
             if environ.get('HTTP_ORIGIN') != origin or environ.get('HTTP_SEC_FETCH_SITE') not in (None, '', 'same-origin'):
@@ -298,7 +314,7 @@ def application(environ, start, connect, response, origin):
                 error, cookies = redeem(connection, body, owner, now, environ)
                 if error:
                     status = {'registration_required': '409 Conflict', 'device_mismatch': '403 Forbidden',
-                              'invite_link_required': '403 Forbidden'}
+                              'invite_link_required': '403 Forbidden', 'trial_ended': '410 Gone'}
                     return send(status.get(error, '401 Unauthorized'), {'error': error})
                 connection.commit()
                 return send('200 OK', {}, cookies)

@@ -20,6 +20,13 @@ if (!ownerPage) {
 const code = ref("");
 const inviteProof = ref("");
 const registration = ref(false);
+const trialEnded = ref(false);
+const contactCopyNotice = ref("");
+const serviceContacts = [
+  { name: "邹欣", email: "zouxin@bza.edu.cn" },
+  { name: "孙铭浩", email: "sunminghao@zgci.ac.cn" },
+];
+const serviceWeChat = "NoneAlieZ";
 const name = ref("");
 const contact = ref("");
 const affiliation = ref<"personal" | "company">("personal");
@@ -51,6 +58,9 @@ const t = computed(() => locale.value === "zh" ? {
   returning: "有效期内，用同一浏览器可以直接回访。如需重新验证，可以再输入原邀请码。换浏览器、清除网站数据或邀请过期后，请联系邀请人。",
   linkNeeded: "请打开邀请人发给你的专属链接，再使用这个短码。",
   shareHint: "首次访问请分享完整邀请链接。",
+  trialEnded: "试用期已结束",
+  trialContact: "如果想继续试用或体验完整服务，请联系邹欣或孙铭浩。",
+  wechat: "微信", copyContact: "复制", contactCopied: "已复制到剪贴板", contactCopyFailed: "复制失败，请手动复制。",
   logging: "正在验证…", loading: "正在读取邀请…", badCode: "邀请码无效或已过期。", badOwner: "管理密码不正确。",
   limited: "操作过于频繁，请稍后重试。", unavailable: "连接暂时不可用，请重试。",
   label: "受邀人备注", expires: "访问截止时间", create: "生成专属邀请", new: "分享这条邀请",
@@ -76,6 +86,9 @@ const t = computed(() => locale.value === "zh" ? {
   returning: "Return in the same browser until your invitation expires. You can reuse your code if prompted. Contact your inviter if you switch browsers, clear site data, or your invitation expires.",
   linkNeeded: "Open the invitation link from your inviter to use this short code.",
   shareHint: "Share the full invitation link for a first visit.",
+  trialEnded: "Your trial has ended",
+  trialContact: "Contact 邹欣 or 孙铭浩 to continue your trial or try the full service.",
+  wechat: "WeChat", copyContact: "Copy", contactCopied: "Copied to clipboard", contactCopyFailed: "Couldn’t copy. Please copy the text manually.",
   enter: "Open Intelligence Engine", manageEnter: "Continue", logging: "Checking…", loading: "Loading invites…",
   badCode: "This invite code is invalid or has expired.", badOwner: "The admin password is incorrect.",
   limited: "Too many attempts. Try again shortly.", unavailable: "Couldn’t connect. Try again.",
@@ -234,6 +247,11 @@ async function signIn() {
       if (ownerPage) await refresh();
       else location.replace("/intel/");
     } else {
+      if (!ownerPage && response.status === 410) {
+        trialEnded.value = true;
+        registration.value = false;
+        return;
+      }
       if (!ownerPage && response.status === 409) {
         registration.value = true;
         await nextTick();
@@ -302,6 +320,15 @@ async function copyLink() {
   }
 }
 
+async function copyContact(value: string) {
+  try {
+    await navigator.clipboard.writeText(value);
+    contactCopyNotice.value = t.value.contactCopied;
+  } catch {
+    contactCopyNotice.value = t.value.contactCopyFailed;
+  }
+}
+
 function readInviteLink() {
   const fragment = location.hash.slice(1);
   if (!fragment) return;
@@ -319,6 +346,10 @@ onMounted(async () => {
   if (!ownerPage) {
     readInviteLink();
     window.addEventListener("hashchange", readInviteLink);
+    try {
+      const response = await request("status");
+      if (response.ok && (await response.json()).ended) trialEnded.value = true;
+    } catch { /* An unavailable status check does not block entering a new invitation. */ }
     return;
   }
   activityTimer = window.setInterval(resumeActivity, 15000);
@@ -343,8 +374,25 @@ onUnmounted(() => {
   </header>
   <main :class="['access', { 'access-admin': authenticated }]">
     <h1>{{ ownerPage ? t.manage : t.login }}</h1>
-    <p v-if="!ownerPage" class="intro">{{ t.description }}</p>
-    <p v-if="!ownerPage" id="invite-returning" class="returning">{{ t.returning }}</p>
+    <aside v-if="!ownerPage && trialEnded" class="trial-notice" aria-labelledby="trial-ended">
+      <div role="status">
+        <h2 id="trial-ended">{{ t.trialEnded }}</h2>
+        <p>{{ t.trialContact }}</p>
+      </div>
+      <dl>
+        <div v-for="person in serviceContacts" :key="person.email">
+          <dt>{{ person.name }}</dt>
+          <dd><button type="button" :aria-label="t.copyContact + ' ' + person.email" @click="copyContact(person.email)">{{ person.email }}</button></dd>
+        </div>
+        <div>
+          <dt>{{ t.wechat }}</dt>
+          <dd><button type="button" :aria-label="t.copyContact + ' ' + serviceWeChat" @click="copyContact(serviceWeChat)">{{ serviceWeChat }}</button></dd>
+        </div>
+      </dl>
+      <p v-if="contactCopyNotice" class="invite-meta" role="status">{{ contactCopyNotice }}</p>
+    </aside>
+    <p v-else-if="!ownerPage" class="intro">{{ t.description }}</p>
+    <p v-if="!ownerPage && !trialEnded" id="invite-returning" class="returning">{{ t.returning }}</p>
     <p v-if="loading" role="status" class="intro">{{ t.loading }}</p>
     <form v-else-if="!authenticated" class="access-form" @submit.prevent="signIn">
       <label>
@@ -352,7 +400,7 @@ onUnmounted(() => {
         <input ref="codeField" v-model="code" :type="ownerPage || code.length > 5 ? 'password' : 'text'"
           :autocomplete="ownerPage ? 'current-password' : 'off'" :autocapitalize="ownerPage ? 'off' : 'characters'"
           :placeholder="ownerPage ? undefined : 'AB-CD'" spellcheck="false" required :maxlength="ownerPage ? 128 : 64"
-          :aria-invalid="!!error" :aria-describedby="error ? 'access-error' : ownerPage ? undefined : 'invite-returning'"
+          :aria-invalid="!!error" :aria-describedby="error ? 'access-error' : ownerPage ? undefined : trialEnded ? 'trial-ended' : 'invite-returning'"
           @input="registration = false" />
       </label>
       <fieldset v-if="registration" class="registration">
@@ -526,6 +574,14 @@ h2 { font-size: 1.4rem; font-weight: 900; }
 h3 { font-size: 1rem; font-weight: 850; }
 .intro { margin-top: 1rem; color: var(--color-text-300); font-size: 1.08rem; line-height: 1.55; }
 .returning { margin-top: .7rem; color: var(--color-text-300); font-size: .9rem; line-height: 1.6; }
+.trial-notice { margin: 1rem 0; padding: 1rem; border: 1px solid var(--color-beige-700); border-radius: .8rem; background: var(--color-beige-500); }
+.trial-notice h2 { margin-bottom: .35rem; }
+.trial-notice dl { margin: .65rem 0 0; display: grid; gap: .3rem; }
+.trial-notice dl > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .65rem; }
+.trial-notice dt { min-width: 3rem; font-weight: 750; }
+.trial-notice dd { margin: 0; }
+.trial-notice button { min-height: 2.3rem; padding: .25rem .55rem; border: 1px solid var(--color-beige-700); border-radius: .5rem; background: var(--color-beige-400); color: var(--color-dark-blue-500); user-select: text; }
+.trial-notice button:hover { text-decoration: underline; text-underline-offset: .18rem; }
 .access-form, .admin-form { margin-top: 1.7rem; padding-top: 1.4rem; border-top: 1px solid var(--color-grayscale-500); display: grid; gap: 1rem; }
 .admin-form { margin: 0; border: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
 label { display: grid; gap: .42rem; min-width: 0; font-weight: 800; }

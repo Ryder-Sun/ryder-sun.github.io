@@ -128,7 +128,7 @@ def response(start, status, payload, extra=()):
 def application(environ, start_response):
     path = environ.get('PATH_INFO', '')
     if path in ('/_intel_auth', '/api/intel/redeem', '/api/intel/owner', '/api/intel/invites', '/api/intel/revoke',
-                '/api/intel/expiry', '/api/intel/activity'):
+                '/api/intel/expiry', '/api/intel/activity', '/api/intel/status'):
         return intel_invites.application(environ, start_response, invite_connection, response, ORIGIN)
     if path not in ('/api/site/contact', '/api/site/metrics'):
         return response(start_response, '404 Not Found', {'error': 'not_found'})

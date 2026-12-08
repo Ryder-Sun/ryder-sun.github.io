@@ -101,6 +101,19 @@ class RegistrationTest(unittest.TestCase):
         self.assertEqual(self.request('revoke', {'id': invite['id']}, self.owner)[0], 200)
         self.assertEqual(self.request('redeem', {'code': short}, device)[0], 403)
 
+    def test_expired_trial_is_visible_only_to_the_bound_browser(self):
+        invite = self.create()
+        guest = self.cookies(self.request('redeem', {'code': invite['code'], **PROFILE}))
+        device = next(cookie for cookie in guest.split('; ') if cookie.startswith(intel_invites.DEVICE_COOKIE + '='))
+        self.assertEqual(self.request('status', cookies=guest)[2], {'ended': False})
+        after_expiry = (datetime.now(timezone.utc) + timedelta(days=2)).timestamp()
+        with patch.object(intel_invites, 'time', return_value=after_expiry), patch.object(intel_auth, 'time', return_value=after_expiry):
+            self.assertEqual(self.request('status', cookies=guest)[2], {'ended': True})
+            self.assertEqual(self.request('status', cookies=device)[2], {'ended': True})
+            self.assertEqual(self.request('status')[2], {'ended': False})
+            self.assertEqual(self.request('redeem', {'code': invite['shortCode']}, device)[0], 410)
+            self.assertEqual(self.request('', cookies=guest, auth=True)[0], 401)
+
     def test_activity_is_per_invite_and_owner_only_and_expiry_can_change(self):
         invite = self.create()
         guest = self.cookies(self.request('redeem', {'code': invite['code'], **PROFILE}))
