@@ -12,32 +12,15 @@ type Invite = {
   used: number | null; revoked: number | null; name: string | null; contact: string | null;
   affiliation: "personal" | "company" | null; company: string | null; activity: Activity[];
 };
-const ownerPage = location.pathname === "/intel-invites";
-if (!ownerPage) {
-  locale.value = "zh";
-  document.documentElement.lang = "zh-CN";
-}
 const code = ref("");
-const inviteProof = ref("");
-const registration = ref(false);
-const trialEnded = ref(false);
-const contactCopyNotice = ref("");
-const serviceContacts = [
-  { name: "邹欣", email: "zouxin@bza.edu.cn" },
-  { name: "孙铭浩", email: "sunminghao@zgci.ac.cn" },
-];
-const serviceWeChat = "NoneAlieZ";
-const name = ref("");
-const contact = ref("");
-const affiliation = ref<"personal" | "company">("personal");
-const company = ref("");
-const consent = ref(false);
+const trialOrigin = import.meta.env.VITE_INTEL_ORIGIN === "https://intel.ryder-sun-ai.com"
+  ? "https://intel.ryder-sun-ai.com" : location.origin;
 const editing = ref("");
 const editExpiry = ref("");
 const label = ref("");
 const expires = ref(localValue(new Date(Date.now() + 7 * 86400000)));
 const authenticated = ref(false);
-const loading = ref(ownerPage);
+const loading = ref(true);
 const busy = ref(false);
 const refreshing = ref(false);
 let activityTimer: number | undefined;
@@ -53,14 +36,9 @@ const expandedPerson = ref("");
 const created = ref<{ code: string; link: string }>();
 const copyState = ref(false);
 const t = computed(() => locale.value === "zh" ? {
-  home: "返回主页", preview: "公开情报", login: "情报引擎", manage: "邀请管理",
-  description: "首次使用短码，请打开专属邀请链接并完成登记。", code: "邀请码", ownerPassword: "管理密码", enter: "进入情报引擎", manageEnter: "进入管理",
-  returning: "有效期内，用同一浏览器可以直接回访。如需重新验证，可以再输入原邀请码。换浏览器、清除网站数据或邀请过期后，请联系邀请人。",
-  linkNeeded: "请打开邀请人发给你的专属链接，再使用这个短码。",
+  home: "返回主页", preview: "公开情报", personal: "个人", manage: "邀请管理",
+  ownerPassword: "管理密码", enter: "进入情报引擎", manageEnter: "进入管理",
   shareHint: "首次访问请分享完整邀请链接。",
-  trialEnded: "试用期已结束",
-  trialContact: "如果想继续试用或体验完整服务，请联系邹欣或孙铭浩。",
-  wechat: "微信", copyContact: "复制", contactCopied: "已复制到剪贴板", contactCopyFailed: "复制失败，请手动复制。",
   logging: "正在验证…", loading: "正在读取邀请…", badCode: "邀请码无效或已过期。", badOwner: "管理密码不正确。",
   limited: "操作过于频繁，请稍后重试。", unavailable: "连接暂时不可用，请重试。",
   label: "受邀人备注", expires: "访问截止时间", create: "生成专属邀请", new: "分享这条邀请",
@@ -68,27 +46,17 @@ const t = computed(() => locale.value === "zh" ? {
   list: "受邀人员", empty: "还没有邀请。", unused: "待登记", active: "访问有效", revoked: "已撤销",
   expired: "已到期", permanent: "永久有效", revoke: "撤销", confirm: "确认撤销", cancel: "取消",
   revokeDone: "已撤销，已登录的访客也将失去访问权限。", invalidForm: "填写备注并选择未来一年内的截止时间。",
-  name: "姓名", contact: "联系方式（邮箱、微信或手机）", affiliation: "访问名义", company: "公司名称",
-  personal: "个人", organization: "公司", registration: "首次登记",
-  bound: "邀请已绑定其他浏览器。请使用原浏览器，或联系邀请人换发。",
-  privacy: "隐私说明", consent: "我同意登记这些信息，并记录我在情报引擎内访问的板块、停留时间和打开的帖子。",
-  device: "登记后绑定当前浏览器，有效期内可反复进入。", invalidProfile: "请检查姓名、联系方式和公司名称。",
   activity: "访问记录（近 90 天）", noActivity: "暂无访问记录。", visits: "次访问", time: "分钟可见停留",
   refreshActivity: "刷新访问记录", opened: "次打开",
   overview: "行为总览", window: "近 90 天", visitors: "有访问记录的人", sectionViews: "板块访问", postOpens: "帖子打开",
   viewingTime: "可见停留分钟", sectionBreakdown: "各板块活动", person: "人员", access: "访问权限", details: "详情", hide: "收起",
   search: "搜索姓名、联系方式或邀请备注", noResults: "没有匹配的人员或邀请。", issue: "新建邀请", invitations: "邀请", moreInvites: "个邀请",
   last: "最近访问", edit: "调整有效期", save: "保存", changed: "有效期已更新。", noEdit: "该邀请已到期或撤销。",
-  sections: { home: "情报总览", "ai-dynamics": "AI 资讯", industry: "产业动态", "policy-intel": "政策情报", papers: "前沿论文" },
+  sections: { home: "情报总览", "ai-dynamics": "AI 资讯", industry: "产业动态", "policy-intel": "政策情报", papers: "前沿论文", "university-eco": "高校资讯", "tech-frontier": "工会与法律", following: "我的关注", favorites: "我的收藏" },
 } : {
-  home: "Home", preview: "Public preview", login: "Intelligence Engine", manage: "Manage invites",
-  description: "If this is your first visit with a short code, open your invitation link and register.", code: "Invite code", ownerPassword: "Admin password",
-  returning: "Return in the same browser until your invitation expires. You can reuse your code if prompted. Contact your inviter if you switch browsers, clear site data, or your invitation expires.",
-  linkNeeded: "Open the invitation link from your inviter to use this short code.",
+  home: "Home", preview: "Public preview", personal: "Individual", manage: "Manage invites",
+  ownerPassword: "Admin password",
   shareHint: "Share the full invitation link for a first visit.",
-  trialEnded: "Your trial has ended",
-  trialContact: "Contact 邹欣 or 孙铭浩 to continue your trial or try the full service.",
-  wechat: "WeChat", copyContact: "Copy", contactCopied: "Copied to clipboard", contactCopyFailed: "Couldn’t copy. Please copy the text manually.",
   enter: "Open Intelligence Engine", manageEnter: "Continue", logging: "Checking…", loading: "Loading invites…",
   badCode: "This invite code is invalid or has expired.", badOwner: "The admin password is incorrect.",
   limited: "Too many attempts. Try again shortly.", unavailable: "Couldn’t connect. Try again.",
@@ -97,18 +65,13 @@ const t = computed(() => locale.value === "zh" ? {
   list: "Invitees", empty: "No invitations yet.", unused: "Pending registration", active: "Active access", revoked: "Revoked",
   expired: "Expired", permanent: "No expiry", revoke: "Revoke", confirm: "Confirm revoke", cancel: "Cancel",
   revokeDone: "Invitation revoked, including any active sessions.", invalidForm: "Enter a note and an expiry within the next year.",
-  name: "Name", contact: "Contact (email, WeChat, or phone)", affiliation: "Visiting as", company: "Company name",
-  personal: "Individual", organization: "Company", registration: "First-time registration",
-  bound: "This invite is linked to another browser. Use that browser or ask your inviter for a replacement.",
-  privacy: "Privacy notice", consent: "I agree to provide these details and have my section visits, viewing time, and opened posts recorded.",
-  device: "Register to bind this browser. You can return until your access expires.", invalidProfile: "Check your name, contact details, and company.",
   activity: "Activity (last 90 days)", noActivity: "No visits recorded.", visits: "visits", time: "minutes visible",
   refreshActivity: "Refresh activity", opened: "opens",
   overview: "Activity overview", window: "Last 90 days", visitors: "Visitors with activity", sectionViews: "Section views", postOpens: "Post opens",
   viewingTime: "Visible minutes", sectionBreakdown: "Activity by section", person: "Person", access: "Access", details: "Details", hide: "Hide",
   search: "Search by name, contact, or invite note", noResults: "No matching people or invitations.", issue: "New invitation", invitations: "Invitations", moreInvites: "invitations",
   last: "Last visit", edit: "Change expiry", save: "Save", changed: "Expiry updated.", noEdit: "The invite already expired or was revoked.",
-  sections: { home: "Overview", "ai-dynamics": "AI news", industry: "Industry", "policy-intel": "Policy", papers: "Research papers" },
+  sections: { home: "Overview", "ai-dynamics": "AI news", industry: "Industry", "policy-intel": "Policy", papers: "Research papers", "university-eco": "Universities", "tech-frontier": "Labor & law", following: "Following", favorites: "Bookmarks" },
 });
 
 useTranslations();
@@ -235,35 +198,14 @@ async function signIn() {
   error.value = "";
   busy.value = true;
   try {
-    const payload: Record<string, string | boolean> = ownerPage ? { password: code.value } : { code: code.value.trim().toLowerCase() };
-    if (!ownerPage && inviteProof.value) payload.proof = inviteProof.value;
-    if (!ownerPage && registration.value) Object.assign(payload, {
-      name: name.value, contact: contact.value, affiliation: affiliation.value,
-      company: company.value, consent: consent.value,
-    });
-    const response = await request(ownerPage ? "owner" : "redeem", payload);
+    const response = await request("owner", { password: code.value });
     if (response.ok) {
       code.value = "";
-      if (ownerPage) await refresh();
-      else location.replace("/intel/");
+      await refresh();
     } else {
-      if (!ownerPage && response.status === 410) {
-        trialEnded.value = true;
-        registration.value = false;
-        return;
-      }
-      if (!ownerPage && response.status === 409) {
-        registration.value = true;
-        await nextTick();
-        document.getElementById("invite-name")?.focus();
-        return;
-      }
-      const result = !ownerPage && response.status === 403 ? await response.json() : null;
-      error.value = response.status === 401 ? (ownerPage ? t.value.badOwner : t.value.badCode)
-        : result ? (result.error === "invite_link_required" ? t.value.linkNeeded : t.value.bound)
-        : response.status === 422 ? t.value.invalidProfile : resultMessage(response.status);
+      error.value = response.status === 401 ? t.value.badOwner : resultMessage(response.status);
       await nextTick();
-      if (!registration.value) codeField.value?.focus();
+      codeField.value?.focus();
     }
   } catch { error.value = t.value.unavailable; }
   finally { busy.value = false; }
@@ -293,7 +235,7 @@ async function manage(action: "invites" | "revoke" | "expiry", id = "") {
     if (action === "invites") {
       const data = await response.json();
       const fragment = data.shortCode ? `${data.shortCode}.${data.code}` : data.code;
-      created.value = { code: data.shortCode || data.code, link: `${location.origin}/intel-access#${fragment}` };
+      created.value = { code: data.shortCode || data.code, link: `${trialOrigin}/intel-access#${fragment}` };
       copyState.value = false;
       label.value = "";
     } else if (action === "expiry") {
@@ -320,38 +262,7 @@ async function copyLink() {
   }
 }
 
-async function copyContact(value: string) {
-  try {
-    await navigator.clipboard.writeText(value);
-    contactCopyNotice.value = t.value.contactCopied;
-  } catch {
-    contactCopyNotice.value = t.value.contactCopyFailed;
-  }
-}
-
-function readInviteLink() {
-  const fragment = location.hash.slice(1);
-  if (!fragment) return;
-  history.replaceState(null, "", location.pathname);
-  const short = /^([2-9A-HJ-NP-Z]{2}-[2-9A-HJ-NP-Z]{2})\.([a-f0-9]{48})$/i.exec(fragment);
-  if (short || /^[a-f0-9]{48}$/i.test(fragment)) {
-    inviteProof.value = short?.[2]?.toLowerCase() ?? "";
-    code.value = short?.[1]?.toUpperCase() ?? fragment;
-    registration.value = false;
-    error.value = "";
-  }
-}
-
 onMounted(async () => {
-  if (!ownerPage) {
-    readInviteLink();
-    window.addEventListener("hashchange", readInviteLink);
-    try {
-      const response = await request("status");
-      if (response.ok && (await response.json()).ended) trialEnded.value = true;
-    } catch { /* An unavailable status check does not block entering a new invitation. */ }
-    return;
-  }
   activityTimer = window.setInterval(resumeActivity, 15000);
   document.addEventListener("visibilitychange", resumeActivity);
   window.addEventListener("focus", resumeActivity);
@@ -360,7 +271,6 @@ onMounted(async () => {
   finally { loading.value = false; }
 });
 onUnmounted(() => {
-  window.removeEventListener("hashchange", readInviteLink);
   document.removeEventListener("visibilitychange", resumeActivity);
   window.removeEventListener("focus", resumeActivity);
   window.clearInterval(activityTimer);
@@ -368,51 +278,21 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <header :class="['access-header', { 'access-header-guest': !ownerPage }]">
-    <a v-if="ownerPage" class="brand" href="/" :aria-label="t.home"><Logo /></a>
+  <header class="access-header">
+    <a class="brand" href="/" :aria-label="t.home"><Logo /></a>
     <div class="header-links"><a href="/intel-preview">{{ t.preview }}</a><LangSwitch /></div>
   </header>
   <main :class="['access', { 'access-admin': authenticated }]">
-    <h1>{{ ownerPage ? t.manage : t.login }}</h1>
-    <aside v-if="!ownerPage && trialEnded" class="trial-notice" aria-labelledby="trial-ended">
-      <div role="status">
-        <h2 id="trial-ended">{{ t.trialEnded }}</h2>
-        <p>{{ t.trialContact }}</p>
-      </div>
-      <dl>
-        <div v-for="person in serviceContacts" :key="person.email">
-          <dt>{{ person.name }}</dt>
-          <dd><button type="button" :aria-label="t.copyContact + ' ' + person.email" @click="copyContact(person.email)">{{ person.email }}</button></dd>
-        </div>
-        <div>
-          <dt>{{ t.wechat }}</dt>
-          <dd><button type="button" :aria-label="t.copyContact + ' ' + serviceWeChat" @click="copyContact(serviceWeChat)">{{ serviceWeChat }}</button></dd>
-        </div>
-      </dl>
-      <p v-if="contactCopyNotice" class="invite-meta" role="status">{{ contactCopyNotice }}</p>
-    </aside>
-    <p v-else-if="!ownerPage" class="intro">{{ t.description }}</p>
-    <p v-if="!ownerPage && !trialEnded" id="invite-returning" class="returning">{{ t.returning }}</p>
+    <h1>{{ t.manage }}</h1>
     <p v-if="loading" role="status" class="intro">{{ t.loading }}</p>
     <form v-else-if="!authenticated" class="access-form" @submit.prevent="signIn">
       <label>
-        <span>{{ ownerPage ? t.ownerPassword : t.code }}</span>
-        <input ref="codeField" v-model="code" :type="ownerPage || code.length > 5 ? 'password' : 'text'"
-          :autocomplete="ownerPage ? 'current-password' : 'off'" :autocapitalize="ownerPage ? 'off' : 'characters'"
-          :placeholder="ownerPage ? undefined : 'AB-CD'" spellcheck="false" required :maxlength="ownerPage ? 128 : 64"
-          :aria-invalid="!!error" :aria-describedby="error ? 'access-error' : ownerPage ? undefined : trialEnded ? 'trial-ended' : 'invite-returning'"
-          @input="registration = false" />
+        <span>{{ t.ownerPassword }}</span>
+        <input ref="codeField" v-model="code" type="password" autocomplete="current-password"
+          spellcheck="false" required maxlength="128" :aria-invalid="!!error"
+          :aria-describedby="error ? 'access-error' : undefined" />
       </label>
-      <fieldset v-if="registration" class="registration">
-        <legend>{{ t.registration }}</legend>
-        <p class="invite-meta">{{ t.device }}</p>
-        <label><span>{{ t.name }}</span><input id="invite-name" v-model.trim="name" autocomplete="name" maxlength="80" required /></label>
-        <label><span>{{ t.contact }}</span><input v-model.trim="contact" minlength="3" maxlength="160" required /></label>
-        <label><span>{{ t.affiliation }}</span><select v-model="affiliation"><option value="personal">{{ t.personal }}</option><option value="company">{{ t.organization }}</option></select></label>
-        <label v-if="affiliation === 'company'"><span>{{ t.company }}</span><input v-model.trim="company" autocomplete="organization" maxlength="120" required /></label>
-        <label class="registration-consent"><input v-model="consent" type="checkbox" required /><span>{{ t.consent }} <a href="/privacy" target="_blank" rel="noopener">{{ t.privacy }}</a></span></label>
-      </fieldset>
-      <Button variant="accent" type="submit" :disabled="busy">{{ busy ? t.logging : ownerPage ? t.manageEnter : t.enter }}</Button>
+      <Button variant="accent" type="submit" :disabled="busy">{{ busy ? t.logging : t.manageEnter }}</Button>
     </form>
     <template v-else>
       <section class="overview" aria-labelledby="activity-overview">
@@ -562,7 +442,6 @@ onUnmounted(() => {
 
 <style scoped>
 .access-header { max-width: 74rem; margin-inline: auto; padding: 1.25rem var(--space-outer); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.access-header-guest { justify-content: flex-end; }
 .brand { width: clamp(5.3rem, 18vw, 8rem); }
 .header-links { display: flex; align-items: center; gap: clamp(.6rem, 2.5vw, 1.25rem); font-weight: 800; }
 .header-links > a:hover { text-decoration: underline; text-underline-offset: .3em; }
@@ -573,15 +452,6 @@ h1 { font-size: clamp(2.75rem, 8vw, 5rem); font-weight: 900; line-height: 1; let
 h2 { font-size: 1.4rem; font-weight: 900; }
 h3 { font-size: 1rem; font-weight: 850; }
 .intro { margin-top: 1rem; color: var(--color-text-300); font-size: 1.08rem; line-height: 1.55; }
-.returning { margin-top: .7rem; color: var(--color-text-300); font-size: .9rem; line-height: 1.6; }
-.trial-notice { margin: 1rem 0; padding: 1rem; border: 1px solid var(--color-beige-700); border-radius: .8rem; background: var(--color-beige-500); }
-.trial-notice h2 { margin-bottom: .35rem; }
-.trial-notice dl { margin: .65rem 0 0; display: grid; gap: .3rem; }
-.trial-notice dl > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .65rem; }
-.trial-notice dt { min-width: 3rem; font-weight: 750; }
-.trial-notice dd { margin: 0; }
-.trial-notice button { min-height: 2.3rem; padding: .25rem .55rem; border: 1px solid var(--color-beige-700); border-radius: .5rem; background: var(--color-beige-400); color: var(--color-dark-blue-500); user-select: text; }
-.trial-notice button:hover { text-decoration: underline; text-underline-offset: .18rem; }
 .access-form, .admin-form { margin-top: 1.7rem; padding-top: 1.4rem; border-top: 1px solid var(--color-grayscale-500); display: grid; gap: 1rem; }
 .admin-form { margin: 0; border: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
 label { display: grid; gap: .42rem; min-width: 0; font-weight: 800; }
@@ -590,11 +460,6 @@ input[aria-invalid="true"] { border-color: #8a341f; }
 .button { --color-accent-text-400: var(--color-black-400); }
 .button:disabled, button:disabled { opacity: .65; }
 .error, .notice { margin-top: 1rem; font-weight: 800; line-height: 1.4; }
-.registration { display: grid; gap: .8rem; min-width: 0; border: 0; margin: 0; padding: 0; }
-.registration legend { margin-bottom: .4rem; font-weight: 900; }
-.registration-consent { display: flex; align-items: baseline; gap: .5rem; font-size: .86rem; font-weight: 650; }
-.registration-consent input { width: 1rem; min-height: 1rem; flex: 0 0 1rem; accent-color: var(--color-dark-blue-500); }
-.registration-consent a { text-decoration: underline; }
 .overview { margin-top: 1.75rem; border-top: 1px solid var(--color-beige-700); padding-top: 1rem; }
 .overview-totals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem 1rem; margin: .75rem 0 1.25rem; }
 .overview-totals > div { padding: .5rem 0; }

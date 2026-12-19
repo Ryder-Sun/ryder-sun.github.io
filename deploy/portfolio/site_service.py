@@ -12,6 +12,14 @@ from zoneinfo import ZoneInfo
 
 import intel_invites
 
+# The existing internal ticket adapter is installed separately on the main host.
+try:
+    import site_sso
+except ModuleNotFoundError as error:
+    if error.name != 'site_sso':
+        raise
+    site_sso = None
+
 DB = Path(os.environ.get('RYDER_SITE_DB', '/var/lib/ryder-site/site.sqlite3'))
 ORIGIN = os.environ.get('RYDER_SITE_ORIGIN', 'https://ryder-sun-ai.com')
 TZ = ZoneInfo('Asia/Shanghai')
@@ -46,7 +54,7 @@ def connect():
 def init_db():
     with closing(connect()) as connection, connection:
         connection.execute('PRAGMA journal_mode=WAL')
-        connection.executescript(SCHEMA + intel_invites.SCHEMA)
+        connection.executescript(SCHEMA + intel_invites.SCHEMA + (site_sso.SCHEMA if site_sso else ''))
         connection.execute('BEGIN IMMEDIATE')
         if not any(row['name'] == 'detail' for row in connection.execute('PRAGMA table_info(intel_activity)')):
             connection.execute("ALTER TABLE intel_activity ADD COLUMN detail TEXT NOT NULL DEFAULT ''")
@@ -113,6 +121,8 @@ def invite_connection():
 
 def prune(connection, now):
     intel_invites.prune_activity(connection, int(now.timestamp()))
+    if site_sso:
+        connection.execute('DELETE FROM intel_sso_tickets WHERE expires <= ?', (int(now.timestamp()),))
     connection.execute('DELETE FROM intel_session WHERE expires <= ?', (int(now.timestamp()),))
     connection.execute('DELETE FROM page_view WHERE started < ?', ((now - timedelta(days=30)).isoformat(),))
     connection.execute('DELETE FROM inquiry WHERE created < ?', ((now - timedelta(days=180)).isoformat(),))
@@ -127,14 +137,20 @@ def response(start, status, payload, extra=()):
 
 def application(environ, start_response):
     path = environ.get('PATH_INFO', '')
+    intel_host = environ.get('HTTP_HOST') == 'intel.ryder-sun-ai.com'
+    origin = 'https://intel.ryder-sun-ai.com' if intel_host else ORIGIN
+    if not intel_host and site_sso and path in site_sso.PATHS:
+        return site_sso.application(environ, start_response, invite_connection, response, ORIGIN)
+    if intel_host and path in ('/api/site/contact', '/api/intel/owner', '/api/intel/invites', '/api/intel/expiry', '/api/intel/revoke'):
+        return response(start_response, '404 Not Found', {'error': 'not_found'})
     if path in ('/_intel_auth', '/api/intel/redeem', '/api/intel/owner', '/api/intel/invites', '/api/intel/revoke',
-                '/api/intel/expiry', '/api/intel/activity', '/api/intel/status'):
-        return intel_invites.application(environ, start_response, invite_connection, response, ORIGIN)
+                '/api/intel/expiry', '/api/intel/activity', '/api/intel/status', '/api/intel/library'):
+        return intel_invites.application(environ, start_response, invite_connection, response, origin)
     if path not in ('/api/site/contact', '/api/site/metrics'):
         return response(start_response, '404 Not Found', {'error': 'not_found'})
     if environ.get('REQUEST_METHOD') != 'POST':
         return response(start_response, '405 Method Not Allowed', {'error': 'method'}, [('Allow', 'POST')])
-    if environ.get('HTTP_ORIGIN') != ORIGIN or environ.get('HTTP_SEC_FETCH_SITE') not in (None, '', 'same-origin'):
+    if environ.get('HTTP_ORIGIN') != origin or environ.get('HTTP_SEC_FETCH_SITE') not in (None, '', 'same-origin'):
         return response(start_response, '403 Forbidden', {'error': 'origin'})
     if environ.get('CONTENT_TYPE', '').split(';', 1)[0].strip().lower() != 'application/json':
         return response(start_response, '415 Unsupported Media Type', {'error': 'content_type'})

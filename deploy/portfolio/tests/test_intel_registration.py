@@ -15,7 +15,8 @@ import intel_auth
 import intel_invites
 import site_service
 
-PROFILE = {'name': 'Example Visitor', 'contact': 'example@invalid.example',
+PROFILE = {'name': 'Example Visitor', 'contact': 'example@invalid.example', 'notice': intel_invites.NOTICE,
+           'hkProcessing': True, 'analytics': True,
            'affiliation': 'company', 'company': 'Example Company', 'consent': True}
 
 
@@ -31,12 +32,14 @@ class RegistrationTest(unittest.TestCase):
         intel_invites.seed(site_service.invite_connection, io.StringIO(json.dumps(self.codes)))
         self.owner = self.cookies(self.request('owner', {'code': self.codes['owner']}))
 
-    def request(self, route, payload=None, cookies='', *, auth=False):
+    def request(self, route, payload=None, cookies='', *, auth=False, host='ryder-sun-ai.com', origin=None):
         body = json.dumps(payload).encode() if payload is not None else b''
         result = []
+        route, _, query = route.partition('?')
         environ = {'PATH_INFO': '/_intel_auth' if auth else '/api/intel/' + route,
                    'REQUEST_METHOD': 'POST' if payload is not None else 'GET',
-                   'HTTP_ORIGIN': site_service.ORIGIN, 'HTTP_COOKIE': cookies, 'CONTENT_TYPE': 'application/json',
+                   'HTTP_HOST': host, 'QUERY_STRING': query, 'HTTP_ORIGIN': origin or 'https://' + host,
+                   'HTTP_COOKIE': cookies, 'CONTENT_TYPE': 'application/json',
                    'CONTENT_LENGTH': str(len(body)), 'wsgi.input': io.BytesIO(body)}
         app = intel_auth.application if auth else site_service.application
         data = b''.join(app(environ, lambda status, headers: result.extend((int(status.split()[0]), headers))))
@@ -51,6 +54,91 @@ class RegistrationTest(unittest.TestCase):
         status, _, data = self.request('invites', {'label': 'Guest', 'expires': expiry.isoformat()}, self.owner)
         self.assertEqual(status, 201)
         return data
+
+    def catalog(self):
+        edition = site_service.DB.parent / 'edition-one'
+        edition.mkdir()
+        path = edition / '.library'
+        path.write_text(json.dumps({
+            'bookmark': {'article:one': {'title': 'One', 'sourceKey': 'web:uni', 'date': '2026-12-18'},
+                         'article:two': {'title': 'Two', 'sourceKey': 'web:other', 'date': '2026-12-19'}},
+            'source': {'web:uni': {'title': 'University'}}, 'topic': {'ai': {'title': 'AI'}},
+            'event': {'test': {'title': 'Test'}}}))
+        current = edition.parent / 'current'
+        current.symlink_to(edition)
+        self.enterContext(patch.object(intel_invites, 'CATALOG', current / '.library'))
+        return current
+
+    def test_consent_and_tracking_controls(self):
+        invite = self.create()
+        profile = {**PROFILE, 'code': invite['code'], 'analytics': False}
+        for inactive in ({'consent': False}, {'hkProcessing': False}, {'notice': 'obsolete'}):
+            status, _, info = self.request('redeem', {**profile, **inactive})
+            self.assertEqual((status, info['notice']), (409, intel_invites.NOTICE))
+            self.assertNotIn('label', info)
+        visitor = self.cookies(self.request('redeem', profile))
+        self.assertEqual(self.request('status?analytics=1', cookies=visitor)[2], {'allowed': False})
+        event = {'visit': secrets.token_hex(16), 'section': 'following', 'seconds': 0}
+        self.assertEqual(self.request('activity', event, visitor)[0], 403)
+        self.assertEqual(self.request('', cookies=visitor, auth=True)[0], 204)
+        with site_service.invite_connection() as db:
+            self.assertEqual(db.execute('SELECT COUNT(*) FROM intel_activity').fetchone()[0], 0)
+            self.assertEqual(tuple(db.execute('SELECT version,hk_processing,analytics FROM intel_consent').fetchone()),
+                             (intel_invites.NOTICE, 1, 0))
+
+    def test_origin_and_host_separation(self):
+        host = 'intel.ryder-sun-ai.com'
+        data = {**PROFILE, 'code': self.create()['code']}
+        self.assertEqual(self.request('redeem', data, host=host, origin=site_service.ORIGIN)[0], 403)
+        self.assertEqual(self.request('redeem', data, origin='https://' + host)[0], 403)
+        visitor = self.cookies(self.request('redeem', data, host=host))
+        self.assertEqual(self.request('invites', cookies=self.owner, host=host)[0], 404)
+        self.assertEqual(self.request('library', cookies=visitor, host=host)[0], 200)
+        self.assertEqual(self.request('library', {}, visitor, host=host, origin='https://untrusted.example')[0], 403)
+        for section in ('following','favorites','university-eco','tech-frontier'):
+            event = {'visit': secrets.token_hex(16), 'section': section, 'seconds': 5}
+            self.assertEqual(self.request('activity', event, visitor, host=host)[0], 202)
+
+    def test_library_is_scoped_to_active_invite_and_current_edition(self):
+        current = self.catalog()
+        first, second = self.create(), self.create()
+        alice = self.cookies(self.request('redeem', {**PROFILE, 'code': first['code']}))
+        bob = self.cookies(self.request('redeem', {**PROFILE, 'code': second['code']}))
+        mark = {'kind': 'bookmark', 'id': 'article:one', 'active': True}
+        self.assertEqual(self.request('library')[0], 401)
+        self.assertEqual(self.request('library', mark)[0], 401)
+        for invalid in ({'kind': 'owner'}, {'id': ''}, {'active': 1}, {'invite_id': second['id']}, {'url': 'https://example.org'}):
+            self.assertEqual(self.request('library', {**mark, **invalid}, alice)[0], 422)
+        self.assertEqual(self.request('library', {**mark, 'id':'article:unpublished'}, alice)[0], 404)
+        self.assertEqual(self.request('library?invite_id=other', cookies=bob)[0], 422)
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            self.assertEqual([res[0] for res in pool.map(lambda _: self.request('library', mark, alice), range(24))], [200]*24)
+        self.assertEqual(len(self.request('library', cookies=alice)[2]['items']), 1)
+        for kind, key in [('source','web:uni'), ('event','test'), ('topic','ai')]:
+            self.assertEqual(self.request('library', {'kind': kind,'id':key,'active':True}, alice)[0], 200)
+        self.assertEqual({i['id'] for i in self.request('library?view=feed', cookies=alice)[2]['items']},
+                         {'article:one', 'ai', 'test'})
+        self.assertEqual(self.request('library?view=feed&source=web:other', cookies=alice)[2]['items'], [])
+        self.assertEqual(self.request('library?view=saved', cookies=bob)[2]['items'], [])
+        self.assertEqual(self.request('library', dict(mark, active=False), bob)[0], 200)
+        self.assertEqual(len(self.request('library', cookies=alice)[2]['items']), 4)
+        new = current.parent / 'edition-two'
+        new.mkdir()
+        (new / '.library').write_text(json.dumps({k:{} for k in intel_invites.LIBRARY_KINDS}))
+        current.unlink()
+        current.symlink_to(new)
+        items = self.request('library?view=saved', cookies=alice)[2]['items']
+        self.assertTrue(all(not row['available'] and 'title' not in row for row in items))
+        self.assertEqual(self.request('library', dict(mark,active=False), alice)[0], 200)
+        with patch.object(intel_invites, 'time', return_value=datetime.now().timestamp()+2*86400):
+            self.assertEqual(self.request('library', cookies=alice)[0], 401)
+        self.request('revoke', {'id': first['id']}, self.owner)
+        self.assertEqual(self.request('library', cookies=alice)[0], 401)
+        self.assertEqual(self.request('library', mark, alice)[0], 401)
+        with site_service.invite_connection() as db:
+            intel_invites.prune_activity(db, int(datetime.now().timestamp()) + 95*86400)
+            for table in ('intel_library','intel_consent','intel_registration'):
+                self.assertEqual(db.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0], 0)
 
     def test_owner_password_replaces_code_and_ends_only_owner_sessions(self):
         invite = self.create()

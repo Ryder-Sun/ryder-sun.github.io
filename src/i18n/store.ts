@@ -15,6 +15,7 @@ export const translations = ref<Record<string, string>>({});
 
 // A deliberate language choice wins over a delayed geographic lookup.
 async function detectLocale() {
+  if (location.pathname === "/intel-access" || location.pathname === "/intel-access.html") return;
   try {
     if (sessionStorage.getItem("ryder-locale")) return;
     const response = await fetch("/api/site/locale", { cache: "no-store", signal: AbortSignal.timeout(3000) });

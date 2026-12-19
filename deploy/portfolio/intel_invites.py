@@ -4,8 +4,11 @@ import re
 import secrets
 import sqlite3
 from datetime import datetime
+from functools import lru_cache
 from http.cookies import CookieError, SimpleCookie
+from pathlib import Path
 from time import time
+from urllib.parse import parse_qs
 
 SCHEMA = '''
 CREATE TABLE IF NOT EXISTS intel_invite (
@@ -30,6 +33,15 @@ CREATE TABLE IF NOT EXISTS intel_activity (
   PRIMARY KEY (invite_id, visit)
 );
 CREATE INDEX IF NOT EXISTS intel_activity_started ON intel_activity(started);
+CREATE TABLE IF NOT EXISTS intel_consent (
+  invite_id TEXT PRIMARY KEY REFERENCES intel_invite(id),
+  version TEXT NOT NULL, accepted INTEGER NOT NULL, hk_processing INTEGER NOT NULL, analytics INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS intel_library (
+  invite_id TEXT NOT NULL REFERENCES intel_invite(id),
+  kind TEXT NOT NULL, item_id TEXT NOT NULL, created INTEGER NOT NULL,
+  PRIMARY KEY (invite_id, kind, item_id)
+);
 '''
 CODE = re.compile(r'[a-f0-9]{48}')
 SHORT_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
@@ -37,7 +49,11 @@ SHORT_CODE = re.compile(fr'[{SHORT_ALPHABET}]{{2}}-?[{SHORT_ALPHABET}]{{2}}')
 COOKIE = '__Host-ryder-intel'
 OWNER_COOKIE = '__Host-ryder-intel-owner'
 DEVICE_COOKIE = '__Host-ryder-intel-device'
-SECTIONS = {'home', 'ai-dynamics', 'industry', 'policy-intel', 'papers'}
+SECTIONS = {'home', 'ai-dynamics', 'industry', 'policy-intel', 'papers', 'university-eco', 'tech-frontier', 'following', 'favorites'}
+NOTICE = 'trial-20261219-v1'
+CATALOG = Path('/srv/intelligence-external/data/current/.library')
+LIBRARY_KINDS = ('bookmark', 'source', 'topic', 'event')
+LIBRARY_LIMIT = 300
 RETENTION = 90 * 86400
 MAX_DAYS = 365
 
@@ -200,7 +216,7 @@ def redeem(connection, body, owner, now, environ):
                 previous = active_session(connection, environ, COOKIE, now, legacy=True)
                 if not previous or previous['id'] != row['id']:
                     return 'device_mismatch', []
-            if body.get('consent') is not True:
+            if body.get('consent') is not True or body.get('hkProcessing') is not True or body.get('notice') != NOTICE:
                 return 'registration_required', []
             name = profile_field(body, 'name', 80)
             contact = profile_field(body, 'contact', 160, 3)
@@ -211,6 +227,8 @@ def redeem(connection, body, owner, now, environ):
             device = device or secrets.token_hex(24)
             connection.execute('INSERT INTO intel_registration VALUES (?,?,?,?,?,?,?)',
                                (row['id'], digest(device), name, contact, affiliation, company, now))
+            connection.execute('INSERT INTO intel_consent VALUES (?,?,?,?,?)',
+                               (row['id'], NOTICE, now, 1, int(body.get('analytics') is True)))
         cookies.append(('Set-Cookie', access_cookie(DEVICE_COOKIE, device, MAX_DAYS * 86400)))
     if row['used'] is None:
         connection.execute('UPDATE intel_invite SET used=? WHERE id=?', (now, row['id']))
@@ -280,8 +298,81 @@ def record_activity(connection, invite_id, body, now):
 def prune_activity(connection, now):
     cutoff = now - RETENTION
     connection.execute('DELETE FROM intel_activity WHERE started < ?', (cutoff,))
-    connection.execute('''DELETE FROM intel_registration WHERE invite_id IN (
-        SELECT id FROM intel_invite WHERE expires<? OR revoked<?)''', (cutoff, cutoff))
+    for table in ('intel_registration', 'intel_consent', 'intel_library'):
+        connection.execute(f'''DELETE FROM {table} WHERE invite_id IN (
+            SELECT id FROM intel_invite WHERE expires<? OR revoked<?)''', (cutoff, cutoff))
+    connection.execute("""UPDATE intel_invite SET label='已到期邀请'
+        WHERE kind='single' AND (expires<? OR revoked<?) AND label!='已到期邀请'""", (cutoff, cutoff))
+
+
+def analytics_allowed(connection, visitor):
+    if not visitor:
+        return False
+    row = connection.execute('SELECT analytics FROM intel_consent WHERE invite_id=?', (visitor['id'],)).fetchone()
+    # Legacy registration already required opting in to activity reporting.
+    return row is None or bool(row['analytics'])
+
+
+@lru_cache(maxsize=1)
+def read_catalog(path):
+    # A symlink changes on every atomic publication. Never reuse an older edition on failure.
+    with path.open('rb') as stream:
+        raw = stream.read(32 * 1024 * 1024 + 1)
+    if len(raw) > 32 * 1024 * 1024:
+        raise OSError('oversize catalog')
+    value = json.loads(raw)
+    if not isinstance(value, dict) or not all(isinstance(value.get(key), dict) for key in LIBRARY_KINDS):
+        raise OSError('invalid catalog')
+    return value
+
+
+def library(connection, environ, visitor, body, now, send):
+    person = visitor['id']
+    if body is not None:
+        if set(body) != {'kind', 'id', 'active'} or type(body['active']) is not bool or body['kind'] not in LIBRARY_KINDS:
+            raise ValueError('library')
+        kind, identity = body['kind'], profile_field(body, 'id', 230)
+        if body['active']:
+            if identity not in read_catalog(CATALOG.resolve(strict=True))[kind]:
+                return send('404 Not Found', {'error': 'outside_window'})
+            count = connection.execute('SELECT COUNT(*) FROM intel_library WHERE invite_id=?', (person,)).fetchone()[0]
+            if count >= LIBRARY_LIMIT and not connection.execute(
+                    'SELECT 1 FROM intel_library WHERE invite_id=? AND kind=? AND item_id=?', (person, kind, identity)).fetchone():
+                return send('409 Conflict', {'error': 'library_full'})
+            connection.execute('INSERT OR IGNORE INTO intel_library VALUES (?,?,?,?)', (person, kind, identity, now))
+        else:
+            connection.execute('DELETE FROM intel_library WHERE invite_id=? AND kind=? AND item_id=?', (person, kind, identity))
+        connection.commit()
+        return send('200 OK', {'active': body['active']})
+
+    query = parse_qs(environ.get('QUERY_STRING', ''), max_num_fields=4)
+    view = query.get('view', ['state'])[0]
+    if view not in ('state', 'saved', 'feed') or query.keys() - {'view', 'offset', 'source'}:
+        raise ValueError('library')
+    rows = connection.execute('''SELECT kind,item_id AS id,created FROM intel_library
+        WHERE invite_id=? ORDER BY created DESC, rowid DESC LIMIT ?''', (person, LIBRARY_LIMIT)).fetchall()
+    if view == 'state' or not rows:
+        return send('200 OK', {'items': [dict(row) for row in rows]})
+    catalog = read_catalog(CATALOG.resolve(strict=True))
+    if view == 'saved':
+        items = []
+        for row in rows:
+            entry = catalog[row['kind']].get(row['id'])
+            items.append({**(entry or {}), **row, 'available': entry is not None})
+        return send('200 OK', {'items': items})
+    offset = int(query.get('offset', ['0'])[0])
+    source = query.get('source', [''])[0]
+    if not 0 <= offset <= 100000:
+        raise ValueError('offset')
+    sources = {row['id'] for row in rows if row['kind'] == 'source' and (not source or row['id'] == source)}
+    feed = [{'id': key, 'kind': 'bookmark', 'available': True, **entry}
+            for key, entry in catalog['bookmark'].items() if entry.get('sourceKey') in sources] if sources else []
+    if not source:
+        for row in rows:
+            if row['kind'] in ('topic', 'event') and (entry := catalog[row['kind']].get(row['id'])):
+                feed.append({**entry, **row, 'available': True})
+    feed.sort(key=lambda item: (item.get('date') or '', item['id']), reverse=True)
+    return send('200 OK', {'items': feed[offset:offset+32], 'total': len(feed)})
 
 
 def application(environ, start, connect, response, origin):
@@ -303,7 +394,24 @@ def application(environ, start, connect, response, origin):
                     return send('401 Unauthorized', {'error': 'owner_required'})
                 return send('200 OK', {'invites': list_invites(connection, now)})
             if path == '/api/intel/status' and method == 'GET':
+                if environ.get('QUERY_STRING') == 'analytics=1':
+                    visitor = active_session(connection, environ, COOKIE, now)
+                    return send('200 OK', {'allowed': analytics_allowed(connection, visitor)})
                 return send('200 OK', {'ended': trial_ended(connection, environ, now)})
+            if path == '/api/intel/library' and method in ('GET', 'POST'):
+                if environ.get('HTTP_SEC_FETCH_SITE') not in (None, '', 'same-origin') or (
+                        method == 'POST' and environ.get('HTTP_ORIGIN') != origin):
+                    return send('403 Forbidden', {'error': 'origin'})
+                body = parse_body(environ) if method == 'POST' else None
+                if body is not None:
+                    connection.execute('BEGIN IMMEDIATE')
+                visitor = active_session(connection, environ, COOKIE, now) or active_session(connection, environ, OWNER_COOKIE, now)
+                if not visitor:
+                    return send('401 Unauthorized', {'error': 'visitor_required'})
+                try:
+                    return library(connection, environ, visitor, body, now, send)
+                except (OSError, json.JSONDecodeError):
+                    return send('503 Service Unavailable', {'error': 'catalog_unavailable'})
             if method != 'POST':
                 return send('405 Method Not Allowed', {'error': 'method'})
             if environ.get('HTTP_ORIGIN') != origin or environ.get('HTTP_SEC_FETCH_SITE') not in (None, '', 'same-origin'):
@@ -315,6 +423,10 @@ def application(environ, start, connect, response, origin):
                 if error:
                     status = {'registration_required': '409 Conflict', 'device_mismatch': '403 Forbidden',
                               'invite_link_required': '403 Forbidden', 'trial_ended': '410 Gone'}
+                    if error == 'registration_required':
+                        credential, _ = guest_credential(connection, body, cookie_token(environ, DEVICE_COOKIE))
+                        valid = connection.execute('SELECT expires FROM intel_invite WHERE digest=?', (credential,)).fetchone()
+                        return send(status[error], {'error': error, 'expires': valid['expires'], 'notice': NOTICE})
                     return send(status.get(error, '401 Unauthorized'), {'error': error})
                 connection.commit()
                 return send('200 OK', {}, cookies)
@@ -323,6 +435,8 @@ def application(environ, start, connect, response, origin):
                 visitor = active_session(connection, environ, COOKIE, now)
                 if not visitor:
                     return send('401 Unauthorized', {'error': 'visitor_required'})
+                if not analytics_allowed(connection, visitor):
+                    return send('403 Forbidden', {'error': 'analytics_disabled'})
                 record_activity(connection, visitor['id'], body, now)
                 connection.commit()
                 return send('202 Accepted', {})

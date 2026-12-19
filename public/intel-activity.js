@@ -1,6 +1,6 @@
 (() => {
   if (navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
-  const sections = new Set(["home", "ai-dynamics", "industry", "policy-intel", "papers"]);
+  const sections = new Set(["home", "ai-dynamics", "industry", "policy-intel", "papers", "university-eco", "tech-frontier", "following", "favorites"]);
   let current;
   let disabled = false;
 
@@ -29,7 +29,7 @@
 
   function navigate() {
     const hashSection = location.hash.slice(1).split(/[/?]/, 1)[0];
-    const section = sections.has(hashSection) ? hashSection : "home";
+    const section = hashSection === 'favorites-follows' ? 'following' : sections.has(hashSection) ? hashSection : "home";
     if (current?.section === section) return;
     flush(true);
     current = { id: crypto.randomUUID().replaceAll("-", ""), section, elapsed: 0, sent: -1,

@@ -1,0 +1,20 @@
+# 情报引擎试用站
+
+主域保留个人主页、`/intel-access`、`/intel-invites`、`/intel-preview`、发布回执和内部单点登录。独立的 `intel.ryder-sun-ai.com` 只服务受邀工作区、登记和访客操作。试用域名根路径要求会话，公开预览仍由主域提供。
+
+## 上线顺序
+
+1. 备份 Nginx 配置、现有两个站点的版本指针、服务文件和 SQLite 在线备份。先在数据接收端和内网同步端安装匹配的外部版，确认新批次含 `university.json`、`campus.json`、`labor.json` 和服务器私有的 `.library`。保留公共预览的独立投影。
+2. 升级 `site_service.py` 和 `intel_invites.py`，保留主域已安装的 SSO 适配器。以站点服务用户运行 `python3 site_service.py init`，再重载服务。关注与收藏仅持久化邀请 ID、类型、内容或信源标识及操作时间。目录不可用时禁止回退到内网接口。
+3. 将 `intel-library-zones.conf` 安装到 Nginx 的 `http` 配置目录，将访问和邀请路由放在现有 `/etc/nginx/ryder-site/` 下。初次部署不要启用 `intel-canonical.conf`。先发布主域构建并检查邀请和管理入口，原有短码和浏览器绑定继续有效。
+4. 使用域名 CLI 预览并核准独立域名的 DNS 变更，保留主域、邮件和其他子域记录。待 A 记录生效，先用 HTTP 验证路径获取证书，然后安装 `intel-trial.conf`。每次重载前运行 `nginx -t`。
+5. 执行 `python3 tests/check-intel-invite-assets.py https://intel.ryder-sun-ai.com`。用独立测试邀请核对登记、关注、收藏和撤销。不得使用正式收件人的链接验收。验证成功后使用 `VITE_INTEL_ORIGIN=https://intel.ryder-sun-ai.com npm run build` 生成主域站点，再启用 `/etc/nginx/ryder-site/intel-canonical.conf`。管理端新建邀请会生成试用域名的链接。
+6. 使用 `publish-portfolio.sh` 发布构建，并将 `tests/check-intel-invite-assets.py` 同步到服务器检查器路径。先校验本地 CSS 和脚本，再校验已启用域名的在线资源和访问边界。任一在线检查失败都会恢复原站点指针。
+
+两个主机各自使用仅限本机的安全 Cookie。已绑定主域的设备可在原地址继续访问，切换浏览器或域名须重新签发。不要将专属链接、口令、Cookie、个人信息、数据文件或服务器备份提交到仓库。
+
+## 试用与退出
+
+首次访问使用带片段的完整链接。短码仅用于已登记浏览器回访。登记时记录条款版本和香港处理同意，行为统计默认关闭。需要撤销时，在主域管理页撤销对应邀请。授权检查覆盖静态页面、数据、关注和收藏。
+
+域名回退时，先移出 `intel-canonical.conf` 并重新加载 Nginx。恢复未设置试用域变量的主域构建。保留已签发链接对应主机的认证入口，避免现有访客无法回访。回退服务代码时保留新表，避免覆盖部署以来的登记和访问记录。

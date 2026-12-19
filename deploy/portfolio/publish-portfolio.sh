@@ -35,7 +35,9 @@ runuser -u www-data -- python3 "$checker" "file://$release/"
 
 ln -s "$release" "$pending"
 mv -Tf -- "$pending" "$base/site"
-if ! runuser -u www-data -- python3 "$checker" https://ryder-sun-ai.com; then
+if ! runuser -u www-data -- python3 "$checker" https://ryder-sun-ai.com ||
+   { [[ -f /etc/nginx/ryder-site/intel-canonical.conf ]] &&
+     ! runuser -u www-data -- python3 "$checker" https://intel.ryder-sun-ai.com; }; then
     ln -s "$previous" "$pending"
     mv -Tf -- "$pending" "$base/site"
     echo "Live check failed. Restored $previous." >&2

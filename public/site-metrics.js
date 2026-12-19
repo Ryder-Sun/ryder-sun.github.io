@@ -1,12 +1,20 @@
-(() => {
-  if (location.hostname !== "ryder-sun-ai.com") return;
-  const privateIntel = location.pathname === "/intel/" || location.pathname === "/intel/index.html";
+(async () => {
+  const trial = location.hostname === "intel.ryder-sun-ai.com";
+  if (location.hostname !== "ryder-sun-ai.com" && !trial) return;
+  const privateIntel = (trial && location.pathname === "/") || location.pathname === "/intel/" || location.pathname === "/intel/index.html";
   const privacy = navigator.globalPrivacyControl ? "gpc" : navigator.doNotTrack === "1" ? "dnt" : "";
   if (privateIntel) document.documentElement.dataset.intelActivity = privacy || "loading";
   if (privacy) return;
   if (privateIntel) {
+    try {
+      const result = await fetch("/api/intel/status?analytics=1", { cache: "no-store", signal: AbortSignal.timeout(5000) });
+      if (!result.ok || !(await result.json()).allowed) {
+        document.documentElement.dataset.intelActivity = "disabled";
+        return;
+      }
+    } catch { return; }
     const tracking = document.createElement("script");
-    tracking.src = "/intel-activity.js?v=2";
+    tracking.src = "/intel-activity.js?v=3";
     tracking.addEventListener("load", () => { document.documentElement.dataset.intelActivity = "loaded"; });
     tracking.addEventListener("error", () => { document.documentElement.dataset.intelActivity = "load-error"; });
     document.head.append(tracking);
@@ -35,7 +43,7 @@
   }
 
   function openView() {
-    const page = location.pathname.replace(/(?:\.html|\/$)/, "") || "/";
+    const page = privateIntel ? "/intel" : location.pathname.replace(/(?:\.html|\/$)/, "") || "/";
     if (current?.page === page) return;
     report(true);
     current = allowed.has(page) ? { page, id: crypto.randomUUID(), elapsed: 0, sent: -1,
