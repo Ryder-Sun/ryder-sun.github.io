@@ -1,5 +1,6 @@
 import hashlib
 import json
+import logging
 import re
 import secrets
 import sqlite3
@@ -7,8 +8,11 @@ from datetime import datetime
 from functools import lru_cache
 from http.cookies import CookieError, SimpleCookie
 from pathlib import Path
+from smtplib import SMTPException
 from time import time
 from urllib.parse import parse_qs
+
+import intel_mail
 
 SCHEMA = '''
 CREATE TABLE IF NOT EXISTS intel_invite (
@@ -25,6 +29,16 @@ CREATE TABLE IF NOT EXISTS intel_registration (
   invite_id TEXT PRIMARY KEY REFERENCES intel_invite(id),
   device_digest TEXT NOT NULL, name TEXT NOT NULL, contact TEXT NOT NULL,
   affiliation TEXT NOT NULL, company TEXT NOT NULL, registered INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS intel_email_account (
+  invite_id TEXT PRIMARY KEY REFERENCES intel_invite(id), email TEXT NOT NULL,
+  last_login INTEGER
+);
+CREATE INDEX IF NOT EXISTS intel_email_address ON intel_email_account(email);
+CREATE TABLE IF NOT EXISTS intel_email_challenge (
+  invite_id TEXT PRIMARY KEY REFERENCES intel_email_account(invite_id),
+  challenge TEXT NOT NULL UNIQUE, verifier TEXT NOT NULL, expires INTEGER NOT NULL,
+  attempts INTEGER NOT NULL, sent INTEGER NOT NULL, window_start INTEGER NOT NULL, sends INTEGER NOT NULL
 );
 CREATE TABLE IF NOT EXISTS intel_activity (
   invite_id TEXT NOT NULL REFERENCES intel_invite(id), visit TEXT NOT NULL,
@@ -121,9 +135,10 @@ def active_session(connection, environ, name, now, *, legacy=False):
     device = cookie_token(environ, DEVICE_COOKIE)
     return connection.execute('''SELECT i.kind, i.id FROM intel_session s JOIN intel_invite i ON i.id=s.invite_id
         LEFT JOIN intel_registration r ON r.invite_id=i.id
+        LEFT JOIN intel_email_account a ON a.invite_id=i.id
         WHERE s.digest=? AND s.expires>? AND i.revoked IS NULL AND (i.expires IS NULL OR i.expires>?)
           AND ((? AND i.kind='owner') OR (NOT ? AND i.kind!='owner' AND
-               (r.device_digest=? OR (? AND r.invite_id IS NULL))))''',
+               (a.last_login IS NOT NULL OR r.device_digest=? OR (? AND r.invite_id IS NULL))))''',
         (digest(token), now, now, name == OWNER_COOKIE, name == OWNER_COOKIE,
          digest(device) if device else '', legacy)).fetchone()
 
@@ -205,6 +220,8 @@ def redeem(connection, body, owner, now, environ):
     if row['expires'] is not None and row['expires'] <= now:
         return ('invalid_code' if owner else 'trial_ended'), []
     cookies = []
+    if not owner and connection.execute('SELECT 1 FROM intel_email_account WHERE invite_id=?', (row['id'],)).fetchone():
+        return 'email_required', []
     if not owner:
         registration = connection.execute('SELECT device_digest FROM intel_registration WHERE invite_id=?',
                                           (row['id'],)).fetchone()
@@ -242,6 +259,80 @@ def redeem(connection, body, owner, now, environ):
     return None, cookies
 
 
+def email_login(connection, body, now, send):
+    action = body['emailAction']
+    if action not in ('send', 'verify'):
+        raise ValueError('action')
+    if not intel_mail.configured():
+        return send('503 Service Unavailable', {'error': 'email_unavailable'})
+    connection.execute('BEGIN IMMEDIATE')
+    if action == 'send':
+        email = intel_mail.address(body.get('email'))
+        activation = 'code' in body
+        credential = guest_credential(connection, body, None)[0] if activation else None
+        entry = connection.execute('''SELECT a.invite_id FROM intel_email_account a
+            JOIN intel_invite i ON i.id=a.invite_id WHERE a.email=? AND i.revoked IS NULL AND i.expires>?
+            AND ((? AND i.digest=?) OR (NOT ? AND a.last_login IS NOT NULL))''',
+            (email, now, activation, credential, activation)).fetchone()
+        challenge = secrets.token_hex(24)
+        if not entry:
+            return send('202 Accepted', {'challenge': challenge})
+        identity = entry['invite_id']
+        previous = connection.execute('SELECT * FROM intel_email_challenge WHERE invite_id=?', (identity,)).fetchone()
+        fresh_window = not previous or previous['window_start'] <= now - 3600
+        if previous and (previous['sent'] > now - 60 or (not fresh_window and previous['sends'] >= 5)):
+            return send('202 Accepted', {'challenge': challenge})
+        code = f'{secrets.randbelow(1000000):06d}'
+        connection.execute('''INSERT OR REPLACE INTO intel_email_challenge
+            (invite_id, challenge, verifier, expires, attempts, sent, window_start, sends)
+            VALUES (?,?,?,?,5,?,?,?)''',
+            (identity, challenge, intel_mail.verifier(challenge, code), now + 600, now,
+             now if fresh_window else previous['window_start'], 1 if fresh_window else previous['sends'] + 1))
+        connection.commit()
+        try:
+            intel_mail.send_code(email, code)
+        except (OSError, SMTPException):
+            logging.warning('Institutional sign-in email delivery failed')
+            connection.execute('UPDATE intel_email_challenge SET expires=0 WHERE challenge=?', (challenge,))
+            connection.commit()
+        return send('202 Accepted', {'challenge': challenge})
+
+    challenge, otp = body.get('challenge'), body.get('otp')
+    if not isinstance(challenge, str) or not CODE.fullmatch(challenge) or not isinstance(otp, str) or not re.fullmatch(r'[0-9]{6}', otp):
+        raise ValueError('verification')
+    entry = connection.execute('''SELECT c.*, a.email, a.last_login, i.expires AS invite_expiry
+        FROM intel_email_challenge c JOIN intel_email_account a ON a.invite_id=c.invite_id
+        JOIN intel_invite i ON i.id=c.invite_id WHERE c.challenge=? AND c.expires>?
+        AND c.attempts>0 AND i.revoked IS NULL AND i.expires>?''', (challenge, now, now)).fetchone()
+    if not entry or not secrets.compare_digest(entry['verifier'], intel_mail.verifier(challenge, otp)):
+        if entry:
+            connection.execute('UPDATE intel_email_challenge SET attempts=attempts-1 WHERE challenge=?', (challenge,))
+            connection.commit()
+        return send('401 Unauthorized', {'error': 'invalid_otp'})
+
+    identity = entry['invite_id']
+    if entry['last_login'] is None:
+        if body.get('consent') is not True or body.get('hkProcessing') is not True or body.get('notice') != NOTICE:
+            return send('409 Conflict', {'error': 'registration_required', 'expires': entry['invite_expiry'], 'notice': NOTICE})
+        name = profile_field(body, 'name', 80)
+        company = profile_field(body, 'company', 120)
+        connection.execute('INSERT INTO intel_registration VALUES (?,?,?,?,?,?,?)',
+                           (identity, '', name, entry['email'], 'company', company, now))
+        connection.execute('INSERT INTO intel_consent VALUES (?,?,?,?,?)',
+                           (identity, NOTICE, now, 1, int(body.get('analytics') is True)))
+        connection.execute('UPDATE intel_invite SET used=? WHERE id=?', (now, identity))
+    connection.execute('UPDATE intel_email_challenge SET expires=0 WHERE challenge=?', (challenge,))
+    connection.execute('UPDATE intel_email_account SET last_login=? WHERE invite_id=?', (now, identity))
+    # Keep a bounded number of independent sessions for a visitor's devices.
+    connection.execute('''DELETE FROM intel_session WHERE invite_id=? AND digest NOT IN (
+        SELECT digest FROM intel_session WHERE invite_id=? ORDER BY rowid DESC LIMIT 4)''', (identity, identity))
+    token = secrets.token_hex(24)
+    duration = min(30 * 86400, entry['invite_expiry'] - now)
+    connection.execute('INSERT INTO intel_session VALUES (?,?,?)', (digest(token), identity, now + duration))
+    connection.commit()
+    return send('200 OK', {}, [('Set-Cookie', access_cookie(COOKIE, token, duration))])
+
+
 def parse_body(environ):
     if environ.get('CONTENT_TYPE', '').split(';', 1)[0].strip().lower() != 'application/json':
         raise ValueError('type')
@@ -269,8 +360,9 @@ def expires_at(body, now):
 
 def list_invites(connection, now):
     invites = {row['id']: dict(row, activity=[]) for row in connection.execute('''SELECT i.id,i.label,i.kind,i.created,
-        i.expires,i.used,i.revoked,r.name,r.contact,r.affiliation,r.company FROM intel_invite i
-        LEFT JOIN intel_registration r ON r.invite_id=i.id WHERE i.kind!='owner'
+        i.expires,i.used,i.revoked,r.name,r.contact,r.affiliation,r.company,a.email,a.last_login AS lastLogin FROM intel_invite i
+        LEFT JOIN intel_registration r ON r.invite_id=i.id LEFT JOIN intel_email_account a ON a.invite_id=i.id
+        WHERE i.kind!='owner'
           AND (i.expires IS NULL OR i.expires>? OR i.created>?)
         ORDER BY CASE WHEN i.kind='permanent' THEN 0 ELSE 1 END, i.created DESC, i.id''', (now, now - 30 * 86400))}
     for row in connection.execute('''SELECT invite_id,section,detail,COUNT(*) AS visits,
@@ -298,6 +390,9 @@ def record_activity(connection, invite_id, body, now):
 def prune_activity(connection, now):
     cutoff = now - RETENTION
     connection.execute('DELETE FROM intel_activity WHERE started < ?', (cutoff,))
+    connection.execute('DELETE FROM intel_email_challenge WHERE sent < ?', (now - 86400,))
+    connection.execute('''DELETE FROM intel_email_account WHERE invite_id IN (
+        SELECT id FROM intel_invite WHERE expires<? OR revoked<?)''', (cutoff, cutoff))
     for table in ('intel_registration', 'intel_consent', 'intel_library'):
         connection.execute(f'''DELETE FROM {table} WHERE invite_id IN (
             SELECT id FROM intel_invite WHERE expires<? OR revoked<?)''', (cutoff, cutoff))
@@ -417,16 +512,18 @@ def application(environ, start, connect, response, origin):
             if environ.get('HTTP_ORIGIN') != origin or environ.get('HTTP_SEC_FETCH_SITE') not in (None, '', 'same-origin'):
                 return send('403 Forbidden', {'error': 'origin'})
             body = parse_body(environ)
+            if path == '/api/intel/redeem' and 'emailAction' in body:
+                return email_login(connection, body, now, send)
             if path in ('/api/intel/redeem', '/api/intel/owner'):
                 owner = path.endswith('/owner')
                 error, cookies = redeem(connection, body, owner, now, environ)
                 if error:
                     status = {'registration_required': '409 Conflict', 'device_mismatch': '403 Forbidden',
                               'invite_link_required': '403 Forbidden', 'trial_ended': '410 Gone'}
-                    if error == 'registration_required':
+                    if error in ('registration_required', 'email_required'):
                         credential, _ = guest_credential(connection, body, cookie_token(environ, DEVICE_COOKIE))
                         valid = connection.execute('SELECT expires FROM intel_invite WHERE digest=?', (credential,)).fetchone()
-                        return send(status[error], {'error': error, 'expires': valid['expires'], 'notice': NOTICE})
+                        return send('409 Conflict', {'error': error, 'expires': valid['expires'], 'notice': NOTICE})
                     return send(status.get(error, '401 Unauthorized'), {'error': error})
                 connection.commit()
                 return send('200 OK', {}, cookies)
@@ -448,7 +545,16 @@ def application(environ, start, connect, response, origin):
                     raise ValueError('label')
                 expires = expires_at(body, now)
                 code = secrets.token_hex(24)
+                email = intel_mail.address(body['email']) if 'email' in body else None
+                if email:
+                    if not intel_mail.configured():
+                        return send('503 Service Unavailable', {'error': 'email_unavailable'})
+                    if connection.execute('''SELECT 1 FROM intel_email_account a JOIN intel_invite i ON i.id=a.invite_id
+                        WHERE a.email=? AND i.revoked IS NULL AND i.expires>?''', (email, now)).fetchone():
+                        return send('409 Conflict', {'error': 'email_exists'})
                 invite_id = create(connection, label.strip(), 'single', expires, now, code)
+                if email:
+                    connection.execute('INSERT INTO intel_email_account (invite_id,email) VALUES (?,?)', (invite_id, email))
                 connection.commit()
                 return send('201 Created', {'id': invite_id, 'code': code, 'shortCode': short_code(digest(code))})
             if path == '/api/intel/expiry':

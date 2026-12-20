@@ -55,6 +55,88 @@ class RegistrationTest(unittest.TestCase):
         self.assertEqual(status, 201)
         return data
 
+    def email_invite(self):
+        mail = self.enterContext(patch.object(intel_invites.intel_mail, 'send_code'))
+        self.enterContext(patch.dict(os.environ, {
+            'INTEL_OTP_KEY': secrets.token_hex(32), 'INTEL_SMTP_HOST': 'mail.example.invalid',
+            'INTEL_SMTP_USER': 'sender@example.invalid', 'INTEL_SMTP_PASSWORD': 'test-only',
+        }))
+        email = 'instructor@university.example'
+        payload = {'label': 'University test', 'email': email,
+                   'expires': (datetime.now(timezone.utc) + timedelta(days=2)).isoformat()}
+        status, _, invite = self.request('invites', payload, self.owner)
+        self.assertEqual(status, 201)
+        self.assertEqual(self.request('invites', payload, self.owner)[2]['error'], 'email_exists')
+        return invite, email, mail
+
+    def test_email_invitation_activates_and_returns_on_another_device(self):
+        invite, email, mail = self.email_invite()
+        credentials = {'code': invite['shortCode'], 'proof': invite['code']}
+        self.assertEqual(self.request('redeem', {**credentials, **PROFILE})[2]['error'], 'email_required')
+        self.assertEqual(self.request('redeem', {'emailAction': 'send', 'email': email})[0], 202)
+        self.assertEqual(self.request('redeem', {**credentials, 'emailAction': 'send',
+                                                'email': 'forwarded@example.invalid'})[0], 202)
+        mail.assert_not_called()
+        status, _, start = self.request('redeem', {**credentials, 'emailAction': 'send', 'email': email})
+        self.assertEqual(status, 202)
+        recipient, code = mail.call_args.args
+        self.assertEqual(recipient, email)
+        attempt = {'emailAction': 'verify', 'challenge': start['challenge'], 'otp': code}
+        self.assertEqual(self.request('redeem', attempt)[0], 409)
+        profile = {**PROFILE, 'contact': 'ignore@example.invalid'}
+        desktop = self.cookies(self.request('redeem', {**attempt, **profile}))
+        self.assertNotIn(intel_invites.DEVICE_COOKIE, desktop)
+        self.assertEqual(self.request('redeem', {**attempt, **profile})[0], 401)
+        self.assertEqual(self.request('check', cookies=desktop, auth=True)[0], 204)
+
+        with site_service.invite_connection() as db:
+            db.execute('INSERT INTO intel_library VALUES (?,?,?,?)', (invite['id'], 'bookmark', 'article:one', 1))
+            db.execute('UPDATE intel_email_challenge SET sent=sent-61')
+            db.commit()
+        status, _, again = self.request('redeem', {'emailAction': 'send', 'email': email})
+        self.assertEqual(status, 202)
+        mobile = self.cookies(self.request('redeem', {
+            'emailAction': 'verify', 'challenge': again['challenge'], 'otp': mail.call_args.args[1],
+        }))
+        self.assertNotEqual(desktop, mobile)
+        self.assertEqual(self.request('check', cookies=desktop, auth=True)[0], 204)
+        self.assertEqual(self.request('check', cookies=mobile, auth=True)[0], 204)
+        self.assertEqual(self.request('library', cookies=mobile)[2]['items'][0]['id'], 'article:one')
+        record = next(row for row in self.request('invites', cookies=self.owner)[2]['invites'] if row['id'] == invite['id'])
+        self.assertEqual(record['email'], email)
+        self.assertTrue(record['lastLogin'])
+        self.assertEqual(record['contact'], email)
+        expiry = datetime.now(timezone.utc) + timedelta(days=3)
+        self.assertEqual(self.request('expiry', {'id': invite['id'], 'expires': expiry.isoformat()}, self.owner)[0], 200)
+        self.assertEqual(self.request('revoke', {'id': invite['id']}, self.owner)[0], 200)
+        for session in (desktop, mobile):
+            self.assertEqual(self.request('check', cookies=session, auth=True)[0], 401)
+            self.assertEqual(self.request('library', cookies=session)[0], 401)
+        with site_service.invite_connection() as db:
+            self.assertEqual(db.execute('SELECT COUNT(*) FROM intel_library WHERE invite_id=?', (invite['id'],)).fetchone()[0], 1)
+
+    def test_email_code_attempts_expiry_and_resend_limit(self):
+        invite, email, mail = self.email_invite()
+        payload = {'emailAction': 'send', 'email': email, 'code': invite['code']}
+        start = self.request('redeem', payload)[2]
+        self.assertEqual(self.request('redeem', payload)[0], 202)
+        mail.assert_called_once()
+        otp = mail.call_args.args[1]
+        attempt = {'emailAction': 'verify', 'challenge': start['challenge'], **PROFILE}
+        wrong = '000000' if otp != '000000' else '000001'
+        for _ in range(5):
+            self.assertEqual(self.request('redeem', {**attempt, 'otp': wrong})[0], 401)
+        self.assertEqual(self.request('redeem', {**attempt, 'otp': otp})[0], 401)
+        with site_service.invite_connection() as db:
+            db.execute('UPDATE intel_email_challenge SET sent=sent-61')
+            db.commit()
+        challenge = self.request('redeem', payload)[2]['challenge']
+        code = mail.call_args.args[1]
+        with site_service.invite_connection() as db:
+            db.execute('UPDATE intel_email_challenge SET expires=0')
+            db.commit()
+        self.assertEqual(self.request('redeem', {**attempt, 'challenge': challenge, 'otp': code})[0], 401)
+
     def catalog(self):
         edition = site_service.DB.parent / 'edition-one'
         edition.mkdir()

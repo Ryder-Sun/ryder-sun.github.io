@@ -8,6 +8,28 @@ const institute = "/intel-brand/zgci.svg";
 const code = ref("");
 const proof = ref("");
 const registration = ref(false);
+const emailMode = ref<"activate" | "return">();
+const email = ref("");
+const otp = ref("");
+const challenge = ref("");
+const sent = ref(false);
+const resendAt = ref(0);
+const waiting = ref(false);
+let resendTimer: number | undefined;
+
+function clearEmailVerification() {
+  window.clearTimeout(resendTimer);
+  resendAt.value = 0;
+  challenge.value = otp.value = "";
+  sent.value = waiting.value = false;
+}
+
+function selectEmailMode(mode?: "activate" | "return") {
+  clearEmailVerification();
+  emailMode.value = mode;
+  email.value = "";
+  error.value = "";
+}
 const ended = ref(false);
 const expires = ref<number>();
 const busy = ref(false);
@@ -51,6 +73,7 @@ function readLink() {
     code.value = token?.[1]?.toUpperCase() || part;
     error.value = "";
     ended.value = registration.value = terms.value = hk.value = analytics.value = false;
+    selectEmailMode();
     fullName.value = contact.value = employer.value = "";
     destination = "";
   } else if (/^(?:home|ai-dynamics|industry|policy-intel|papers|tech-frontier|university-eco|following|favorites)(?:[/?][a-z0-9_?%&=./-]{1,280})?$/i.test(part)) {
@@ -67,19 +90,74 @@ function changeCode() {
   }
 }
 
+async function sendEmailCode() {
+  if (busy.value || waiting.value) return;
+  const field = document.getElementById("trial-work-email") as HTMLInputElement | null;
+  if (!field?.reportValidity()) return;
+  const token = ++sequence;
+  waiting.value = true;
+  error.value = "";
+  try {
+    const response = await redeem({
+      emailAction: "send", email: email.value,
+      ...(emailMode.value === "activate" ? invitationCredential() : {}),
+    });
+    if (token !== sequence) return;
+    if (response.status !== 202) {
+      error.value = emailError(response.status);
+      return;
+    }
+    const result = await response.json();
+    if (token !== sequence) return;
+    challenge.value = result.challenge;
+    otp.value = "";
+    sent.value = true;
+    resendAt.value = Date.now() + 60000;
+    window.clearTimeout(resendTimer);
+    resendTimer = window.setTimeout(() => { resendAt.value = 0; }, 60000);
+    await nextTick();
+    document.getElementById("trial-email-code")?.focus();
+  } catch {
+    if (token === sequence) error.value = emailError(503);
+  } finally {
+    if (token === sequence) waiting.value = false;
+  }
+}
+
+function emailError(status: number) {
+  return status === 401 ? text("验证码错误或已失效，请核对或重新发送。", "The code is incorrect or expired. Check it or request a new code.")
+    : status === 429 ? text("尝试次数较多，请稍后重试。", "Too many attempts. Try again later.")
+    : text("邮箱验证暂时不可用，请稍后再试。", "Email verification is temporarily unavailable.");
+}
+
+function invitationCredential() {
+  return { code: code.value.trim().toLowerCase(), proof: proof.value || undefined };
+}
+
+function redeem(payload: object) {
+  return fetch("/api/intel/redeem", {
+    method: "POST", credentials: "same-origin", cache: "no-store", redirect: "error",
+    signal: AbortSignal.timeout(12000), headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+}
+
 async function signIn() {
-  if (busy.value) return;
+  if (busy.value || waiting.value) return;
   const token = ++sequence;
   error.value = "";
   busy.value = true;
   try {
-    const payload = {code: code.value.trim().toLowerCase(), proof: proof.value || undefined,
-      ...(registration.value ? {name: fullName.value, contact: contact.value, affiliation: organization.value ? "company" : "personal",
-        company: organization.value ? employer.value : "", consent: terms.value, hkProcessing: hk.value, notice, analytics: analytics.value && !blocked} : {})};
-    const response = await fetch("/api/intel/redeem", {
-      method: "POST", credentials: "same-origin", cache: "no-store", signal: AbortSignal.timeout(12000),
-      headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
-    });
+    const profile = registration.value ? {name: fullName.value, contact: contact.value,
+      affiliation: organization.value ? "company" : "personal", company: organization.value ? employer.value : "",
+      consent: terms.value, hkProcessing: hk.value, notice, analytics: analytics.value && !blocked} : {};
+    if (emailMode.value && (!challenge.value || !/^[0-9]{6}$/.test(otp.value))) {
+      error.value = text("请先获取并输入六位验证码。", "Request and enter the six-digit email code.");
+      return;
+    }
+    const payload = emailMode.value ? {emailAction: "verify", challenge: challenge.value, otp: otp.value, ...profile}
+      : {...invitationCredential(), ...profile};
+    const response = await redeem(payload);
     if (token !== sequence) return;
     if (response.ok) {
       code.value = proof.value = "";
@@ -91,18 +169,22 @@ async function signIn() {
       ended.value = true;
       registration.value = false;
       code.value = proof.value = "";
-    } else if (response.status === 409 && data.error === "registration_required") {
+    } else if (response.status === 409 && (data.error === "registration_required" || data.error === "email_required")) {
       if (data.notice !== notice) {
         error.value = text("试用条款已更新，请重新打开专属邀请链接。", "Terms have changed. Please reopen your invitation link.");
         return;
+      }
+      if (data.error === "email_required") {
+        selectEmailMode("activate");
+        organization.value = true;
       }
       expires.value = data.expires;
       registration.value = true;
       ended.value = false;
       await nextTick();
-      firstName.value?.focus();
+      (emailMode.value ? document.getElementById("trial-work-email") : firstName.value)?.focus({ preventScroll: true });
     } else {
-      error.value = response.status === 429 ? text("尝试次数较多，请稍后再试。", "Too many attempts. Please try again later.")
+      error.value = emailMode.value ? emailError(response.status) : response.status === 429 ? text("尝试次数较多，请稍后再试。", "Too many attempts. Please try again later.")
         : data.error === "invite_link_required" ? text("首次使用请打开完整的专属邀请链接，短码用于原浏览器回访。", "Open the full invitation link on your first visit. Short codes work in registered browsers.")
         : data.error === "device_mismatch" ? text("邀请已绑定其他浏览器。请使用原浏览器或联系项目组。", "Use the registered browser or contact the project team.")
         : response.status === 422 ? text("请检查姓名、联系方式和单位名称。", "Check your name, contact details and organization.")
@@ -127,6 +209,7 @@ async function copy(value: string) {
   }
 }
 async function back() {
+  selectEmailMode();
   registration.value = false;
   terms.value = hk.value = analytics.value = false;
   error.value = "";
@@ -143,7 +226,11 @@ onMounted(async () => {
     if (response.ok && (await response.json()).ended && token === sequence && !code.value) ended.value = true;
   } catch { /* Entering a valid link still works if the status request fails. */ }
 });
-onUnmounted(() => window.removeEventListener("hashchange", readLink));
+onUnmounted(() => {
+  sequence++;
+  window.clearTimeout(resendTimer);
+  window.removeEventListener("hashchange", readLink);
+});
 </script>
 
 <template>
@@ -191,7 +278,22 @@ onUnmounted(() => window.removeEventListener("hashchange", readLink));
             <button class="again" @click="ended = false; back()">{{ text("使用新的邀请", "Use another invitation") }}</button>
           </template>
           <form v-else @submit.prevent="signIn">
-            <template v-if="!registration">
+            <div v-if="emailMode" class="email-fields">
+              <p v-if="emailMode === 'return'" class="hint">{{ text("用已激活的受邀邮箱登录。换设备时可以重新验证。", "Sign in with your activated invitation email on any device.") }}</p>
+              <label class="field"><span>{{ text("受邀邮箱", "Invited email") }}</span>
+                <input id="trial-work-email" v-model.trim="email" type="email" autocomplete="email" required maxlength="160"
+                  :disabled="waiting || busy" @input="challenge = ''; otp = ''; sent = false" />
+              </label>
+              <button type="button" class="again" :disabled="waiting || busy || !!resendAt" @click="sendEmailCode">
+                {{ waiting ? text("正在发送…", "Sending…") : resendAt ? text("1 分钟后可重新发送", "Resend available in one minute") : text("发送邮箱验证码", "Send email code") }}
+              </button>
+              <p v-if="sent" class="hint" role="status">{{ text("如果邮箱符合邀请条件，验证码会发送到该邮箱，10 分钟内有效。", "If the address is eligible, a code will be sent and will expire in 10 minutes.") }}</p>
+              <label v-if="sent" class="field"><span>{{ text("邮箱验证码", "Email code") }}</span>
+                <input id="trial-email-code" v-model.trim="otp" type="text" inputmode="numeric" autocomplete="one-time-code"
+                  pattern="[0-9]{6}" maxlength="6" required :disabled="busy" />
+              </label>
+            </div>
+            <template v-if="!registration && !emailMode">
               <p class="hint">{{ proof || code.length === 48 ? text("已从专属链接填入邀请码，请继续验证。", "Your link filled the code. Continue to verify it.") : text("首次访问请打开项目组发给你的专属邀请链接。", "For a first visit, open your personal invitation link.") }}</p>
               <label class="field"><span>{{ text("邀请码","Invite code") }}</span>
                 <input class="code" ref="entry" v-model="code" @input="changeCode" :type="code.length > 5 ? 'password' : 'text'"
@@ -199,13 +301,13 @@ onUnmounted(() => window.removeEventListener("hashchange", readLink));
                   required maxlength="64" minlength="4" :aria-invalid="!!error" :aria-describedby="error ? 'trial-error' : 'returning'" />
               </label>
             </template>
-            <template v-else>
+            <template v-if="registration">
               <p class="hint">{{ validity ? text("有效期至 ", "Access until ") + validity + text("（北京时间）", " (UTC+8)") : text("登记后绑定当前浏览器。", "Your invitation will be linked to this browser.") }}</p>
               <div class="fields">
                 <label class="field"><span>{{ text("姓名","Name") }}</span><input id="invite-name" ref="firstName" v-model.trim="fullName" autocomplete="name" required maxlength="80" /></label>
-                <label class="field"><span>{{ text("联系方式","Contact") }}</span><input v-model.trim="contact" :placeholder="text('邮箱、微信或手机','Email, WeChat or phone')" minlength="3" required maxlength="160" /></label>
+                <label v-if="!emailMode" class="field"><span>{{ text("联系方式","Contact") }}</span><input v-model.trim="contact" :placeholder="text('邮箱、微信或手机','Email, WeChat or phone')" minlength="3" required maxlength="160" /></label>
               </div>
-              <fieldset>
+              <fieldset v-if="!emailMode">
                 <legend>{{ text("访问身份","Visiting as") }}</legend>
                 <div class="segment">
                   <label v-for="org in [false, true]" :key="String(org)" :class="{chosen: organization === org}">
@@ -222,10 +324,12 @@ onUnmounted(() => window.removeEventListener("hashchange", readLink));
               </div>
             </template>
             <p v-if="error" id="trial-error" role="alert" class="error">{{ error }}</p>
-            <button type="submit" class="primary" :disabled="busy">{{ busy ? text("正在验证…","Verifying…") : registration ? text("进入情报引擎","Enter workspace") : text("验证邀请码","Verify invitation") }}
+            <button v-if="!emailMode || sent" type="submit" class="primary" :disabled="busy || waiting">{{ busy ? text("正在验证…","Verifying…") : emailMode === 'return' ? text("登录", "Sign in") : registration ? text("进入情报引擎","Enter workspace") : text("验证邀请码","Verify invitation") }}
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
             </button>
-            <p id="returning" class="returning">
+            <button v-if="!registration" type="button" class="again" :disabled="busy || waiting"
+              @click="selectEmailMode(emailMode ? undefined : 'return')">{{ emailMode ? text("使用邀请链接", "Use invitation link") : text("用邮箱验证码登录", "Sign in with an email code") }}</button>
+            <p v-if="!emailMode" id="returning" class="returning">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5zM8 11l3 3 5-5"/></svg>
               {{ text("邀请仅限本人使用。有效期内可用当前浏览器反复访问，换设备或清除网站数据后请联系项目组。","For your use only. Return in this browser during the trial. Contact us if you switch devices or clear site data.") }}
             </p>
@@ -258,7 +362,7 @@ onUnmounted(() => window.removeEventListener("hashchange", readLink));
           <h3>{{ text("谁处理哪些信息","Who processes your information") }}</h3>
           <p>{{ text("中关村两院情报引擎项目组通过本试用站收集姓名、联系方式、访问身份及单位名称（选择单位时），用于核验邀请、提供访问及处理服务请求。仅填写工作联络所必需的信息，请勿提交敏感、涉密信息或第三方资料。","The 中关村两院 Intelligence Engine project team collects your name, contact, visitor type and organization (if applicable) to verify the invitation, provide access and respond to service requests. Do not submit sensitive, classified or third-party data.") }}</p>
           <h3>{{ text("浏览器与使用记录","Browser and usage records") }}</h3>
-          <p>{{ text("必要 Cookie 用于识别会话、绑定浏览器和防止共享。服务器处理网络地址与请求信息以保障安全。关注、收藏按邀请保存条目标识。选择开启统计后，管理员可按登记身份查看访问板块、打开的文章标题与可见时长。拒绝统计不影响试用。","Required cookies bind your browser and protect sessions. Network and request information supports security. Follows and bookmarks store item identifiers by invitation. Optional analytics let administrators see your sections, opened titles and visible time by name. Declining analytics does not affect access.") }}</p>
+          <p>{{ text("必要 Cookie 用于识别会话。高校定向邀请以受邀邮箱验证码确认身份，普通邀请使用浏览器绑定。服务器处理网络地址与请求信息以保障安全。关注、收藏按邀请保存条目标识。选择开启统计后，管理员可按登记身份查看访问板块、打开的文章标题与可见时长。拒绝统计不影响试用。","Required cookies protect sessions. Institutional invitations use an emailed code, and regular invitations use browser binding. Network and request information supports security. Follows and bookmarks store item identifiers by invitation. Optional analytics let administrators see your sections, opened titles and visible time by name. Declining analytics does not affect access.") }}</p>
           <h3>{{ text("处理地点与保存期限","Location and retention") }}</h3>
           <p>{{ text("试用服务部署在中国香港的阿里云服务器。上述信息通过 HTTPS 传输至香港，由项目组在该服务器处理，用于试用管理、个性化和安全保障。不同意该处理可使用公开预览。个人行为明细保留 90 天，登记及个人空间记录在到期或撤销后满 90 天的清理周期删除，浏览器 Cookie 最长保存一年。","The project team processes this information on Alibaba Cloud servers in Hong Kong, China. Data travels there over HTTPS for trial administration, personalization and security. Use the public preview if you decline. Activity is kept for 90 days. Registration and library records are purged on the cleanup cycle 90 days after expiry or revocation. Cookies last at most one year.") }}</p>
           <h3>{{ text("你的权利","Your choices") }}</h3>
