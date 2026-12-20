@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
+from uuid import uuid4
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import intel_auth
@@ -68,6 +69,41 @@ class RegistrationTest(unittest.TestCase):
         current.symlink_to(edition)
         self.enterContext(patch.object(intel_invites, 'CATALOG', current / '.library'))
         return current
+
+    def test_trial_request_is_private_idempotent_and_does_not_grant_access(self):
+        host = 'intel.ryder-sun-ai.com'
+        form = {'name': '试用申请人', 'organization': '示例大学', 'department': '计算机学院',
+                'role': 'student', 'contact': 'example@invalid.example', 'consent': True}
+        for role, label in [('student', '学生'), ('teacher', '老师'), ('other', '其他')]:
+            payload = {**form, 'id': str(uuid4()), 'role': role}
+            for _ in range(2):
+                status, headers, result = self.request('request-access', payload, host=host)
+                self.assertEqual((status, result), (202, {'received': True}))
+                self.assertNotIn('Set-Cookie', dict(headers))
+            with site_service.invite_connection() as db:
+                row = db.execute('SELECT * FROM inquiry WHERE id=?', (payload['id'],)).fetchone()
+                self.assertEqual(row['purpose'], 'intel_trial')
+                self.assertEqual(row['organization'], form['organization'])
+                self.assertIn(form['department'], row['details'])
+                self.assertIn(label, row['details'])
+        with site_service.invite_connection() as db:
+            self.assertEqual(db.execute('SELECT COUNT(*) FROM inquiry').fetchone()[0], 3)
+            self.assertEqual(db.execute('SELECT COUNT(*) FROM intel_registration').fetchone()[0], 0)
+        self.assertEqual(self.request('request-access', host=host)[0], 405)
+        self.assertEqual(self.request('library', host=host)[0], 401)
+
+    def test_trial_request_validates_origin_and_fields(self):
+        host = 'intel.ryder-sun-ai.com'
+        payload = {'id': str(uuid4()), 'name': 'Test', 'organization': 'Example', 'department': 'Lab',
+                   'role': 'other', 'contact': 'example@invalid.example', 'consent': True}
+        for change in ({'name': ' '}, {'role': 'owner'}, {'organization': ''}, {'department': '\n'},
+                       {'contact': 'bad@'}, {'consent': False}, {'id': 'invalid'}, {'code': 'secret'},
+                       {'name': 'x\ny'}, {'department': 'x' * 121}):
+            self.assertEqual(self.request('request-access', {**payload, **change}, host=host)[0], 422)
+        self.assertEqual(self.request('request-access', payload, host=host, origin=site_service.ORIGIN)[0], 403)
+        self.assertEqual(self.request('request-access', {**payload, 'name': 'x' * 4096}, host=host)[0], 413)
+        with site_service.invite_connection() as db:
+            self.assertEqual(db.execute('SELECT COUNT(*) FROM inquiry').fetchone()[0], 0)
 
     def test_consent_and_tracking_controls(self):
         invite = self.create()

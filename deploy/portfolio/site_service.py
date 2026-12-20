@@ -101,6 +101,28 @@ def save_contact(connection, payload, now):
     connection.execute('INSERT INTO inquiry VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING', row)
 
 
+def save_intel_request(connection, payload, now):
+    """Receive a trial inquiry without issuing credentials or attaching a visitor session."""
+    if payload.keys() != {'id', 'name', 'contact', 'organization', 'department', 'role', 'consent'}:
+        raise ValueError('fields')
+    if not valid_id(payload['id']) or payload['consent'] is not True:
+        raise ValueError('consent')
+    roles = {'student': '学生', 'teacher': '老师', 'other': '其他'}
+    role = field(payload, 'role', 1, 12)
+    name = field(payload, 'name', 1, 80)
+    organization = field(payload, 'organization', 1, 120)
+    department = field(payload, 'department', 1, 120)
+    contact = field(payload, 'contact', 3, 160)
+    if role not in roles or any('\n' in value for value in (name, organization, department, contact)):
+        raise ValueError('profile')
+    if '@' in contact and not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', contact):
+        raise ValueError('contact')
+    row = (payload['id'], now.isoformat(), 'intel_trial', name, organization,
+           'email' if '@' in contact else 'other', contact,
+           f'院系或部门：{department}\n使用者身份：{roles[role]}', '情报引擎', '')
+    connection.execute('INSERT INTO inquiry VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING', row)
+
+
 def save_metric(connection, payload, now):
     if payload.keys() != {'id', 'session', 'page', 'seconds'}:
         raise ValueError('fields')
@@ -149,7 +171,7 @@ def application(environ, start_response):
     if path in ('/_intel_auth', '/api/intel/redeem', '/api/intel/owner', '/api/intel/invites', '/api/intel/revoke',
                 '/api/intel/expiry', '/api/intel/activity', '/api/intel/status', '/api/intel/library'):
         return intel_invites.application(environ, start_response, invite_connection, response, origin)
-    if path not in ('/api/site/contact', '/api/site/metrics'):
+    if path not in ('/api/site/contact', '/api/site/metrics', '/api/intel/request-access'):
         return response(start_response, '404 Not Found', {'error': 'not_found'})
     if environ.get('REQUEST_METHOD') != 'POST':
         return response(start_response, '405 Method Not Allowed', {'error': 'method'}, [('Allow', 'POST')])
@@ -158,7 +180,8 @@ def application(environ, start_response):
     if environ.get('CONTENT_TYPE', '').split(';', 1)[0].strip().lower() != 'application/json':
         return response(start_response, '415 Unsupported Media Type', {'error': 'content_type'})
     length = environ.get('CONTENT_LENGTH', '')
-    if not length.isascii() or not length.isdecimal() or len(length) > 5 or not 0 < int(length) <= BODY_LIMIT:
+    limit = 4096 if path == '/api/intel/request-access' else BODY_LIMIT
+    if not length.isascii() or not length.isdecimal() or len(length) > 5 or not 0 < int(length) <= limit:
         return response(start_response, '413 Content Too Large', {'error': 'size'})
     try:
         payload = json.loads(environ['wsgi.input'].read(int(length)))
@@ -168,6 +191,8 @@ def application(environ, start_response):
         with closing(connect()) as connection, connection:
             if path == '/api/site/contact':
                 save_contact(connection, payload, now)
+            elif path == '/api/intel/request-access':
+                save_intel_request(connection, payload, now)
             else:
                 save_metric(connection, payload, now)
     except (ValueError, RecursionError):
