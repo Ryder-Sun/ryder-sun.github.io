@@ -8,7 +8,7 @@ import { useTranslations } from "../../i18n/composables/useTranslations";
 
 type Activity = { section: string; detail?: string; visits: number; seconds: number; last: number };
 type Invite = {
-  id: string; label: string; kind: "single" | "permanent"; expires: number | null;
+  id: string; label: string; kind: "single" | "permanent" | "internal_sso"; expires: number | null;
   deviceCount: number; deviceLimit: number;
   used: number | null; revoked: number | null; name: string | null; contact: string | null;
   affiliation: "personal" | "company" | null; company: string | null; activity: Activity[];
@@ -409,7 +409,7 @@ onUnmounted(() => {
                       <li v-for="invite in person.group" :key="invite.id">
                         <div>
                           <strong>{{ invite.label }}</strong>
-                          <span v-if="invite.deviceLimit" class="invite-meta">{{ locale === 'zh' ? '已登记浏览器' : 'Registered browsers' }} · {{ invite.deviceCount }} / {{ invite.deviceLimit }}</span>
+                          <span v-if="invite.deviceLimit && invite.kind !== 'internal_sso'" class="invite-meta">{{ locale === 'zh' ? '已登记浏览器' : 'Registered browsers' }} · {{ invite.deviceCount }} / {{ invite.deviceLimit }}</span>
                           <span class="invite-meta">{{ status(invite) }}<template v-if="invite.expires"> · {{ dateLabel(invite.expires) }}</template></span>
                         </div>
                         <div v-if="canManage(invite)" class="invite-actions">

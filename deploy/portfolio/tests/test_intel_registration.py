@@ -163,7 +163,6 @@ class RegistrationTest(unittest.TestCase):
 
         # Simulate an existing session and registration from before the migration.
         with site_service.invite_connection() as db:
-            db.execute('UPDATE intel_session SET device_digest=NULL WHERE invite_id=?', (invite['id'],))
             db.execute('DELETE FROM intel_invite_device')
             db.execute('INSERT INTO intel_library VALUES (?,?,?,?)', (invite['id'], 'bookmark', 'article:one', 1))
         site_service.init_db()
@@ -209,6 +208,22 @@ class RegistrationTest(unittest.TestCase):
         self.assertEqual(self.request('', cookies=returning, auth=True)[0], 204)
         self.assertEqual(self.request('revoke', {'id': invite['id']}, self.owner)[0], 200)
         self.assertEqual(self.request('redeem', {'code': short}, device)[0], 403)
+
+    def test_internal_sso_sessions_keep_original_schema(self):
+        token, device, code = (secrets.token_hex(24) for _ in range(3))
+        now = int(datetime.now(timezone.utc).timestamp())
+        with site_service.invite_connection() as db:
+            invite = intel_invites.create(db, 'SSO compatibility', 'internal_sso', None, now, code)
+            db.execute('INSERT INTO intel_registration VALUES (?,?,?,?,?,?,?)',
+                       (invite, intel_invites.digest(device), '', '', 'internal', '', now))
+            db.execute('INSERT INTO intel_session VALUES (?,?,?)', (intel_invites.digest(token), invite, now + 3600))
+        site_service.init_db()
+        session = f'{intel_invites.COOKIE}={token}; {intel_invites.DEVICE_COOKIE}={device}'
+        self.assertEqual(self.request('', cookies=session, auth=True)[0], 204)
+        self.assertEqual(self.request('redeem', {'code': code}, session)[0], 401)
+        with site_service.invite_connection() as db:
+            self.assertEqual(db.execute('SELECT count(*) FROM intel_invite_device WHERE invite_id=?',
+                                        (invite,)).fetchone()[0], 0)
 
     def test_expired_trial_is_visible_only_to_the_bound_browser(self):
         invite = self.create()

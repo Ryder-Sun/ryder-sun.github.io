@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS intel_invite (
 );
 CREATE TABLE IF NOT EXISTS intel_session (
   digest TEXT PRIMARY KEY, invite_id TEXT NOT NULL REFERENCES intel_invite(id),
-  expires INTEGER NOT NULL, device_digest TEXT
+  expires INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS intel_session_invite ON intel_session(invite_id);
 CREATE TABLE IF NOT EXISTS intel_registration (
@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS intel_registration (
 );
 CREATE TABLE IF NOT EXISTS intel_invite_device (
   invite_id TEXT NOT NULL REFERENCES intel_invite(id),
-  device_digest TEXT NOT NULL, registered INTEGER NOT NULL,
+  device_digest TEXT NOT NULL, registered INTEGER NOT NULL, session_digest TEXT UNIQUE,
   PRIMARY KEY(invite_id, device_digest)
 );
 CREATE INDEX IF NOT EXISTS intel_invite_device_browser ON intel_invite_device(device_digest);
@@ -128,9 +128,10 @@ def active_session(connection, environ, name, now, *, legacy=False):
     device = cookie_token(environ, DEVICE_COOKIE)
     return connection.execute('''SELECT i.kind, i.id FROM intel_session s JOIN intel_invite i ON i.id=s.invite_id
         LEFT JOIN intel_registration r ON r.invite_id=i.id
+        LEFT JOIN intel_invite_device d ON d.session_digest=s.digest AND d.invite_id=i.id
         WHERE s.digest=? AND s.expires>? AND i.revoked IS NULL AND (i.expires IS NULL OR i.expires>?)
           AND ((? AND i.kind='owner') OR (NOT ? AND i.kind!='owner' AND
-               (COALESCE(s.device_digest,r.device_digest)=? OR (? AND r.invite_id IS NULL))))''',
+               (COALESCE(d.device_digest,r.device_digest)=? OR (? AND r.invite_id IS NULL))))''',
         (digest(token), now, now, name == OWNER_COOKIE, name == OWNER_COOKIE,
          digest(device) if device else '', legacy)).fetchone()
 
@@ -207,7 +208,7 @@ def redeem(connection, body, owner, now, environ):
             return error, []
     connection.execute('BEGIN IMMEDIATE')
     row = connection.execute('SELECT * FROM intel_invite WHERE digest=? AND revoked IS NULL', (credential_digest,)).fetchone()
-    if not row or (row['kind'] == 'owner') != owner:
+    if not row or row['kind'] == 'internal_sso' or (row['kind'] == 'owner') != owner:
         return 'invalid_code', []
     if row['expires'] is not None and row['expires'] <= now:
         return ('invalid_code' if owner else 'trial_ended'), []
@@ -242,19 +243,24 @@ def redeem(connection, body, owner, now, environ):
                                        (row['id'],)).fetchone()[0]
             if count >= MAX_DEVICES:
                 return 'device_limit', []
-            connection.execute('INSERT INTO intel_invite_device VALUES (?,?,?)', (row['id'], device_digest, now))
+            connection.execute('INSERT INTO intel_invite_device (invite_id,device_digest,registered) VALUES (?,?,?)',
+                               (row['id'], device_digest, now))
         cookies.append(('Set-Cookie', access_cookie(DEVICE_COOKIE, device, MAX_DAYS * 86400)))
     if row['used'] is None:
         connection.execute('UPDATE intel_invite SET used=? WHERE id=?', (now, row['id']))
     duration = 12 * 3600 if owner else MAX_DAYS * 86400
     token = secrets.token_hex(24)
+    session_digest = digest(token)
     if not owner:
-        primary = connection.execute('SELECT device_digest FROM intel_registration WHERE invite_id=?', (row['id'],)).fetchone()
-        connection.execute('''DELETE FROM intel_session WHERE invite_id=?
-            AND (device_digest=? OR (device_digest IS NULL AND ?))''',
-            (row['id'], device_digest, primary['device_digest'] == device_digest))
-    connection.execute('INSERT INTO intel_session (digest,invite_id,expires,device_digest) VALUES (?,?,?,?)',
-                       (digest(token), row['id'], now + duration, None if owner else device_digest))
+        previous = connection.execute('''SELECT s.digest FROM intel_session s
+            JOIN intel_registration r ON r.invite_id=s.invite_id
+            LEFT JOIN intel_invite_device d ON d.session_digest=s.digest AND d.invite_id=s.invite_id
+            WHERE s.invite_id=? AND COALESCE(d.device_digest,r.device_digest)=?''',
+            (row['id'], device_digest)).fetchall()
+        connection.executemany('DELETE FROM intel_session WHERE digest=?', previous)
+        connection.execute('UPDATE intel_invite_device SET session_digest=? WHERE invite_id=? AND device_digest=?',
+                           (session_digest, row['id'], device_digest))
+    connection.execute('INSERT INTO intel_session VALUES (?,?,?)', (session_digest, row['id'], now + duration))
     cookies.append(('Set-Cookie', access_cookie(OWNER_COOKIE if owner else COOKIE, token, duration)))
     return None, cookies
 
