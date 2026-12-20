@@ -55,88 +55,6 @@ class RegistrationTest(unittest.TestCase):
         self.assertEqual(status, 201)
         return data
 
-    def email_invite(self):
-        mail = self.enterContext(patch.object(intel_invites.intel_mail, 'send_code'))
-        self.enterContext(patch.dict(os.environ, {
-            'INTEL_OTP_KEY': secrets.token_hex(32), 'INTEL_SMTP_HOST': 'mail.example.invalid',
-            'INTEL_SMTP_USER': 'sender@example.invalid', 'INTEL_SMTP_PASSWORD': 'test-only',
-        }))
-        email = 'instructor@university.example'
-        payload = {'label': 'University test', 'email': email,
-                   'expires': (datetime.now(timezone.utc) + timedelta(days=2)).isoformat()}
-        status, _, invite = self.request('invites', payload, self.owner)
-        self.assertEqual(status, 201)
-        self.assertEqual(self.request('invites', payload, self.owner)[2]['error'], 'email_exists')
-        return invite, email, mail
-
-    def test_email_invitation_activates_and_returns_on_another_device(self):
-        invite, email, mail = self.email_invite()
-        credentials = {'code': invite['shortCode'], 'proof': invite['code']}
-        self.assertEqual(self.request('redeem', {**credentials, **PROFILE})[2]['error'], 'email_required')
-        self.assertEqual(self.request('redeem', {'emailAction': 'send', 'email': email})[0], 202)
-        self.assertEqual(self.request('redeem', {**credentials, 'emailAction': 'send',
-                                                'email': 'forwarded@example.invalid'})[0], 202)
-        mail.assert_not_called()
-        status, _, start = self.request('redeem', {**credentials, 'emailAction': 'send', 'email': email})
-        self.assertEqual(status, 202)
-        recipient, code = mail.call_args.args
-        self.assertEqual(recipient, email)
-        attempt = {'emailAction': 'verify', 'challenge': start['challenge'], 'otp': code}
-        self.assertEqual(self.request('redeem', attempt)[0], 409)
-        profile = {**PROFILE, 'contact': 'ignore@example.invalid'}
-        desktop = self.cookies(self.request('redeem', {**attempt, **profile}))
-        self.assertNotIn(intel_invites.DEVICE_COOKIE, desktop)
-        self.assertEqual(self.request('redeem', {**attempt, **profile})[0], 401)
-        self.assertEqual(self.request('check', cookies=desktop, auth=True)[0], 204)
-
-        with site_service.invite_connection() as db:
-            db.execute('INSERT INTO intel_library VALUES (?,?,?,?)', (invite['id'], 'bookmark', 'article:one', 1))
-            db.execute('UPDATE intel_email_challenge SET sent=sent-61')
-            db.commit()
-        status, _, again = self.request('redeem', {'emailAction': 'send', 'email': email})
-        self.assertEqual(status, 202)
-        mobile = self.cookies(self.request('redeem', {
-            'emailAction': 'verify', 'challenge': again['challenge'], 'otp': mail.call_args.args[1],
-        }))
-        self.assertNotEqual(desktop, mobile)
-        self.assertEqual(self.request('check', cookies=desktop, auth=True)[0], 204)
-        self.assertEqual(self.request('check', cookies=mobile, auth=True)[0], 204)
-        self.assertEqual(self.request('library', cookies=mobile)[2]['items'][0]['id'], 'article:one')
-        record = next(row for row in self.request('invites', cookies=self.owner)[2]['invites'] if row['id'] == invite['id'])
-        self.assertEqual(record['email'], email)
-        self.assertTrue(record['lastLogin'])
-        self.assertEqual(record['contact'], email)
-        expiry = datetime.now(timezone.utc) + timedelta(days=3)
-        self.assertEqual(self.request('expiry', {'id': invite['id'], 'expires': expiry.isoformat()}, self.owner)[0], 200)
-        self.assertEqual(self.request('revoke', {'id': invite['id']}, self.owner)[0], 200)
-        for session in (desktop, mobile):
-            self.assertEqual(self.request('check', cookies=session, auth=True)[0], 401)
-            self.assertEqual(self.request('library', cookies=session)[0], 401)
-        with site_service.invite_connection() as db:
-            self.assertEqual(db.execute('SELECT COUNT(*) FROM intel_library WHERE invite_id=?', (invite['id'],)).fetchone()[0], 1)
-
-    def test_email_code_attempts_expiry_and_resend_limit(self):
-        invite, email, mail = self.email_invite()
-        payload = {'emailAction': 'send', 'email': email, 'code': invite['code']}
-        start = self.request('redeem', payload)[2]
-        self.assertEqual(self.request('redeem', payload)[0], 202)
-        mail.assert_called_once()
-        otp = mail.call_args.args[1]
-        attempt = {'emailAction': 'verify', 'challenge': start['challenge'], **PROFILE}
-        wrong = '000000' if otp != '000000' else '000001'
-        for _ in range(5):
-            self.assertEqual(self.request('redeem', {**attempt, 'otp': wrong})[0], 401)
-        self.assertEqual(self.request('redeem', {**attempt, 'otp': otp})[0], 401)
-        with site_service.invite_connection() as db:
-            db.execute('UPDATE intel_email_challenge SET sent=sent-61')
-            db.commit()
-        challenge = self.request('redeem', payload)[2]['challenge']
-        code = mail.call_args.args[1]
-        with site_service.invite_connection() as db:
-            db.execute('UPDATE intel_email_challenge SET expires=0')
-            db.commit()
-        self.assertEqual(self.request('redeem', {**attempt, 'challenge': challenge, 'otp': code})[0], 401)
-
     def catalog(self):
         edition = site_service.DB.parent / 'edition-one'
         edition.mkdir()
@@ -236,22 +154,43 @@ class RegistrationTest(unittest.TestCase):
         owner = self.cookies(self.request('owner', {'password': password}))
         self.assertEqual(self.request('invites', cookies=owner)[0], 200)
 
-    def test_once_bound_can_return_and_other_browsers_cannot(self):
-        data = self.create()
-        self.assertEqual(self.request('redeem', {'code': data['code']})[0], 409)
-        missing_company = {**PROFILE, 'company': ''}
-        self.assertEqual(self.request('redeem', {'code': data['code'], **missing_company})[0], 422)
-        body = {'code': data['code'], **PROFILE}
-        with ThreadPoolExecutor(max_workers=2) as workers:
-            results = list(workers.map(lambda _: self.request('redeem', body), range(2)))
-        self.assertEqual(sorted(result[0] for result in results), [200, 403])
-        valid = self.cookies(next(row for row in results if row[0] == 200))
-        device = next(cookie for cookie in valid.split('; ') if cookie.startswith(intel_invites.DEVICE_COOKIE + '='))
-        self.assertEqual(self.request('', cookies=valid, auth=True)[0], 204)
-        self.assertEqual(self.request('', cookies=valid.replace(device, ''), auth=True)[0], 401)
-        renewed = self.cookies(self.request('redeem', {'code': data['code']}, device))
-        self.assertEqual(self.request('', cookies=renewed, auth=True)[0], 204)
-        self.assertEqual(self.request('', cookies=valid, auth=True)[0], 401)
+    def test_three_browsers_keep_separate_sessions_and_one_library(self):
+        invite = self.create()
+        full = {'code': invite['code']}
+        self.assertEqual(self.request('redeem', full)[0], 409)
+        self.assertEqual(self.request('redeem', {**full, **PROFILE, 'company': ''})[0], 422)
+        primary = self.cookies(self.request('redeem', {**full, **PROFILE}))
+
+        # Simulate an existing session and registration from before the migration.
+        with site_service.invite_connection() as db:
+            db.execute('UPDATE intel_session SET device_digest=NULL WHERE invite_id=?', (invite['id'],))
+            db.execute('DELETE FROM intel_invite_device')
+            db.execute('INSERT INTO intel_library VALUES (?,?,?,?)', (invite['id'], 'bookmark', 'article:one', 1))
+        site_service.init_db()
+        self.assertEqual(self.request('', cookies=primary, auth=True)[0], 204)
+
+        with ThreadPoolExecutor(max_workers=4) as workers:
+            results = list(workers.map(lambda _: self.request('redeem', full), range(4)))
+        self.assertEqual(sorted(row[0] for row in results), [200, 200, 409, 409])
+        self.assertTrue(all(row[2] == {'error': 'device_limit'} for row in results if row[0] == 409))
+        guests = [self.cookies(row) for row in results if row[0] == 200]
+        second, third = guests
+        for visitor in [primary, second, third]:
+            self.assertEqual(self.request('', cookies=visitor, auth=True)[0], 204)
+            self.assertEqual(self.request('library', cookies=visitor)[2]['items'][0]['id'], 'article:one')
+        browser, session = second.split('; ')
+        self.assertEqual(self.request('', cookies=session, auth=True)[0], 401)
+        self.assertEqual(self.request('', cookies=primary.split('; ')[1] + '; ' + browser, auth=True)[0], 401)
+        renewed = self.cookies(self.request('redeem', {'code': invite['shortCode']}, browser))
+        self.assertEqual(self.request('', cookies=second, auth=True)[0], 401)
+        self.assertEqual(self.request('', cookies=primary, auth=True)[0], 204)
+        self.assertEqual(self.request('', cookies=third, auth=True)[0], 204)
+        row = next(r for r in self.request('invites', cookies=self.owner)[2]['invites'] if r['id'] == invite['id'])
+        self.assertEqual((row['deviceCount'], row['deviceLimit']), (3, 3))
+        self.assertEqual(self.request('revoke', {'id': invite['id']}, self.owner)[0], 200)
+        for visitor in [primary, renewed, third]:
+            self.assertEqual(self.request('', cookies=visitor, auth=True)[0], 401)
+            self.assertEqual(self.request('status', cookies=visitor)[2], {'ended': True})
 
     def test_short_code_needs_the_link_or_the_registered_browser(self):
         invite = self.create()
@@ -263,7 +202,7 @@ class RegistrationTest(unittest.TestCase):
         self.assertEqual(self.request('redeem', linked)[0], 409)
         self.assertEqual(self.request('redeem', {**linked, 'code': '00-00'})[0], 401)
         guest = self.cookies(self.request('redeem', {**linked, **PROFILE}))
-        self.assertEqual(self.request('redeem', linked)[0], 403)
+        self.assertEqual(self.request('redeem', linked)[0], 200)
         self.assertEqual(self.request('redeem', {'code': short})[0], 403)
         device = next(cookie for cookie in guest.split('; ') if cookie.startswith(intel_invites.DEVICE_COOKIE + '='))
         returning = self.cookies(self.request('redeem', {'code': short.lower().replace('-', '')}, device))

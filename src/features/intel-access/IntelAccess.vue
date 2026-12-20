@@ -9,8 +9,8 @@ import { useTranslations } from "../../i18n/composables/useTranslations";
 type Activity = { section: string; detail?: string; visits: number; seconds: number; last: number };
 type Invite = {
   id: string; label: string; kind: "single" | "permanent"; expires: number | null;
+  deviceCount: number; deviceLimit: number;
   used: number | null; revoked: number | null; name: string | null; contact: string | null;
-  email: string | null; lastLogin: number | null;
   affiliation: "personal" | "company" | null; company: string | null; activity: Activity[];
 };
 const code = ref("");
@@ -19,10 +19,6 @@ const trialOrigin = import.meta.env.VITE_INTEL_ORIGIN === "https://intel.ryder-s
 const editing = ref("");
 const editExpiry = ref("");
 const label = ref("");
-const institutional = ref(true);
-const email = ref("");
-const createdForEmail = ref(false);
-const bilingual = (zh: string, en: string) => locale.value === "zh" ? zh : en;
 const expires = ref(localValue(new Date(Date.now() + 7 * 86400000)));
 const authenticated = ref(false);
 const loading = ref(true);
@@ -43,7 +39,7 @@ const copyState = ref(false);
 const t = computed(() => locale.value === "zh" ? {
   home: "返回主页", preview: "公开情报", personal: "个人", manage: "邀请管理",
   ownerPassword: "管理密码", enter: "进入情报引擎", manageEnter: "进入管理",
-  shareHint: "首次访问请分享完整邀请链接。",
+  shareHint: "请分享完整邀请链接。每条邀请最多登记三个浏览器。",
   logging: "正在验证…", loading: "正在读取邀请…", badCode: "邀请码无效或已过期。", badOwner: "管理密码不正确。",
   limited: "操作过于频繁，请稍后重试。", unavailable: "连接暂时不可用，请重试。",
   label: "受邀人备注", expires: "访问截止时间", create: "生成专属邀请", new: "分享这条邀请",
@@ -61,7 +57,7 @@ const t = computed(() => locale.value === "zh" ? {
 } : {
   home: "Home", preview: "Public preview", personal: "Individual", manage: "Manage invites",
   ownerPassword: "Admin password",
-  shareHint: "Share the full invitation link for a first visit.",
+  shareHint: "Share the full invitation link. Each invitation supports up to three browsers.",
   enter: "Open Intelligence Engine", manageEnter: "Continue", logging: "Checking…", loading: "Loading invites…",
   badCode: "This invite code is invalid or has expired.", badOwner: "The admin password is incorrect.",
   limited: "Too many attempts. Try again shortly.", unavailable: "Couldn’t connect. Try again.",
@@ -117,7 +113,7 @@ const people = computed(() => {
 const filteredPeople = computed(() => {
   const query = search.value.trim().toLowerCase();
   return people.value.filter(person => !query || person.group.some(invite =>
-    [invite.name, invite.contact, invite.company, invite.label, invite.email].some(value => value?.toLowerCase().includes(query))));
+    [invite.name, invite.contact, invite.company, invite.label].some(value => value?.toLowerCase().includes(query))));
 });
 
 const overview = computed(() => {
@@ -149,7 +145,6 @@ function localValue(date: Date) {
 function status(invite: Invite) {
   if (invite.revoked) return t.value.revoked;
   if (invite.expires && invite.expires * 1000 <= Date.now()) return t.value.expired;
-  if (invite.email) return invite.lastLogin ? bilingual("邮箱已激活", "Email activated") : bilingual("待邮箱激活", "Pending email activation");
   return invite.kind === "permanent" ? t.value.permanent : invite.used ? t.value.active : t.value.unused;
 }
 
@@ -228,17 +223,14 @@ async function manage(action: "invites" | "revoke" | "expiry", id = "") {
   }
   busy.value = true;
   try {
-    const response = await request(action, action === "invites" ? { label: label.value, expires: date.toISOString(), ...(institutional.value ? { email: email.value } : {}) }
+    const response = await request(action, action === "invites" ? { label: label.value, expires: date.toISOString() }
       : action === "expiry" ? { id, expires: date.toISOString() } : { id });
     if (response.status === 401) {
       await refresh();
       return;
     }
     if (!response.ok) {
-      const data = await response.json().catch(() => ({}));
-      error.value = data.error === "email_exists" ? bilingual("该邮箱已有有效邀请，请在下方管理原邀请。", "This email already has an active invitation. Manage it below.")
-        : data.error === "email_unavailable" ? bilingual("服务器尚未配置邮件发送服务。", "Email delivery has not been configured.")
-        : response.status === 422 ? t.value.invalidForm : response.status === 409 ? t.value.noEdit : resultMessage(response.status);
+      error.value = response.status === 422 ? t.value.invalidForm : response.status === 409 ? t.value.noEdit : resultMessage(response.status);
       return;
     }
     if (action === "invites") {
@@ -246,8 +238,7 @@ async function manage(action: "invites" | "revoke" | "expiry", id = "") {
       const fragment = data.shortCode ? `${data.shortCode}.${data.code}` : data.code;
       created.value = { code: data.shortCode || data.code, link: `${trialOrigin}/intel-access#${fragment}` };
       copyState.value = false;
-      createdForEmail.value = institutional.value;
-      label.value = email.value = "";
+      label.value = "";
     } else if (action === "expiry") {
       editing.value = "";
       notice.value = t.value.changed;
@@ -342,23 +333,12 @@ onUnmounted(() => {
           <summary>{{ t.issue }}</summary>
           <form class="admin-form" @submit.prevent="manage('invites')">
             <label><span>{{ t.label }}</span><input v-model.trim="label" required maxlength="80" /></label>
-            <label><span>{{ bilingual("邀请方式", "Invitation type") }}</span>
-              <select v-model="institutional">
-                <option :value="true">{{ bilingual("高校定向 · 邮箱验证", "Institutional · email verification") }}</option>
-                <option :value="false">{{ bilingual("普通邀请 · 浏览器绑定", "Regular · browser binding") }}</option>
-              </select>
-            </label>
-            <label v-if="institutional"><span>{{ bilingual("受邀邮箱", "Invited email") }}</span>
-              <input v-model.trim="email" type="email" required maxlength="160" placeholder="name@university.edu.cn" />
-            </label>
             <label><span>{{ t.expires }}</span><input v-model="expires" type="datetime-local" required /></label>
             <Button variant="accent" type="submit" :disabled="busy">{{ t.create }}</Button>
           </form>
           <section v-if="created" class="share">
             <h3>{{ t.new }}</h3>
-            <p class="invite-meta">{{ createdForEmail
-              ? bilingual("请将完整链接发给受邀人。用指定邮箱收验证码激活后，换设备可用邮箱验证码登录。", "Share the full link. After activating with the assigned email, the invitee can use an email code on any device.")
-              : t.shareHint }}</p>
+            <p class="invite-meta">{{ t.shareHint }}</p>
             <div class="share-line">
               <input ref="copyField" readonly :value="created.link" :aria-label="t.new" @focus="copyField?.select()" />
               <Button variant="theme" type="button" @click="copyLink">{{ copyState ? t.copied : t.copy }}</Button>
@@ -383,7 +363,6 @@ onUnmounted(() => {
             <tr>
               <th scope="row">
                 {{ person.profile.name || person.profile.label }}
-                <span v-if="person.profile.email" class="invite-meta">{{ person.profile.email }}</span>
                 <span v-if="person.profile.name" class="invite-meta">
                   {{ person.profile.affiliation === 'company' ? person.profile.company : t.personal }}
                 </span>
@@ -430,8 +409,7 @@ onUnmounted(() => {
                       <li v-for="invite in person.group" :key="invite.id">
                         <div>
                           <strong>{{ invite.label }}</strong>
-                          <span v-if="invite.email" class="invite-meta">{{ bilingual("高校定向", "Institutional") }} · {{ invite.email }}</span>
-                          <span v-if="invite.lastLogin" class="invite-meta">{{ bilingual("最近邮箱登录", "Last email sign-in") }} · {{ dateLabel(invite.lastLogin) }}</span>
+                          <span v-if="invite.deviceLimit" class="invite-meta">{{ locale === 'zh' ? '已登记浏览器' : 'Registered browsers' }} · {{ invite.deviceCount }} / {{ invite.deviceLimit }}</span>
                           <span class="invite-meta">{{ status(invite) }}<template v-if="invite.expires"> · {{ dateLabel(invite.expires) }}</template></span>
                         </div>
                         <div v-if="canManage(invite)" class="invite-actions">
@@ -477,8 +455,7 @@ h2 { font-size: 1.4rem; font-weight: 900; }
 h3 { font-size: 1rem; font-weight: 850; }
 .intro { margin-top: 1rem; color: var(--color-text-300); font-size: 1.08rem; line-height: 1.55; }
 .access-form, .admin-form { margin-top: 1.7rem; padding-top: 1.4rem; border-top: 1px solid var(--color-grayscale-500); display: grid; gap: 1rem; }
-.admin-form { margin: 0; border: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
-.admin-form select { font: inherit; color: inherit; background: var(--color-grayscale-700); border: 1px solid var(--color-grayscale-500); border-radius: 10px; padding: .72rem .8rem; min-width: 0; }
+.admin-form { margin: 0; border: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
 label { display: grid; gap: .42rem; min-width: 0; font-weight: 800; }
 input, select { min-width: 0; width: 100%; min-height: 2.8rem; padding: .6rem .8rem; border: 1px solid var(--color-beige-700); border-radius: .65rem; background: var(--color-beige-500); font: inherit; }
 input[aria-invalid="true"] { border-color: #8a341f; }

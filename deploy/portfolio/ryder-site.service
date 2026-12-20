@@ -12,7 +12,6 @@ StateDirectoryMode=0700
 RuntimeDirectory=ryder-site
 RuntimeDirectoryMode=0750
 Environment=PYTHONDONTWRITEBYTECODE=1
-EnvironmentFile=-/etc/ryder-site/intel-mail.env
 UMask=0077
 ExecStartPre=/usr/bin/python3 /opt/ryder-site/site_service.py init
 ExecStart=/usr/bin/gunicorn --workers 2 --threads 2 --backlog 48 --bind unix:/run/ryder-site/site.sock --umask 7 --timeout 12 site_service:application
@@ -23,7 +22,7 @@ PrivateTmp=true
 PrivateDevices=true
 ProtectSystem=strict
 ProtectHome=true
-RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictAddressFamilies=AF_UNIX
 
 [Install]
 WantedBy=multi-user.target

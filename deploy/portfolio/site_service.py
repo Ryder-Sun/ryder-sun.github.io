@@ -58,6 +58,10 @@ def init_db():
         connection.execute('BEGIN IMMEDIATE')
         if not any(row['name'] == 'detail' for row in connection.execute('PRAGMA table_info(intel_activity)')):
             connection.execute("ALTER TABLE intel_activity ADD COLUMN detail TEXT NOT NULL DEFAULT ''")
+        if not any(row['name'] == 'device_digest' for row in connection.execute('PRAGMA table_info(intel_session)')):
+            connection.execute('ALTER TABLE intel_session ADD COLUMN device_digest TEXT')
+        connection.execute('''INSERT OR IGNORE INTO intel_invite_device (invite_id,device_digest,registered)
+            SELECT invite_id,device_digest,registered FROM intel_registration''')
 
 
 def valid_id(value):
