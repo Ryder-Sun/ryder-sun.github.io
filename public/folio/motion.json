@@ -717,6 +717,553 @@
           ]
         ]
       }
+    },
+    {
+      "id": "M25",
+      "scene": "motion",
+      "template": "stackbars",
+      "style": "archive",
+      "seconds": 8,
+      "layout": "full",
+      "series": "调用成本",
+      "title": "调用增长，哪一步占得最多？",
+      "section": "调用结构",
+      "note": "示例数据  /  同一产品每月的调用次数",
+      "data": {
+        "a": "检索",
+        "b": "写作",
+        "c": "复核",
+        "unit": "次",
+        "mode": "total",
+        "rows": [
+          [
+            "一月",
+            160,
+            100,
+            40
+          ],
+          [
+            "二月",
+            210,
+            120,
+            70
+          ],
+          [
+            "三月",
+            260,
+            180,
+            80
+          ],
+          [
+            "四月",
+            310,
+            230,
+            120
+          ],
+          [
+            "五月",
+            380,
+            260,
+            160
+          ],
+          [
+            "六月",
+            480,
+            320,
+            200
+          ]
+        ],
+        "cues": "自动"
+      }
+    },
+    {
+      "id": "M26",
+      "scene": "motion",
+      "template": "flow",
+      "style": "archive",
+      "seconds": 8,
+      "layout": "full",
+      "series": "调用成本",
+      "title": "这批调用，有多少走了缓存？",
+      "section": "缓存命中",
+      "note": "示例数据  /  按任务拆分，流带宽度表示调用次数",
+      "data": {
+        "a": "命中缓存",
+        "b": "重新计算",
+        "unit": "次",
+        "rows": [
+          [
+            "检索",
+            180,
+            300
+          ],
+          [
+            "写作",
+            200,
+            120
+          ],
+          [
+            "复核",
+            20,
+            180
+          ]
+        ],
+        "cues": "自动"
+      }
+    },
+    {
+      "id": "M27",
+      "scene": "motion",
+      "template": "waterfall",
+      "style": "archive",
+      "seconds": 8,
+      "layout": "full",
+      "series": "调用成本",
+      "title": "哪些费用改变了最后的账单？",
+      "section": "账单明细",
+      "note": "示例数据  /  以单次调用一元为基准",
+      "data": {
+        "base": 1000,
+        "startLabel": "原价",
+        "endLabel": "实付",
+        "unit": "元",
+        "rows": [
+          [
+            "缓存折扣",
+            -320
+          ],
+          [
+            "批量优惠",
+            -80
+          ],
+          [
+            "追加复核",
+            50
+          ]
+        ],
+        "cues": "自动"
+      }
+    },
+    {
+      "id": "M28",
+      "scene": "motion",
+      "template": "heatmap",
+      "style": "archive",
+      "seconds": 8,
+      "layout": "full",
+      "series": "模型选择",
+      "title": "换一种任务，排名还一样吗？",
+      "section": "任务得分",
+      "note": "示例数据  /  各列使用同一评分标准",
+      "data": {
+        "a": "检索",
+        "b": "改写",
+        "c": "复核",
+        "unit": "分",
+        "ceiling": 100,
+        "rows": [
+          [
+            "方案甲",
+            92,
+            68,
+            75
+          ],
+          [
+            "方案乙",
+            80,
+            91,
+            81
+          ],
+          [
+            "方案丙",
+            68,
+            74,
+            95
+          ],
+          [
+            "方案丁",
+            87,
+            83,
+            88
+          ]
+        ],
+        "cues": "自动"
+      }
+    },
+    {
+      "id": "M29",
+      "scene": "motion",
+      "template": "tradeoff",
+      "style": "archive",
+      "seconds": 8,
+      "layout": "full",
+      "series": "模型选择",
+      "title": "响应越慢，复核得分就越高吗？",
+      "section": "性能权衡",
+      "note": "示例数据  /  同一批复核任务",
+      "data": {
+        "xAxis": "响应时间",
+        "xUnit": "秒",
+        "yAxis": "复核得分",
+        "yUnit": "分",
+        "rows": [
+          [
+            "方案甲",
+            0.8,
+            75
+          ],
+          [
+            "方案乙",
+            1.5,
+            81
+          ],
+          [
+            "方案丁",
+            2.1,
+            88
+          ],
+          [
+            "方案丙",
+            4.6,
+            95
+          ]
+        ],
+        "cues": "自动"
+      }
+    },
+    {
+      "id": "M30",
+      "scene": "motion",
+      "template": "funnel",
+      "style": "archive",
+      "seconds": 8,
+      "layout": "full",
+      "series": "自动化边界",
+      "title": "这批订单在哪一步停下？",
+      "section": "处理结果",
+      "note": "示例数据  /  同一批订单，各步均为剩余量",
+      "data": {
+        "unit": "笔",
+        "rows": [
+          [
+            "收到订单",
+            1000
+          ],
+          [
+            "识别成功",
+            920
+          ],
+          [
+            "核对一致",
+            704
+          ],
+          [
+            "自动通过",
+            668
+          ]
+        ],
+        "cues": "自动"
+      }
+    },
+    {
+      "id": "M31",
+      "scene": "motion",
+      "template": "tour",
+      "style": "archive",
+      "seconds": 8,
+      "layout": "full",
+      "series": "开发现场",
+      "title": "从一笔重复订单找到报错记录",
+      "section": "定位异常",
+      "note": "产品界面示意  /  操作路径",
+      "data": {
+        "zoom": 1.65,
+        "rows": [
+          [
+            "筛选异常",
+            13,
+            39
+          ],
+          [
+            "重复订单",
+            50,
+            56
+          ],
+          [
+            "查看日志",
+            89,
+            56
+          ]
+        ],
+        "cues": "自动"
+      }
+    },
+    {
+      "id": "M32",
+      "scene": "motion",
+      "template": "terminal",
+      "style": "archive",
+      "seconds": 8,
+      "layout": "full",
+      "series": "开发现场",
+      "title": "把报错交给助手后，后台做了什么？",
+      "section": "故障复现",
+      "note": "流程示意  /  本地演示，无实际请求",
+      "data": {
+        "prompt": "查一下订单为什么会重复提交",
+        "result": "定位到两次相同的写入",
+        "rows": [
+          [
+            "读取日志",
+            "识别到两次点击"
+          ],
+          [
+            "复现操作",
+            "同一订单写入两次"
+          ],
+          [
+            "检查接口",
+            "缺少重复请求校验"
+          ]
+        ],
+        "cues": "自动"
+      }
+    },
+    {
+      "id": "M33",
+      "scene": "motion",
+      "template": "patch",
+      "style": "archive",
+      "seconds": 8,
+      "layout": "full",
+      "series": "开发现场",
+      "title": "同一笔订单，改了哪几行？",
+      "section": "修复方案",
+      "note": "逻辑示意  /  同一请求重复到达时的处理",
+      "data": {
+        "before": "修复前",
+        "after": "修复后",
+        "rows": [
+          [
+            "点击提交",
+            "点击提交"
+          ],
+          [
+            "新建订单",
+            "查找请求编号"
+          ],
+          [
+            "再次写入",
+            "复用已有订单"
+          ],
+          [
+            "返回订单号",
+            "返回订单号"
+          ]
+        ],
+        "cues": "自动"
+      }
+    },
+    {
+      "id": "M34",
+      "scene": "motion",
+      "template": "trim",
+      "style": "modern",
+      "seconds": 8,
+      "layout": "full",
+      "series": "镜头修订",
+      "title": "怎么只重做选中的一段？",
+      "section": "局部修订",
+      "note": "剪辑流程示意  /  选区按原片时间标记",
+      "data": {
+        "length": 15,
+        "fromSec": 8,
+        "toSec": 10,
+        "before": "原镜头",
+        "after": "修订镜头",
+        "fit": "contain"
+      }
+    },
+    {
+      "id": "M35",
+      "scene": "motion",
+      "template": "context",
+      "style": "tech",
+      "seconds": 8,
+      "layout": "full",
+      "series": "推理开销",
+      "title": "对话还没结束，窗口怎么满了？",
+      "section": "窗口容量",
+      "note": "示例数据  /  k 表示千个 Token，按逻辑需求量计算",
+      "data": {
+        "limit": 32,
+        "unit": "k",
+        "rows": [
+          [
+            "任务说明",
+            4
+          ],
+          [
+            "载入文档",
+            18
+          ],
+          [
+            "工具回执",
+            13
+          ],
+          [
+            "压缩历史",
+            -11
+          ]
+        ],
+        "cues": "自动"
+      }
+    },
+    {
+      "id": "M36",
+      "scene": "motion",
+      "template": "strata",
+      "style": "archive",
+      "seconds": 9,
+      "layout": "full",
+      "series": "自动化边界",
+      "title": "点一次提交，后台经过了哪几层？",
+      "section": "订单处理",
+      "note": "结构示意  /  从上到下为提交路径",
+      "data": {
+        "rows": [
+          [
+            "操作界面",
+            "用户确认提交"
+          ],
+          [
+            "任务调度",
+            "给订单分配编号"
+          ],
+          [
+            "规则校验",
+            "拦截重复请求"
+          ],
+          [
+            "持久化",
+            "保存唯一结果"
+          ]
+        ],
+        "cues": "自动"
+      }
+    },
+    {
+      "id": "M37",
+      "scene": "motion",
+      "template": "terrain",
+      "style": "archive",
+      "seconds": 9,
+      "layout": "full",
+      "series": "模型选择",
+      "title": "把三项得分放在一起看",
+      "section": "立体矩阵",
+      "note": "示例数据  /  柱高与得分成正比",
+      "data": {
+        "a": "检索",
+        "b": "改写",
+        "c": "复核",
+        "unit": "分",
+        "ceiling": 100,
+        "rows": [
+          [
+            "方案甲",
+            92,
+            68,
+            75
+          ],
+          [
+            "方案乙",
+            80,
+            91,
+            81
+          ],
+          [
+            "方案丙",
+            68,
+            74,
+            95
+          ],
+          [
+            "方案丁",
+            87,
+            83,
+            88
+          ]
+        ],
+        "endView": "flat",
+        "cues": "自动"
+      }
+    },
+    {
+      "id": "M38",
+      "scene": "motion",
+      "template": "hinge",
+      "style": "modern",
+      "seconds": 7,
+      "layout": "full",
+      "series": "镜头修订",
+      "title": "先找到要改的那个镜头",
+      "section": "镜头定位",
+      "note": "分镜示意  /  按时间从左至右排列",
+      "data": {
+        "a": "前一镜",
+        "b": "待修镜头",
+        "c": "后一镜",
+        "cut": "让球晚一点经过拱门",
+        "fit": "contain"
+      }
+    },
+    {
+      "id": "M39",
+      "scene": "motion",
+      "template": "units",
+      "style": "tech",
+      "seconds": 7,
+      "layout": "full",
+      "series": "推理开销",
+      "title": "同一份上下文，重复读取有多大？",
+      "section": "累计用量",
+      "note": "示例数据  /  k 表示千个 Token，按每次读入累加",
+      "data": {
+        "value": 720,
+        "per": 1,
+        "unit": "k",
+        "label": "累计读入"
+      }
+    },
+    {
+      "id": "M40",
+      "scene": "motion",
+      "template": "focus",
+      "style": "archive",
+      "seconds": 8,
+      "layout": "full",
+      "series": "自动化边界",
+      "title": "到底哪一步可以放心交给助手？",
+      "section": "上线条件",
+      "note": "判断依据  /  软件变更",
+      "data": {
+        "rows": [
+          [
+            "可复现",
+            "同一操作能再次触发问题"
+          ],
+          [
+            "可验证",
+            "改完后能自动检查结果"
+          ],
+          [
+            "可回退",
+            "出现异常能恢复旧版"
+          ]
+        ],
+        "cues": "自动"
+      }
     }
   ]
 }
