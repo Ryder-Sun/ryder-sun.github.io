@@ -80,7 +80,7 @@
       "id": "M12",
       "scene": "motion",
       "template": "cover",
-      "style": "classic",
+      "style": "archive",
       "seconds": 4.4,
       "layout": "full",
       "series": "AI 年度观察",
@@ -417,7 +417,7 @@
       "id": "M16",
       "scene": "motion",
       "template": "excerpt",
-      "style": "classic",
+      "style": "archive",
       "seconds": 7.4,
       "layout": "speaker",
       "series": "Ryder 观察",
@@ -468,7 +468,7 @@
       "id": "M18",
       "scene": "motion",
       "template": "reveal",
-      "style": "modern",
+      "style": "archive",
       "seconds": 5.8,
       "layout": "speaker",
       "series": "Ryder 观察",
@@ -486,7 +486,7 @@
       "id": "M19",
       "scene": "motion",
       "template": "distribution",
-      "style": "modern",
+      "style": "archive",
       "seconds": 7.2,
       "layout": "speaker",
       "series": "Ryder 观察",
@@ -563,7 +563,7 @@
       "id": "M20",
       "scene": "motion",
       "template": "dispatch",
-      "style": "tech",
+      "style": "archive",
       "seconds": 7.2,
       "layout": "speaker",
       "series": "Ryder 观察",
@@ -972,7 +972,7 @@
       "id": "M35",
       "scene": "motion",
       "template": "context",
-      "style": "tech",
+      "style": "archive",
       "seconds": 8,
       "layout": "full",
       "series": "推理开销",
@@ -1089,7 +1089,7 @@
       "id": "M39",
       "scene": "motion",
       "template": "units",
-      "style": "tech",
+      "style": "archive",
       "seconds": 7,
       "layout": "full",
       "series": "推理开销",
@@ -1132,6 +1132,289 @@
         "cues": "自动"
       },
       "badge": "案例"
+    },
+    {
+      "id": "T01",
+      "scene": "stinger",
+      "template": "splitfile",
+      "style": "archive",
+      "seconds": 1.12,
+      "data": {
+        "way": "horizontal",
+        "tone": "blue"
+      }
+    },
+    {
+      "id": "T02",
+      "scene": "stinger",
+      "template": "shutter",
+      "style": "archive",
+      "seconds": 1.04,
+      "data": {
+        "way": "clockwise",
+        "tone": "blue"
+      }
+    },
+    {
+      "id": "T03",
+      "scene": "stinger",
+      "template": "blinds",
+      "style": "archive",
+      "seconds": 0.88,
+      "data": {
+        "way": "down",
+        "tone": "blue"
+      }
+    },
+    {
+      "id": "T04",
+      "scene": "stinger",
+      "template": "torn",
+      "style": "archive",
+      "seconds": 1.16,
+      "data": {
+        "way": "left",
+        "tone": "blue"
+      }
+    },
+    {
+      "id": "T05",
+      "scene": "stinger",
+      "template": "filmstrip",
+      "style": "archive",
+      "seconds": 1.2,
+      "data": {
+        "way": "up",
+        "tone": "blue"
+      }
+    },
+    {
+      "id": "T06",
+      "scene": "stinger",
+      "template": "diagonal",
+      "style": "archive",
+      "seconds": 0.8,
+      "data": {
+        "way": "right",
+        "tone": "blue"
+      }
+    },
+    {
+      "id": "S01",
+      "scene": "overlay",
+      "template": "marker",
+      "style": "archive",
+      "seconds": 3.2,
+      "data": {
+        "line": "最重要的是判断力",
+        "emphasis": "判断力",
+        "anchor": "bottom",
+        "tone": "red",
+        "size": 100
+      }
+    },
+    {
+      "id": "S02",
+      "scene": "overlay",
+      "template": "steptext",
+      "style": "archive",
+      "seconds": 3.2,
+      "data": {
+        "line": "先观察|再提问|最后验证",
+        "emphasis": "最后验证",
+        "anchor": "bottom",
+        "tone": "blue",
+        "size": 100
+      }
+    },
+    {
+      "id": "S03",
+      "scene": "overlay",
+      "template": "typein",
+      "style": "archive",
+      "seconds": 3.2,
+      "data": {
+        "line": "从一个问题开始",
+        "emphasis": "问题",
+        "anchor": "bottom",
+        "tone": "blue",
+        "size": 100
+      }
+    },
+    {
+      "id": "S04",
+      "scene": "overlay",
+      "template": "impact",
+      "style": "archive",
+      "seconds": 3.2,
+      "data": {
+        "line": "只改变一个变量",
+        "emphasis": "一个",
+        "anchor": "bottom",
+        "tone": "blue",
+        "size": 100
+      }
+    },
+    {
+      "id": "S05",
+      "scene": "overlay",
+      "template": "brackets",
+      "style": "archive",
+      "seconds": 3.8,
+      "data": {
+        "line": "答案藏在细节里",
+        "emphasis": "细节",
+        "anchor": "center",
+        "tone": "red",
+        "size": 100
+      }
+    },
+    {
+      "id": "S06",
+      "scene": "overlay",
+      "template": "sweep",
+      "style": "archive",
+      "seconds": 3.2,
+      "data": {
+        "line": "让每一步都看得见",
+        "emphasis": "每一步",
+        "anchor": "bottom",
+        "tone": "blue",
+        "size": 100
+      }
+    },
+    {
+      "id": "L01",
+      "scene": "overlay",
+      "template": "lowerthird",
+      "style": "archive",
+      "seconds": 3.6,
+      "data": {
+        "name": "Ryder",
+        "role": "视频创作者",
+        "side": "left",
+        "tone": "blue"
+      }
+    },
+    {
+      "id": "L02",
+      "scene": "overlay",
+      "template": "counter",
+      "style": "archive",
+      "seconds": 3.6,
+      "data": {
+        "label": "节省时间",
+        "start": 0,
+        "end": 72,
+        "unit": "%",
+        "side": "left",
+        "tone": "blue"
+      }
+    },
+    {
+      "id": "L03",
+      "scene": "overlay",
+      "template": "checklist",
+      "style": "archive",
+      "seconds": 4.8,
+      "data": {
+        "one": "确认选题",
+        "two": "核对素材",
+        "three": "交付剪辑",
+        "side": "left",
+        "tone": "blue"
+      }
+    },
+    {
+      "id": "L04",
+      "scene": "overlay",
+      "template": "pinpoint",
+      "style": "archive",
+      "seconds": 3.2,
+      "data": {
+        "label": "看这里",
+        "x": 61,
+        "y": 57,
+        "tone": "blue"
+      }
+    },
+    {
+      "id": "L05",
+      "scene": "overlay",
+      "template": "ticker",
+      "style": "archive",
+      "seconds": 4.2,
+      "data": {
+        "index": 2,
+        "total": 4,
+        "label": "动手实测",
+        "side": "left",
+        "tone": "blue"
+      }
+    },
+    {
+      "id": "L06",
+      "scene": "overlay",
+      "template": "stamp",
+      "style": "archive",
+      "seconds": 2.8,
+      "data": {
+        "label": "核对通过",
+        "side": "right",
+        "tone": "red"
+      }
+    },
+    {
+      "id": "M41",
+      "template": "cinema",
+      "scene": "motion",
+      "style": "archive",
+      "seconds": 4.6,
+      "layout": "full",
+      "series": "影像手记",
+      "title": "Motion",
+      "section": "开场",
+      "note": "光影手记",
+      "samples": [
+        "summit"
+      ],
+      "data": {
+        "color": "white",
+        "credit": "yes",
+        "shade": 12
+      }
+    },
+    {
+      "id": "M42",
+      "template": "slices",
+      "scene": "motion",
+      "style": "archive",
+      "seconds": 3.8,
+      "layout": "full",
+      "series": "影像手记",
+      "title": "Flora",
+      "section": "开场",
+      "note": "植物观察",
+      "samples": [
+        "poppies"
+      ],
+      "data": {
+        "color": "white",
+        "credit": "no",
+        "shade": 2
+      }
+    },
+    {
+      "id": "L07",
+      "scene": "overlay",
+      "template": "echo",
+      "style": "archive",
+      "seconds": 3.6,
+      "data": {
+        "label": "0123",
+        "tone": "ink",
+        "directionEcho": "up"
+      }
     }
   ]
 }

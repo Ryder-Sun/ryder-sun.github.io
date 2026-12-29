@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "2.7",
+  "revision": "3.0",
   "items": {
     "sealed": {
       "label": "火漆信封",
@@ -3513,6 +3513,50 @@
         "聚光"
       ],
       "thumb": "thumbnails/spotlight.png"
+    },
+    "film-folder": {
+      "label": "影像档案夹",
+      "style": "archive",
+      "category": "prop",
+      "uses": [
+        "chapter",
+        "demo",
+        "evidence"
+      ],
+      "tags": [
+        "场记板",
+        "胶片",
+        "蓝色文件夹",
+        "剪辑",
+        "视频",
+        "素材库",
+        "Folio"
+      ],
+      "gesture": "lift",
+      "file": "items/film-folder.png",
+      "size": [
+        1774,
+        887
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "片头与章节",
+        "产品与录屏",
+        "原帖与论文",
+        "场记板",
+        "胶片",
+        "蓝色文件夹",
+        "剪辑",
+        "视频",
+        "素材库",
+        "Folio"
+      ],
+      "thumb": "thumbnails/film-folder.png"
     }
   },
   "sounds": {
@@ -5107,7 +5151,7 @@
     "chapter": {
       "name": "六式章节扉页",
       "group": "章节与转场",
-      "help": "章号决定右侧动作。也可以指定图案，或放入自己的主视觉。",
+      "help": "选择章节插图，或取任意道具、模型做主视觉。章名支持两行或三行。",
       "shot": {
         "id": "M05",
         "scene": "motion",
@@ -5135,14 +5179,14 @@
       "aliases": "扉页 片头 章节封面 数字 章名"
     },
     "cover": {
-      "name": "封面标题入场",
+      "name": "档案抽卡入场",
       "group": "片头与标题",
-      "help": "切换风格试排。人像和古典组可用透明主图，档案组可换三张图。",
+      "help": "从索引盒中抽出三张资料卡，分别替换图片与题签。可单独保存横、竖封面。",
       "shot": {
         "id": "M12",
         "scene": "motion",
         "template": "cover",
-        "style": "classic",
+        "style": "archive",
         "seconds": 4.4,
         "layout": "full",
         "series": "AI 年度观察",
@@ -5652,7 +5696,7 @@
     },
     "wipe": {
       "name": "全屏翻页",
-      "group": "章节转场",
+      "group": "转场",
       "help": "把整段透明转场叠在剪点上。遮满画面时切镜，头尾完全透出下方视频。",
       "shot": {
         "id": "M06",
@@ -5664,11 +5708,12 @@
           "direction": "left"
         }
       },
-      "poster": 0.39,
+      "poster": 0.242,
       "uses": [
         "turn"
       ],
-      "aliases": "透明 转场 擦除"
+      "aliases": "透明 转场 擦除",
+      "kind": "transition"
     },
     "excerpt": {
       "name": "摘录与原文核读",
@@ -5678,7 +5723,7 @@
         "id": "M16",
         "scene": "motion",
         "template": "excerpt",
-        "style": "classic",
+        "style": "archive",
         "seconds": 7.4,
         "layout": "speaker",
         "series": "Ryder 观察",
@@ -5774,7 +5819,7 @@
         "id": "M18",
         "scene": "motion",
         "template": "reveal",
-        "style": "modern",
+        "style": "archive",
         "seconds": 5.8,
         "layout": "speaker",
         "series": "Ryder 观察",
@@ -5805,7 +5850,7 @@
         "id": "M19",
         "scene": "motion",
         "template": "distribution",
-        "style": "modern",
+        "style": "archive",
         "seconds": 7.2,
         "layout": "speaker",
         "series": "Ryder 观察",
@@ -5902,7 +5947,7 @@
         "id": "M20",
         "scene": "motion",
         "template": "dispatch",
-        "style": "tech",
+        "style": "archive",
         "seconds": 7.2,
         "layout": "speaker",
         "series": "Ryder 观察",
@@ -6790,7 +6835,7 @@
         "id": "M34",
         "scene": "motion",
         "template": "trim",
-        "style": "modern",
+        "style": "archive",
         "seconds": 8,
         "layout": "full",
         "series": "镜头修订",
@@ -6844,7 +6889,7 @@
         "id": "M35",
         "scene": "motion",
         "template": "context",
-        "style": "tech",
+        "style": "archive",
         "seconds": 8,
         "layout": "full",
         "series": "推理开销",
@@ -7061,7 +7106,7 @@
         "id": "M38",
         "scene": "motion",
         "template": "hinge",
-        "style": "modern",
+        "style": "archive",
         "seconds": 7,
         "layout": "full",
         "series": "镜头修订",
@@ -7115,7 +7160,7 @@
         "id": "M39",
         "scene": "motion",
         "template": "units",
-        "style": "tech",
+        "style": "archive",
         "seconds": 7,
         "layout": "full",
         "series": "推理开销",
@@ -7195,6 +7240,1237 @@
         4
       ],
       "textColumns": true
+    },
+    "splitfile": {
+      "name": "对开索引",
+      "kind": "transition",
+      "group": "转场",
+      "help": "两侧纸页在中线咬合，适合从问题切到答案。 将透明片段中点对准剪点。",
+      "shot": {
+        "id": "T01",
+        "scene": "stinger",
+        "template": "splitfile",
+        "style": "archive",
+        "seconds": 1.12,
+        "data": {
+          "way": "horizontal",
+          "tone": "blue"
+        }
+      },
+      "poster": 0.223,
+      "uses": [
+        "turn",
+        "chapter"
+      ],
+      "aliases": "对开 分屏 开门 平移 合拢 透明 转场 换幕 过渡 wipe transition",
+      "labels": {
+        "way": "运动方向",
+        "tone": "强调色"
+      },
+      "choices": {
+        "way": [
+          [
+            "horizontal",
+            "左右对开"
+          ],
+          [
+            "vertical",
+            "上下对开"
+          ]
+        ],
+        "tone": [
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      }
+    },
+    "shutter": {
+      "name": "八叶快门",
+      "kind": "transition",
+      "group": "转场",
+      "help": "叶片旋合成圆，再从中心打开。适合器材与摄影讲解。 将透明片段中点对准剪点。",
+      "shot": {
+        "id": "T02",
+        "scene": "stinger",
+        "template": "shutter",
+        "style": "archive",
+        "seconds": 1.04,
+        "data": {
+          "way": "clockwise",
+          "tone": "blue"
+        }
+      },
+      "poster": 0.256,
+      "uses": [
+        "turn",
+        "chapter"
+      ],
+      "aliases": "镜头 快门 圆形 光圈 摄影 相机 透明 转场 换幕 过渡 wipe transition",
+      "labels": {
+        "way": "运动方向",
+        "tone": "强调色"
+      },
+      "choices": {
+        "way": [
+          [
+            "clockwise",
+            "顺时针"
+          ],
+          [
+            "reverse",
+            "逆时针"
+          ]
+        ],
+        "tone": [
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      }
+    },
+    "blinds": {
+      "name": "阶梯分栏",
+      "kind": "transition",
+      "group": "转场",
+      "help": "六列纸条错峰推入，适合切换一组并列资料。 将透明片段中点对准剪点。",
+      "shot": {
+        "id": "T03",
+        "scene": "stinger",
+        "template": "blinds",
+        "style": "archive",
+        "seconds": 0.88,
+        "data": {
+          "way": "down",
+          "tone": "blue"
+        }
+      },
+      "poster": 0.253,
+      "uses": [
+        "turn",
+        "chapter"
+      ],
+      "aliases": "竖条 百叶窗 多列 切片 阶梯 透明 转场 换幕 过渡 wipe transition",
+      "labels": {
+        "way": "运动方向",
+        "tone": "强调色"
+      },
+      "choices": {
+        "way": [
+          [
+            "down",
+            "向下"
+          ],
+          [
+            "up",
+            "向上"
+          ]
+        ],
+        "tone": [
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      }
+    },
+    "torn": {
+      "name": "手撕纸边",
+      "kind": "transition",
+      "group": "转场",
+      "help": "露出纸张纤维，再撕开下一页。适合原文摘录与引用。 将透明片段中点对准剪点。",
+      "shot": {
+        "id": "T04",
+        "scene": "stinger",
+        "template": "torn",
+        "style": "archive",
+        "seconds": 1.16,
+        "data": {
+          "way": "left",
+          "tone": "blue"
+        }
+      },
+      "poster": 0.215,
+      "uses": [
+        "turn",
+        "chapter"
+      ],
+      "aliases": "撕纸 毛边 手账 报刊 揭页 透明 转场 换幕 过渡 wipe transition",
+      "labels": {
+        "way": "运动方向",
+        "tone": "强调色"
+      },
+      "choices": {
+        "way": [
+          [
+            "left",
+            "向左"
+          ],
+          [
+            "right",
+            "向右"
+          ]
+        ],
+        "tone": [
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      }
+    },
+    "filmstrip": {
+      "name": "胶卷过片",
+      "kind": "transition",
+      "group": "转场",
+      "help": "带齿孔的胶片掠过剪点，适合从口播切入实拍。 将透明片段中点对准剪点。",
+      "shot": {
+        "id": "T05",
+        "scene": "stinger",
+        "template": "filmstrip",
+        "style": "archive",
+        "seconds": 1.2,
+        "data": {
+          "way": "up",
+          "tone": "blue"
+        }
+      },
+      "poster": 0.226,
+      "uses": [
+        "turn",
+        "chapter"
+      ],
+      "aliases": "电影 胶片 过片 影像 胶卷 遮罩 透明 转场 换幕 过渡 wipe transition",
+      "labels": {
+        "way": "运动方向",
+        "tone": "强调色"
+      },
+      "choices": {
+        "way": [
+          [
+            "down",
+            "向下"
+          ],
+          [
+            "up",
+            "向上"
+          ]
+        ],
+        "tone": [
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      }
+    },
+    "diagonal": {
+      "name": "斜切叠纸",
+      "kind": "transition",
+      "group": "转场",
+      "help": "两层斜边纸张沿同一方向接力，适合短句之间快速换景。 将透明片段中点对准剪点。",
+      "shot": {
+        "id": "T06",
+        "scene": "stinger",
+        "template": "diagonal",
+        "style": "archive",
+        "seconds": 0.8,
+        "data": {
+          "way": "right",
+          "tone": "blue"
+        }
+      },
+      "poster": 0.237,
+      "uses": [
+        "turn",
+        "chapter"
+      ],
+      "aliases": "斜向 划屏 擦除 卡点 纸张 透明 转场 换幕 过渡 wipe transition",
+      "labels": {
+        "way": "运动方向",
+        "tone": "强调色"
+      },
+      "choices": {
+        "way": [
+          [
+            "left",
+            "向左"
+          ],
+          [
+            "right",
+            "向右"
+          ]
+        ],
+        "tone": [
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      }
+    },
+    "marker": {
+      "name": "手写划线",
+      "kind": "subtitle",
+      "group": "字幕",
+      "help": "一条线跟着语气落在重点词下方。 导出透明层后放在口播上方。",
+      "shot": {
+        "id": "S01",
+        "scene": "overlay",
+        "template": "marker",
+        "style": "archive",
+        "seconds": 3.2,
+        "data": {
+          "line": "最重要的是判断力",
+          "emphasis": "判断力",
+          "anchor": "bottom",
+          "tone": "red",
+          "size": 100
+        }
+      },
+      "poster": 0.72,
+      "uses": [
+        "speech",
+        "quote",
+        "risk"
+      ],
+      "aliases": "红笔 重点词 下划线 手绘 批注 口播 字幕 文字 动效 caption 透明 重点词",
+      "labels": {
+        "line": "字幕内容",
+        "emphasis": "重点词",
+        "anchor": "字幕位置",
+        "tone": "强调色",
+        "size": "字号比例 %"
+      },
+      "choices": {
+        "anchor": [
+          [
+            "bottom",
+            "画面下方"
+          ],
+          [
+            "center",
+            "居中展示"
+          ],
+          [
+            "top",
+            "画面上方"
+          ]
+        ],
+        "tone": [
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      }
+    },
+    "steptext": {
+      "name": "逐词显现",
+      "kind": "subtitle",
+      "group": "字幕",
+      "help": "按短语逐段入场。用竖线标记停顿，标记不会出现在画面里。 导出透明层后放在口播上方。",
+      "shot": {
+        "id": "S02",
+        "scene": "overlay",
+        "template": "steptext",
+        "style": "archive",
+        "seconds": 3.2,
+        "data": {
+          "line": "先观察|再提问|最后验证",
+          "emphasis": "最后验证",
+          "anchor": "bottom",
+          "tone": "blue",
+          "size": 100
+        }
+      },
+      "poster": 0.72,
+      "uses": [
+        "speech",
+        "quote",
+        "risk"
+      ],
+      "aliases": "逐词 节奏 断句 逐字 分段 口播 字幕 文字 动效 caption 透明 重点词",
+      "labels": {
+        "line": "字幕（用 | 断句）",
+        "emphasis": "重点词",
+        "anchor": "字幕位置",
+        "tone": "强调色",
+        "size": "字号比例 %"
+      },
+      "choices": {
+        "anchor": [
+          [
+            "bottom",
+            "画面下方"
+          ],
+          [
+            "center",
+            "居中展示"
+          ],
+          [
+            "top",
+            "画面上方"
+          ]
+        ],
+        "tone": [
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      }
+    },
+    "typein": {
+      "name": "打字光标",
+      "kind": "subtitle",
+      "group": "字幕",
+      "help": "按字落下，光标在句尾短暂停留。 导出透明层后放在口播上方。",
+      "shot": {
+        "id": "S03",
+        "scene": "overlay",
+        "template": "typein",
+        "style": "archive",
+        "seconds": 3.2,
+        "data": {
+          "line": "从一个问题开始",
+          "emphasis": "问题",
+          "anchor": "bottom",
+          "tone": "blue",
+          "size": 100
+        }
+      },
+      "poster": 0.72,
+      "uses": [
+        "speech",
+        "quote",
+        "risk"
+      ],
+      "aliases": "打字机 输入 光标 逐字 代码 口播 字幕 文字 动效 caption 透明 重点词",
+      "labels": {
+        "line": "字幕内容",
+        "emphasis": "重点词",
+        "anchor": "字幕位置",
+        "tone": "强调色",
+        "size": "字号比例 %"
+      },
+      "choices": {
+        "anchor": [
+          [
+            "bottom",
+            "画面下方"
+          ],
+          [
+            "center",
+            "居中展示"
+          ],
+          [
+            "top",
+            "画面上方"
+          ]
+        ],
+        "tone": [
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      }
+    },
+    "impact": {
+      "name": "重音放大",
+      "kind": "subtitle",
+      "group": "字幕",
+      "help": "强调词独立放大后回稳，适合一个清楚的判断。 导出透明层后放在口播上方。",
+      "shot": {
+        "id": "S04",
+        "scene": "overlay",
+        "template": "impact",
+        "style": "archive",
+        "seconds": 3.2,
+        "data": {
+          "line": "只改变一个变量",
+          "emphasis": "一个",
+          "anchor": "bottom",
+          "tone": "blue",
+          "size": 100
+        }
+      },
+      "poster": 0.72,
+      "uses": [
+        "speech",
+        "quote",
+        "risk"
+      ],
+      "aliases": "重点 放大 弹跳 重音 花字 弹出 口播 字幕 文字 动效 caption 透明 重点词",
+      "labels": {
+        "line": "字幕内容",
+        "emphasis": "重点词",
+        "anchor": "字幕位置",
+        "tone": "强调色",
+        "size": "字号比例 %"
+      },
+      "choices": {
+        "anchor": [
+          [
+            "bottom",
+            "画面下方"
+          ],
+          [
+            "center",
+            "居中展示"
+          ],
+          [
+            "top",
+            "画面上方"
+          ]
+        ],
+        "tone": [
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      }
+    },
+    "brackets": {
+      "name": "引语定格",
+      "kind": "subtitle",
+      "group": "字幕",
+      "help": "引号展开，原话在中间停稳。适合访谈与书摘。 导出透明层后放在口播上方。",
+      "shot": {
+        "id": "S05",
+        "scene": "overlay",
+        "template": "brackets",
+        "style": "archive",
+        "seconds": 3.8,
+        "data": {
+          "line": "答案藏在细节里",
+          "emphasis": "细节",
+          "anchor": "center",
+          "tone": "red",
+          "size": 100
+        }
+      },
+      "poster": 0.72,
+      "uses": [
+        "speech",
+        "quote",
+        "board"
+      ],
+      "aliases": "访谈 金句 读书 引用 书摘 名言 口播 字幕 文字 动效 caption 透明 重点词",
+      "labels": {
+        "line": "字幕内容",
+        "emphasis": "重点词",
+        "anchor": "字幕位置",
+        "tone": "强调色",
+        "size": "字号比例 %"
+      },
+      "choices": {
+        "anchor": [
+          [
+            "bottom",
+            "画面下方"
+          ],
+          [
+            "center",
+            "居中展示"
+          ],
+          [
+            "top",
+            "画面上方"
+          ]
+        ],
+        "tone": [
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      }
+    },
+    "sweep": {
+      "name": "跟读高亮",
+      "kind": "subtitle",
+      "group": "字幕",
+      "help": "底色按阅读顺序扫过整句，用时长匹配语速。 导出透明层后放在口播上方。",
+      "shot": {
+        "id": "S06",
+        "scene": "overlay",
+        "template": "sweep",
+        "style": "archive",
+        "seconds": 3.2,
+        "data": {
+          "line": "让每一步都看得见",
+          "emphasis": "每一步",
+          "anchor": "bottom",
+          "tone": "blue",
+          "size": 100
+        }
+      },
+      "poster": 0.56,
+      "uses": [
+        "speech",
+        "quote",
+        "risk"
+      ],
+      "aliases": "卡拉OK 跟读 扫光 高亮 擦入 逐字 karaoke 口播 字幕 文字 动效 caption 透明 重点词",
+      "labels": {
+        "line": "字幕内容",
+        "emphasis": "重点词",
+        "anchor": "字幕位置",
+        "tone": "强调色",
+        "size": "字号比例 %"
+      },
+      "choices": {
+        "anchor": [
+          [
+            "bottom",
+            "画面下方"
+          ],
+          [
+            "center",
+            "居中展示"
+          ],
+          [
+            "top",
+            "画面上方"
+          ]
+        ],
+        "tone": [
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      }
+    },
+    "lowerthird": {
+      "name": "人物姓名条",
+      "kind": "overlay",
+      "group": "叠加动效",
+      "help": "两段信息依次展开，姓名和身份分开编辑。 可导出透明层。",
+      "shot": {
+        "id": "L01",
+        "scene": "overlay",
+        "template": "lowerthird",
+        "style": "archive",
+        "seconds": 3.6,
+        "data": {
+          "name": "Ryder",
+          "role": "视频创作者",
+          "side": "left",
+          "tone": "blue"
+        }
+      },
+      "poster": 0.77,
+      "uses": [
+        "speech",
+        "quote",
+        "chapter"
+      ],
+      "aliases": "人物 人名 介绍 讲者 嘉宾 下三分之一 lower third 透明 图形 动效 叠加 标注 overlay",
+      "labels": {
+        "name": "人物姓名",
+        "role": "身份说明",
+        "side": "位置",
+        "tone": "强调色"
+      },
+      "choices": {
+        "side": [
+          [
+            "left",
+            "靠左"
+          ],
+          [
+            "right",
+            "靠右"
+          ]
+        ],
+        "tone": [
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      }
+    },
+    "counter": {
+      "name": "滚动计数器",
+      "kind": "overlay",
+      "group": "叠加动效",
+      "help": "数字滚动至目标值，单位与说明固定。 可导出透明层。",
+      "shot": {
+        "id": "L02",
+        "scene": "overlay",
+        "template": "counter",
+        "style": "archive",
+        "seconds": 3.6,
+        "data": {
+          "label": "节省时间",
+          "start": 0,
+          "end": 72,
+          "unit": "%",
+          "side": "left",
+          "tone": "blue"
+        }
+      },
+      "poster": 0.77,
+      "uses": [
+        "speech",
+        "compare",
+        "board"
+      ],
+      "aliases": "数字 滚动 统计 数据 增长 计数 透明 图形 动效 叠加 标注 overlay",
+      "labels": {
+        "start": "起始值",
+        "end": "目标值",
+        "label": "指标",
+        "side": "位置",
+        "tone": "强调色"
+      },
+      "choices": {
+        "side": [
+          [
+            "left",
+            "靠左"
+          ],
+          [
+            "right",
+            "靠右"
+          ]
+        ],
+        "tone": [
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      }
+    },
+    "checklist": {
+      "name": "逐项勾选",
+      "kind": "overlay",
+      "group": "叠加动效",
+      "help": "三行依次落位并打勾，停留时间跟随镜头调整。 可导出透明层。",
+      "shot": {
+        "id": "L03",
+        "scene": "overlay",
+        "template": "checklist",
+        "style": "archive",
+        "seconds": 4.8,
+        "data": {
+          "one": "确认选题",
+          "two": "核对素材",
+          "three": "交付剪辑",
+          "side": "left",
+          "tone": "blue"
+        }
+      },
+      "poster": 0.77,
+      "uses": [
+        "speech",
+        "demo",
+        "risk"
+      ],
+      "aliases": "清单 步骤 勾选 待办 任务 逐条 复盘 透明 图形 动效 叠加 标注 overlay",
+      "labels": {
+        "one": "第一项",
+        "two": "第二项",
+        "three": "第三项",
+        "side": "位置",
+        "tone": "强调色"
+      },
+      "choices": {
+        "side": [
+          [
+            "left",
+            "靠左"
+          ],
+          [
+            "right",
+            "靠右"
+          ]
+        ],
+        "tone": [
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      }
+    },
+    "pinpoint": {
+      "name": "指向标注",
+      "kind": "overlay",
+      "group": "叠加动效",
+      "help": "把圆点定位到证据上，连线自动避开画面边缘。 可导出透明层。",
+      "shot": {
+        "id": "L04",
+        "scene": "overlay",
+        "template": "pinpoint",
+        "style": "archive",
+        "seconds": 3.2,
+        "data": {
+          "label": "看这里",
+          "x": 61,
+          "y": 57,
+          "tone": "blue"
+        }
+      },
+      "poster": 0.77,
+      "uses": [
+        "speech",
+        "demo",
+        "evidence"
+      ],
+      "aliases": "箭头 批注 标记 指向 热点 提示 讲解 局部 透明 图形 动效 叠加 标注 overlay",
+      "labels": {
+        "label": "标注",
+        "x": "横向位置 %",
+        "y": "纵向位置 %",
+        "side": "位置",
+        "tone": "强调色"
+      },
+      "choices": {
+        "tone": [
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      }
+    },
+    "ticker": {
+      "name": "章节进度条",
+      "kind": "overlay",
+      "group": "叠加动效",
+      "help": "进度线标出当前章节，适合长口播或分步教程。 可导出透明层。",
+      "shot": {
+        "id": "L05",
+        "scene": "overlay",
+        "template": "ticker",
+        "style": "archive",
+        "seconds": 4.2,
+        "data": {
+          "index": 2,
+          "total": 4,
+          "label": "动手实测",
+          "side": "left",
+          "tone": "blue"
+        }
+      },
+      "poster": 0.77,
+      "uses": [
+        "speech",
+        "chapter",
+        "time"
+      ],
+      "aliases": "进度 章节 顶栏 进度条 导航 步骤 透明 图形 动效 叠加 标注 overlay",
+      "labels": {
+        "index": "当前章",
+        "total": "总章数",
+        "label": "章名",
+        "side": "位置",
+        "tone": "强调色"
+      },
+      "choices": {
+        "side": [
+          [
+            "left",
+            "靠左"
+          ],
+          [
+            "right",
+            "靠右"
+          ]
+        ],
+        "tone": [
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      }
+    },
+    "stamp": {
+      "name": "结论印章",
+      "kind": "overlay",
+      "group": "叠加动效",
+      "help": "印章快速压下，停稳后收起。给判断留出明确落点。 可导出透明层。",
+      "shot": {
+        "id": "L06",
+        "scene": "overlay",
+        "template": "stamp",
+        "style": "archive",
+        "seconds": 2.8,
+        "data": {
+          "label": "核对通过",
+          "side": "right",
+          "tone": "red"
+        }
+      },
+      "poster": 0.77,
+      "uses": [
+        "speech",
+        "evidence",
+        "risk"
+      ],
+      "aliases": "盖章 结尾 定论 验证 印戳 结果 透明 图形 动效 叠加 标注 overlay",
+      "labels": {
+        "label": "印章文字",
+        "side": "位置",
+        "tone": "强调色"
+      },
+      "choices": {
+        "side": [
+          [
+            "left",
+            "靠左"
+          ],
+          [
+            "right",
+            "靠右"
+          ]
+        ],
+        "tone": [
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      }
+    },
+    "cinema": {
+      "name": "银幕片名",
+      "group": "片头与标题",
+      "help": "上下开幕，片名从画面中央逐字浮现。可换成自己的风景、作品或实拍图。",
+      "capacity": 1,
+      "font": "FolioSerif",
+      "shot": {
+        "id": "M41",
+        "template": "cinema",
+        "scene": "motion",
+        "style": "archive",
+        "seconds": 4.6,
+        "layout": "full",
+        "series": "影像手记",
+        "title": "Motion",
+        "section": "开场",
+        "note": "光影手记",
+        "samples": [
+          "summit"
+        ],
+        "data": {
+          "color": "white",
+          "credit": "yes",
+          "shade": 12
+        }
+      },
+      "labels": {
+        "color": "片名颜色",
+        "shade": "压暗图片 %",
+        "credit": "显示副标题"
+      },
+      "choices": {
+        "color": [
+          [
+            "white",
+            "暖白"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ],
+          [
+            "blue",
+            "档案蓝"
+          ]
+        ],
+        "credit": [
+          [
+            "yes",
+            "显示"
+          ],
+          [
+            "no",
+            "隐藏"
+          ]
+        ]
+      },
+      "poster": 0.63,
+      "uses": [
+        "chapter",
+        "turn"
+      ],
+      "aliases": "主标题 大字 片名 片头 文字 动画 换图 电影 照片 图文 Motion 光影手记 雪山 风景 开幕 拉幕"
+    },
+    "slices": {
+      "name": "百叶切片",
+      "group": "片头与标题",
+      "help": "原图按列依次显露，片名从遮片下出现，转入下一段。",
+      "capacity": 1,
+      "font": "FolioDisplay",
+      "shot": {
+        "id": "M42",
+        "template": "slices",
+        "scene": "motion",
+        "style": "archive",
+        "seconds": 3.8,
+        "layout": "full",
+        "series": "影像手记",
+        "title": "Flora",
+        "section": "开场",
+        "note": "植物观察",
+        "samples": [
+          "poppies"
+        ],
+        "data": {
+          "color": "white",
+          "credit": "no",
+          "shade": 2
+        }
+      },
+      "labels": {
+        "color": "片名颜色",
+        "shade": "压暗图片 %",
+        "credit": "显示副标题"
+      },
+      "choices": {
+        "color": [
+          [
+            "white",
+            "暖白"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ],
+          [
+            "blue",
+            "档案蓝"
+          ]
+        ],
+        "credit": [
+          [
+            "yes",
+            "显示"
+          ],
+          [
+            "no",
+            "隐藏"
+          ]
+        ]
+      },
+      "poster": 0.63,
+      "uses": [
+        "chapter",
+        "turn"
+      ],
+      "aliases": "主标题 大字 片名 片头 文字 动画 换图 电影 照片 图文 Flora 植物观察 花朵 花卉 遮罩 切片"
+    },
+    "echo": {
+      "name": "文字回声",
+      "kind": "overlay",
+      "group": "叠加动效",
+      "help": "让一行字留下两层残影，按节拍依次定住。可直接叠在视频上。",
+      "shot": {
+        "id": "L07",
+        "scene": "overlay",
+        "template": "echo",
+        "style": "archive",
+        "seconds": 3.6,
+        "data": {
+          "label": "0123",
+          "tone": "ink",
+          "directionEcho": "up"
+        }
+      },
+      "labels": {
+        "label": "文字或数字",
+        "tone": "强调色",
+        "directionEcho": "残影方向"
+      },
+      "choices": {
+        "directionEcho": [
+          [
+            "up",
+            "向上"
+          ],
+          [
+            "down",
+            "向下"
+          ]
+        ],
+        "tone": [
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      },
+      "font": "FolioGrotesk",
+      "poster": 0.66,
+      "uses": [
+        "speech",
+        "chapter",
+        "turn"
+      ],
+      "aliases": "残影 数字 回声 节奏 层叠 影子 标题 重复 叠加 透明"
     }
   },
   "animationPreview": [
@@ -7290,34 +8566,22 @@
     ],
     [
       76.72,
-      "classic",
+      "archive",
       "cover"
     ],
     [
       79.68,
       "archive",
-      "cover"
-    ],
-    [
-      82.64,
-      "portrait",
-      "cover"
-    ],
-    [
-      85.6,
-      "tech",
       "chapter"
     ],
     [
-      89.12,
-      "modern",
+      83.2,
+      "archive",
       "chapter"
     ]
   ],
   "coverStyles": [
-    "classic",
-    "archive",
-    "portrait"
+    "archive"
   ],
   "previewOverrides": [
     {
@@ -7335,11 +8599,13 @@
     },
     {
       "seconds": 4.16,
-      "sectionNo": 1
+      "sectionNo": 1,
+      "entry": "focus"
     },
     {
       "seconds": 3.8,
-      "sectionNo": 1
+      "sectionNo": 1,
+      "entry": "next"
     },
     {
       "seconds": 3.24,
@@ -7357,7 +8623,8 @@
       "sectionNo": 2
     },
     {
-      "seconds": 5.32
+      "seconds": 5.32,
+      "entry": "next"
     },
     {
       "seconds": 3.24,
@@ -7375,7 +8642,8 @@
     },
     {
       "seconds": 3.6,
-      "sectionNo": 3
+      "sectionNo": 3,
+      "entry": "rise"
     },
     {
       "seconds": 3.24,
@@ -7409,7 +8677,8 @@
     },
     {
       "seconds": 4.88,
-      "sectionNo": 5
+      "sectionNo": 5,
+      "entry": "back"
     },
     {
       "seconds": 3.24,
@@ -7426,15 +8695,6 @@
       "seconds": 2.96
     },
     {
-      "style": "archive",
-      "seconds": 2.96
-    },
-    {
-      "style": "portrait",
-      "seconds": 2.96
-    },
-    {
-      "style": "tech",
       "seconds": 3.52,
       "title": "光线穿过",
       "section": "光路",
@@ -7448,7 +8708,6 @@
       "plate": "object"
     },
     {
-      "style": "modern",
       "seconds": 3.52,
       "title": "折叠与展开",
       "section": "设计",
@@ -7524,7 +8783,8 @@
     "quote": "人物与引语",
     "risk": "判断与结尾",
     "tech": "技术与系统",
-    "time": "时间与演进"
+    "time": "时间与演进",
+    "speech": "字幕与标注"
   },
   "sequences": {
     "study": {
@@ -7649,7 +8909,7 @@
     "machine": {
       "label": "机理与实物验证",
       "use": "tech",
-      "style": "tech",
+      "style": "archive",
       "matches": "具身智能 机械臂 灵巧手 夹爪 硬件 实物 机器人 运动 拆解 传感器 接触 抓取 机理 工作原理 VLA",
       "templates": [
         "mechanism",
@@ -7703,7 +8963,7 @@
     "agents": {
       "label": "任务分工与授权",
       "use": "tech",
-      "style": "tech",
+      "style": "archive",
       "matches": "多智能体 任务 分工 交接 工具 协作 系统 架构 并发 并行 调度 云端 流程 权限 授权 审批 风险 安全",
       "context": "AI 大模型 Agent 智能体",
       "templates": [
@@ -7789,7 +9049,7 @@
     "opinion": {
       "label": "人物观点与检验",
       "use": "quote",
-      "style": "modern",
+      "style": "archive",
       "matches": "人物 观点 预测 个人 判断 承诺 评论 口播 复盘 证伪 复核 兑现",
       "templates": [
         "excerpt",
@@ -7854,7 +9114,7 @@
     "intro": {
       "label": "封面与章节衔接",
       "use": "chapter",
-      "style": "classic",
+      "style": "archive",
       "matches": "封面 开头 片头 开场 章页 转场 章节 片内 过渡 快剪 资料墙 翻页 换幕",
       "templates": [
         "opening",
@@ -7977,7 +9237,7 @@
     "memory": {
       "label": "上下文与重复读取",
       "use": "tech",
-      "style": "tech",
+      "style": "archive",
       "matches": "上下文 窗口 压缩 Token token用量 推理开销 重复读取 体素 立方体 百格堆叠 容量 量级 记忆 context voxel 上限 窗口占用 上下文窗口 容量条 截断 体积 立体堆叠 数据量级 3D方块",
       "templates": [
         "context",
@@ -8027,6 +9287,100 @@
         "sectionNo": 1
       },
       "context": "平面转立体 3D"
+    },
+    "voice": {
+      "label": "人物介绍与金句",
+      "use": "speech",
+      "style": "archive",
+      "matches": "人物姓名条 字幕 花字 下三分之一 逐词显现 口播包装",
+      "templates": [
+        "lowerthird",
+        "marker",
+        "brackets",
+        "splitfile"
+      ],
+      "entries": [
+        null,
+        null,
+        null
+      ],
+      "assets": [
+        "film-folder",
+        "m-sounddeck",
+        "index-note"
+      ],
+      "guide": "人物出场时放姓名条，观点落在重点词上，引用结束后对开换景。透明层按口播落点逐条放置。"
+    },
+    "lesson": {
+      "label": "步骤讲解与验收",
+      "use": "demo",
+      "style": "archive",
+      "matches": "勾选清单 操作步骤 手撕纸边 视频教程 指向标注",
+      "templates": [
+        "ticker",
+        "pinpoint",
+        "checklist",
+        "stamp",
+        "torn"
+      ],
+      "entries": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "assets": [
+        "pencil",
+        "m-sealpress",
+        "red-press"
+      ],
+      "guide": "先报步骤，再指出操作位置。边做边勾选，最后给出验收结果。"
+    },
+    "punch": {
+      "label": "短句与数据强调",
+      "use": "speech",
+      "style": "archive",
+      "matches": "跟读高亮 斜切叠纸 重音放大 滚动计数器",
+      "templates": [
+        "steptext",
+        "counter",
+        "impact",
+        "diagonal"
+      ],
+      "entries": [
+        null,
+        null,
+        null
+      ],
+      "assets": [
+        "opt-rise",
+        "m-poise",
+        "ticket"
+      ],
+      "guide": "短句逐段出现，数字单独停留，最后把语气落在一个重点上。"
+    },
+    "phototype": {
+      "label": "影像片名与过场",
+      "use": "chapter",
+      "style": "archive",
+      "matches": "旅行 风光 片名 影像片头 电影标题 照片切片",
+      "templates": [
+        "cinema",
+        "filmstrip",
+        "slices",
+        "echo"
+      ],
+      "entries": [
+        null,
+        null,
+        null
+      ],
+      "assets": [
+        "film-folder",
+        "m-clapper",
+        "slate-board"
+      ],
+      "guide": "两张摄影作品分别用开幕和切片呈现，胶片过场对齐剪点，最后叠一行回声标题。"
     }
   },
   "reels": [
@@ -8223,7 +9577,8 @@
     "frame": "镂空画框 · 原图或录屏",
     "model": "三维器物 · 透明循环",
     "motion": "可编辑联动动画",
-    "stinger": "透明章节转场"
+    "stinger": "透明章节转场",
+    "overlay": "透明字幕与动态标注"
   },
   "artworkSource": "GPT Image 为 Ryder 工作台生成的透明原图",
   "audioSource": "Ryder 固定片头和自制拟音，独立分轨。配乐版与无声原片加 WAV 二选一。",
