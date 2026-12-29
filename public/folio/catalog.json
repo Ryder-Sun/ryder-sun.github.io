@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "2.4",
+  "revision": "2.5",
   "items": {
     "sealed": {
       "label": "火漆信封",
@@ -5976,6 +5976,191 @@
         "demo"
       ],
       "aliases": "具身智能 机器人 灵巧手 抓取 运动演示 硬件 大模型 机械臂 模型 结构 拆解 装置 机理 实物 细节 3D 三维"
+    },
+    "donut": {
+      "name": "立体环图 · 逐项讲解",
+      "group": "数据联动",
+      "help": "填入数值自动计算占比。点选环图或右侧项目试看。拖到口播位置，选中一项后按「记入时间点」。",
+      "shot": {
+        "id": "M22",
+        "scene": "motion",
+        "template": "donut",
+        "style": "archive",
+        "seconds": 12,
+        "layout": "full",
+        "series": "制作手记",
+        "title": "一条视频的预算花在哪儿？",
+        "section": "预算构成",
+        "note": "示例数据  /  单条视频制作费用，单位为元",
+        "data": {
+          "unit": "元",
+          "view": "tilt",
+          "order": "全部",
+          "hole": 68,
+          "depth": 24,
+          "rows": [
+            [
+              "剪辑",
+              420,
+              "含两轮修改"
+            ],
+            [
+              "拍摄",
+              240,
+              "场地和灯光"
+            ],
+            [
+              "插画",
+              160,
+              "四张分镜配图"
+            ],
+            [
+              "配音",
+              110,
+              "录音和降噪"
+            ],
+            [
+              "模型调用",
+              70,
+              "按实际用量结算"
+            ]
+          ]
+        }
+      },
+      "poster": 0.312,
+      "uses": [
+        "compare",
+        "board",
+        "demo",
+        "tech"
+      ],
+      "aliases": "环形图 甜甜圈 图表 扇区 饼图 环图 占比 占比对象 比例 结构 分项 成本构成 份额 预算拆分 支出明细 2D转3D 2D 转 3D 三维 翻转 旋转 下钻 donut budget Bencho",
+      "columns": [
+        "类别",
+        "数值",
+        "说明（可选）"
+      ],
+      "limits": [
+        2,
+        6
+      ],
+      "detailColumn": 2
+    },
+    "beam": {
+      "name": "多路资料汇合",
+      "group": "协作流程",
+      "help": "按行接入 2 至 5 个来源。光束沿连线抵达汇总点，再送到结果端。交换方向可以演示任务分发。",
+      "shot": {
+        "id": "M23",
+        "scene": "motion",
+        "template": "beam",
+        "style": "archive",
+        "seconds": 6.4,
+        "layout": "full",
+        "series": "制作手记",
+        "title": "三张单据，怎么合成一笔账？",
+        "section": "汇总核对",
+        "note": "示例数据  /  单条视频制作费用，单位为元",
+        "data": {
+          "hub": "核对费用",
+          "output": "制作总账",
+          "result": "1,000 元",
+          "flow": "merge",
+          "rows": [
+            [
+              "拍摄工单",
+              "240 元"
+            ],
+            [
+              "制作清单",
+              "690 元"
+            ],
+            [
+              "平台账单",
+              "70 元"
+            ]
+          ]
+        }
+      },
+      "poster": 0.86,
+      "uses": [
+        "board",
+        "demo",
+        "tech",
+        "evidence"
+      ],
+      "aliases": "流向 数据流 多源输入 多路汇合 光束 联动 数据汇总 连接 分发 连线 animated beam Magic UI 资料汇合 架构 数据管道 分流",
+      "columns": [
+        "来源",
+        "补充信息"
+      ],
+      "limits": [
+        2,
+        5
+      ],
+      "textColumns": true
+    },
+    "deck": {
+      "name": "证据卡片 · 逐张抽看",
+      "group": "原始资料",
+      "help": "按行放入 2 至 5 份资料，截图与说明一一对应。前一张滑出时，下一张接着上移。没有配图时使用库内插图。",
+      "shot": {
+        "id": "M24",
+        "scene": "motion",
+        "template": "deck",
+        "style": "archive",
+        "seconds": 7.8,
+        "layout": "full",
+        "series": "制作手记",
+        "title": "这笔制作费从哪儿来？",
+        "section": "原始凭据",
+        "note": "示例数据  /  单条视频制作费用，单位为元",
+        "data": {
+          "rows": [
+            [
+              "拍摄工单",
+              "240 元",
+              "场地和灯光"
+            ],
+            [
+              "制作清单",
+              "690 元",
+              "剪辑、插画与配音"
+            ],
+            [
+              "平台账单",
+              "70 元",
+              "按实际用量结算"
+            ]
+          ]
+        }
+      },
+      "poster": 0.525,
+      "uses": [
+        "quote",
+        "evidence",
+        "board",
+        "turn"
+      ],
+      "aliases": "叠卡 抽卡 翻卡 卡片轮播 证据接力 逐页翻看 单据 资料堆 换卡 资料卡 证据卡 截图切换 卡片切换 Card Swap stack",
+      "columns": [
+        "来源",
+        "重点",
+        "补充说明"
+      ],
+      "limits": [
+        2,
+        5
+      ],
+      "textColumns": true,
+      "capacity": 5,
+      "sources": [
+        "spotlight",
+        "slate-board",
+        "opt-stack",
+        "index-note",
+        "index-hand"
+      ]
     }
   },
   "animationPreview": [
@@ -6662,6 +6847,33 @@
             "period": "制作流程"
           }
         }
+      }
+    },
+    "breakdown": {
+      "label": "从凭据到占比",
+      "use": "compare",
+      "style": "archive",
+      "matches": "占比 占比拆解 份额拆解 预算构成 预算拆分 成本构成 圆环 环图 环形图 饼图 扇区 2D转3D 甜甜圈 分项 对象明细 立体环图 多路汇合 资料汇合 光束 数据流 动态连线 证据卡 抽卡 卡片轮播 证据接力 叠卡 donut Bencho beam deck",
+      "templates": [
+        "deck",
+        "beam",
+        "donut"
+      ],
+      "entries": [
+        "next",
+        "focus"
+      ],
+      "assets": [
+        "spotlight",
+        "slate-board",
+        "opt-stack",
+        "m-balance"
+      ],
+      "guide": "先逐张看原始凭据，再汇总到同一口径，最后展开环图，讲清每项的金额与占比。",
+      "header": {
+        "badge": "案例",
+        "series": "制作手记",
+        "sectionNo": 1
       }
     }
   },

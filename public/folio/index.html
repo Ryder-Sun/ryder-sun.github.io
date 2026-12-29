@@ -192,6 +192,13 @@ dialog::backdrop{background:#0c141b80;backdrop-filter:blur(3px)}
 #screen:fullscreen{max-height:none;background:#151615}
 #live{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 2px 14px #1622170f}
 #screen.magnify canvas{cursor:crosshair}
+#screen.pickRing canvas{cursor:pointer}
+.ringTools{grid-column:1/-1;display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12px}
+.ringTools span{margin-right:7px}
+.ringTools button{font-size:12.5px;padding:5px 13px;border:1px solid var(--edge);border-radius:7px}
+.ringTools button:last-child{margin-left:auto;color:var(--ink);font-weight:560}
+.ringTools button:hover,.ringTools button:last-child:hover{background:var(--ink);color:white}
+.ringNote{font-size:12px;line-height:1.55;color:var(--muted);margin-top:-4px}
 .transparency{background-color:#f9f9fa;background-image:conic-gradient(#e7e9e8 25%,transparent 25% 50%,#e7e9e8 50% 75%,transparent 75%);
   background-size:26px 26px}
 .transport{gap:14px;margin:10px 0 8px}
@@ -247,6 +254,8 @@ dialog::backdrop{background:#0c141b80;backdrop-filter:blur(3px)}
 .tableEditor small{color:var(--muted);font:11px var(--mono)}
 .sheetRow{display:grid;grid-template-columns:1.05fr 1fr 1fr 20px;gap:6px;margin-top:5px;align-items:center}
 .sheetRow.short{grid-template-columns:2fr 1fr 20px}
+.sheetRow.donutRow{grid-template-columns:18px 1fr .78fr 1.36fr 17px}
+.donutRow button:first-child{font-family:var(--mono);text-decoration:underline;text-underline-offset:3px}
 .sheetRow>span{color:var(--muted);font-size:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .sheetRow button:not(:disabled):hover{color:var(--accent)}
 #fields .sheetRow input{font-size:12.5px;padding:6px;min-width:0;margin-top:0;line-height:18px;min-height:32px;appearance:textfield}
@@ -325,7 +334,7 @@ table.details{width:100%;border-collapse:collapse;font-size:13px;margin-top:20px
 .details th{white-space:nowrap}
 .showcaseBlock{grid-template-columns:minmax(0,1.95fr) minmax(285px,1fr);gap:30px;align-items:start;border-bottom:1px solid var(--edge);padding:0 0 30px;margin-bottom:32px}
 .showcaseBlock video{aspect-ratio:1.5;width:100%;border-radius:10px;background:#16181b;max-height:76vh}
-#fieldChapters,#sampleChapters,#chapters{display:grid;max-height:min(47vh,435px);overflow:auto;margin:12px 0}
+#breakdownChapters,#fieldChapters,#sampleChapters,#chapters{display:grid;max-height:min(47vh,435px);overflow:auto;margin:12px 0}
 .cue,.seek{display:flex;align-items:center;flex:1;gap:10px;min-width:0}
 .iconButton{width:28px;height:28px;border-radius:6px;flex:none}
 .cue,.seek{font-size:13px;border-radius:7px;text-align:left;justify-content:flex-start}
@@ -586,6 +595,11 @@ table.details{width:100%;border-collapse:collapse;font-size:13px;margin-top:20px
 <p class="note">点击时间跳到对应镜头，右侧箭头打开模板。</p>
 <div id="sampleChapters"></div><p class="note"><a href="editions.mp4" download>下载动画样片 ↓</a></p></div></div>
 <div class="showcaseBlock">
+<video id="breakdownMovie" src="breakdown.mp4" poster="breakdown.jpg" preload="none" playsinline controls aria-label="从凭据到占比动画样片"></video>
+<div><h2>从凭据到占比</h2>
+<p class="note">26 秒 · 看资料怎样汇成一笔账，再按口播逐项讲解。</p>
+<div id="breakdownChapters"></div><p class="note"><a href="breakdown.mp4" download>下载样片 ↓</a>　<a href="#sequence/breakdown/archive">套用整组 ↗</a></p></div></div>
+<div class="showcaseBlock">
 <video id="fieldMovie" src="field-notes.mp4" poster="field-notes.jpg" preload="none" playsinline controls aria-label="数据、演示与三维结构样片"></video>
 <div><h2>从数据到实物</h2>
 <p class="note">48 秒 · 选一段试看，点右侧箭头带入原参数。</p>
@@ -686,6 +700,130 @@ function summaryStats(array){
   const lo=sorted.find(v=>v>=q1-1.5*iqr),hi=[...sorted].reverse().find(v=>v<=q3+1.5*iqr);
   return {sorted,q1,q3,median:quantile(.5),mean:sorted.reduce((s,v)=>s+v,0)/sorted.length,lo,hi,extreme:sorted.filter(x=>x<lo||x>hi)};
 }
+/*
+ * Ring geometry and view transition adapted from Bencho Budget Donut (53e336c).
+ * Gradient paths adapted from Magic UI Animated Beam (d5042d9).
+ * Both reworked for deterministic Canvas playback, with no React runtime.
+ * https://github.com/cabralorenzo/bencho/tree/53e336cf19234bfd145efec7172b885182e14640/blocks/budget-donut
+ * https://github.com/magicuidesign/magicui/blob/d5042d92418bbddde0cb4e89fa968b1927f10b84/apps/www/registry/magicui/animated-beam.tsx
+MIT License
+
+Copyright (c) 2026 Lorenzo Cabra (Budget Donut)
+Copyright (c) Magic UI (Animated Beam)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+// Cue times are part of the shot, never derived from a browser timer or a pointer.
+// "全部", "总览", "1,3,2" and "1@4,3@8.5" all work in a portable project.
+function ringCues(d,seconds){
+  const order=d.order.trim(),n=d.rows.length;
+  if(order==='总览')return [];
+  const tokens=order==='全部'?d.rows.map((_,i)=>String(i+1)):order.split(/[,，、\s]+/);
+  const timed=tokens[0].includes('@'),intro=['flat','solid'].includes(d.view)?.15:.32;
+  const end=.95,span=(end-intro)/tokens.length;
+  let prev=-1;
+  return tokens.map((token,j)=>{
+    const [idx,time]=token.split('@');
+    require(/^[1-6](@\d+(\.\d+)?)?$/.test(token)&&+idx<=n&&timed===(time!==undefined),
+      '顺序请填「全部」「总览」、行号 1,3 或带起始秒数的 1@4,3@7');
+    const start=timed?+time/seconds:intro+j*span;
+    require(start>prev&&start<end,'讲解时间请按先后填写，最后 5% 用于回到总览');
+    prev=start;
+    return {index:+idx-1,start};
+  });
+}
+function ringState(d,seconds,t){
+  const cues=ringCues(d,seconds),weights=d.rows.map(()=>0);
+  const t3=ease(t,.115,.285);
+  const tilt={tilt:t3,flatten:1-t3,flat:0,solid:1}[d.view];
+  let last=-1;
+  for(const [i,cue] of cues.entries()) {
+    if(cue.start>t)break;
+    const next=cues[i+1]?.start??.95;
+    const q=ease(t,cue.start,cue.start+Math.min(.38/seconds,(next-cue.start)*.39));
+    if(last!==-1)weights[last]=1-q;
+    weights[cue.index]=last===cue.index?1:q;
+    last=cue.index;
+  }
+  return {tilt,target:t>=.95?-1:last,weights:weights.map(a=>a*(1-ease(t,.95,.995)))};
+}
+// Round the four actual corners before projecting. Tangencies, gap and corner
+// radius shrink for narrow slices. A single positive amount draws a closed ring.
+function wedgeOutline(a,b,inner,outer,round,gap,whole){
+  const pts=[],q=Math.PI/2,span=b-a;
+  const arc=(cx,cy,r,lo,hi,n)=>{
+    for(let i=0;i<=n;i++){
+      const angle=mix(lo,hi,i/n);
+      pts.push([cx+r*Math.cos(angle),cy+r*Math.sin(angle)]);
+    }
+  };
+  const steps=Math.max(2,Math.ceil(span*32));
+  if(whole){
+    arc(0,0,outer,0,tau,200);arc(0,0,inner,tau,0,200);
+    return pts;
+  }
+  const s=Math.sin(Math.min(Math.PI,span)*.5);
+  const h=Math.min(gap*.5,inner*s*.28);
+  const r=Math.max(0,Math.min(round,(outer-inner)*.48,
+    (outer*s-h)/(1+s),(inner*s-h)/Math.max(1e-6,1-s)));
+  const da=Math.asin((h+r)/(outer-r)),di=Math.asin((h+r)/(inner+r));
+  const corner=(theta,dist,from,to)=>arc(dist*Math.cos(theta),dist*Math.sin(theta),r,from,to,8);
+  corner(a+da,outer-r,a-q,a+da);
+  arc(0,0,outer,a+da,b-da,steps);
+  corner(b-da,outer-r,b-da,b+q);
+  corner(b-di,inner+r,b+q,b-di+Math.PI);
+  arc(0,0,inner,b-di,a+di,steps);
+  corner(a+di,inner+r,a+di-Math.PI,a-q);
+  return pts.filter(([x,y],i)=>{
+    const next=pts[(i+1)%pts.length];
+    return Math.hypot(x-next[0],y-next[1])>1e-7;
+  });
+}
+function visibleWalls(pts,whole){
+  // A closed ring has an outer and inner contour. Neither radial seam is a wall.
+  const runs=[];
+  let run;
+  for(let i=0;i<pts.length;i++){
+    const a=pts[i],b=pts[(i+1)%pts.length];
+    if(b[0]>=a[0]-1e-7||whole&&(i===200||i===pts.length-1)){run=null;continue;}
+    if(!run){run=[a];runs.push(run);}
+    run.push(b);
+  }
+  return runs;
+}
+function tint(from,to,t){
+  return '#'+[1,3,5].map(i=>Math.round(mix(parseInt(from.slice(i,i+2),16),
+    parseInt(to.slice(i,i+2),16),clamp(t))).toString(16).padStart(2,'0')).join('');
+}
+function spring(t){
+  if(t<=0||t>=1)return clamp(t);
+  return 1-Math.exp(-6*t)*(Math.cos(8*t)+.75*Math.sin(8*t));
+}
+function diagramValue(n){
+  if(n>0&&n<.01)return n.toExponential(1).replace('.0e','e');
+  return number(n,2);
+}
+function diagramShare(n){
+  if(n>0&&n<.001)return '<0.1%';
+  if(n>.999&&n<1)return '>99.9%';
+  return number(n*100,1)+'%';
+}
 function validate(shot, catalog) {
   const {template,style,scene,layout,data:d} = shot, preset=catalog.presets[template];
   require(preset && d && scene===preset.shot.scene && Object.hasOwn(catalog.styles,style),'核对模板、风格和图层');
@@ -709,12 +847,17 @@ function validate(shot, catalog) {
   for(const key of Object.keys(preset.shot.data)) {
     if(key==='rows') continue;
     const sample=preset.shot.data[key];
-    require(typeof sample==='number'?numeric(d[key]):valid(d[key],key==='unit'?6:key==='summary'?28:16),'请检查各项文字与数值，短标签限 16 字');
+    require(typeof sample==='number'?numeric(d[key]):valid(d[key],key==='unit'?6:key==='summary'?28:key==='order'?96:16),'请检查各项文字与数值，短标签限 16 字');
   }
   if(preset.columns) {
     const [lo,hi]=preset.limits;
     require(Array.isArray(d.rows)&&d.rows.length>=lo&&d.rows.length<=hi,'请输入 '+lo+' 至 '+hi+' 行');
     for(const row of d.rows) {
+      if(template==='donut'){
+        require(Array.isArray(row)&&[2,3].includes(row.length)&&valid(row[0],9)&&numeric(row[1])&&row[1]>=0
+          &&(row.length===2||row[2]===''||valid(row[2],16)),'环图每行填写类别、非负数值和可选的 16 字内说明');
+        continue;
+      }
       require(Array.isArray(row)&&row.length===preset.columns.length&&valid(row[0],template==='review'?14:9)
         &&(preset.textColumns?row.slice(1).every(col=>valid(col,16)):row.slice(1).every(numeric)),'检查数据列数与数值，行名限 9 字，反馈限 14 字');
     }
@@ -723,6 +866,14 @@ function validate(shot, catalog) {
   const in100=n=>n>=0&&n<=100;
   if(shot.middle!==undefined&&shot.middle!=='')require(valid(shot.middle,12),'中间一行限 12 字');
   switch(template){
+    case 'donut':
+      require(d.rows.some(r=>r[1]>0),'至少需要一个大于零的数值');
+      require(['tilt','flatten','flat','solid'].includes(d.view),'检查环图视角');
+      require(d.depth>=8&&d.depth<=34&&d.hole>=58&&d.hole<=76,'立体厚度 8 至 34，内径比例 58% 至 76%');
+      ringCues(d,shot.seconds||shot.duration||preset.shot.seconds);
+      break;
+    case 'beam':require(['merge','split'].includes(d.flow),'请选择汇合或分发');break;
+    case 'deck':require((shot.media||[]).length<=d.rows.length,'配图数量不能多于资料行数');break;
     case 'excerpt':require([d.line1,d.line2].some(str=>str.includes(d.focus)),'划线词应完整出现在其中一行摘录里');break;
     case 'milestones':require((shot.media||[]).length<=d.rows.length,'节点配图数量不能多于节点');break;
     case 'reveal':require(!shot.media||shot.media.length===2,'请同时补齐前后两张对照图');require(d.split>=5&&d.split<=95,'停留位置应在 5% 到 95% 之间');break;
@@ -1934,6 +2085,243 @@ function draw(canvas, shot, u, catalog, illustration) {
       });
     }
   }
+  let interaction;
+  function donut(w){
+    const rows=d.rows,total=rows.reduce((sum,row)=>sum+row[1],0),n=rows.length;
+    const {tilt,weights,target}=catalog.ringPreview||ringState(d,duration,t);
+    const active=weights.indexOf(Math.max(...weights)),peak=weights[active];
+    const focused=weights.reduce((sum,v)=>sum+v,0);
+    const accent=tech?['#81F1FF','#C3AEFF','#FFD07E','#7CF1B3','#FF9197','#FEFAF2']:
+      modern?['#933749','#217469','#DE9034','#675692','#3973A7','#E5653F']:
+      ['#3979F8','#BC6AE7','#FFB32E','#29B87B','#36BBED','#ED6050'];
+    const quiet=dark?'#586A94':'#D4D8DE';
+    const cx=w*.248,cy=311,R=mix(Math.min(248,w*.187),Math.min(315,w*.208),tilt);
+    const sy=1-.4*tilt,size=R/130,depth=d.depth*size;
+    const start=-tau/4+tilt*tau,segments=[],hits=[];
+    const whole=rows.filter(row=>row[1]>0).length===1;
+    let angle=start;
+    rows.forEach(([,value],i)=>{
+      if(!value)return;
+      const a=angle,b=angle+=value/total*tau,m=(a+b)/2;
+      const entered=.033*i/(n-1);
+      const inBeat=clamp((t-entered)/.086),drop=1-spring(inBeat);
+      const lift=weights[i],out=lift*size*15*tilt;
+      const x=cx+Math.cos(m)*out;
+      const y=cy+Math.sin(m)*out*sy-(1-Math.max(0,Math.sin(m)))*out*.87-size*40*drop*tilt;
+      const radius=R+size*(lift*8-drop*11)*(1-tilt);
+      const flat=R*d.hole/100-size*drop*11*(1-tilt);
+      const rise=spring((tilt-.31-.29*i/(n-1))/.39);
+      const thickness=depth*rise*(1-drop*.68);
+      const base=y+depth*ease(tilt,.34,.96)/2;
+      const pts=wedgeOutline(a,b,flat,radius,9*size,4.1*size,whole);
+      if(pts.length<3)return;
+      const color=tint(accent[i],quiet,(focused-lift)*.95);
+      const project=([px,py])=>[x+px,base+py*sy-thickness];
+      const face=polygon(pts.map(project));
+      const walls=thickness>.1?visibleWalls(pts,whole).map(run=>{
+        const edge=run.map(project);
+        const wall=polygon(edge.concat([...edge].reverse().map(([x,y])=>[x,y+thickness])));
+        return {wall,z:run.reduce((s,a)=>s+a[1],0)/run.length};
+      }).sort((a,b)=>a.z-b.z):[];
+      segments.push({i,x,color,face,walls,z:Math.sin(m)+lift*3,opacity:ease(inBeat,0,.62)});
+    });
+    function polygon(points){
+      const shape=new Path2D();
+      shape.moveTo(...points[0]);
+      for(let i=1;i<points.length;i++)shape.lineTo(...points[i]);
+      shape.closePath();return shape;
+    }
+    segments.sort((a,b)=>a.z-b.z);
+    // Use one contact shadow so gaps stay clean and the circle reads as a single object.
+    alpha(tilt*at(.02,.12)*.17,()=>save(()=>{
+      g.translate(cx,cy+depth*.61);g.scale(1,sy);
+      const shadow=g.createRadialGradient(0,0,R*.38,0,0,R*1.1);
+      for(const [at,op] of [[0,'00'],[.33,'8C'],[.73,'FF'],[1,'00']])shadow.addColorStop(at,'#061429'+op);
+      circle(0,0,R*1.1,shadow);
+    }));
+    for(const {i,x,color,face,walls,opacity} of segments)alpha(opacity,()=>{
+      const side=g.createLinearGradient(x-R,0,x+R,0);
+      for(const [loc,q] of [[0,.33],[.3,.15],[.65,.24],[1,.37]])side.addColorStop(loc,tint(color,'#091932',q));
+      g.fillStyle=side;
+      for(const {wall} of walls){g.fill(wall);hits.push([i,wall]);}
+      const top=g.createLinearGradient(cx-R,cy-R*sy,cx+R,cy+R*sy);
+      top.addColorStop(0,tint(color,'#FFFFFF',.095));top.addColorStop(1,color);
+      g.fillStyle=top;g.fill(face);
+      if(!whole){g.strokeStyle='#FFFFFF45';g.lineWidth=1;g.stroke(face);}
+      hits.push([i,face]);
+    });
+    const key=peak>.5?active:-1;
+    const room=R*d.hole*.015,inside=Math.min(1,(R*d.hole*.01*sy-depth*.5*tilt)/86);
+    // Roll the two real values through a mask. A paused frame must never show
+    // an invented intermediate amount for the selected category.
+    alpha(at(.034,.105),()=>{
+      for(let i=-1;i<n;i++){
+        const visible=i<0?1-focused:weights[i];
+        if(visible<.001)continue;
+        const delta=(target===i?1:-1)*(1-visible)*inside;
+        const [name,value]=i<0?['合计',total]:rows[i];
+        alpha(ease(visible,.45,.85),()=>mid(name,cx,cy-33*inside+20*delta,32*inside,room,p.muted,sans,580));
+        clip(cx-room/2,cy-14*inside,room,75*inside,()=>alpha(ease(visible,.18,.68),()=>{
+          mid(diagramValue(value),cx,cy+24*inside+75*delta,66*inside,room,fg,numfont,720);
+        }));
+      }
+    });
+    const left=.529*w,rightX=w-8,span=rightX-left,pitch=Math.min(91,424/n);
+    const row0=292-(n-1)*pitch/2,top=row0-pitch*.5-31;
+    const amountX=rightX-span*.266;
+    alpha(at(0,.074),()=>{
+      words('项目',left+32,top,23,span*.38,p.muted);
+      right('数值（'+d.unit+'）',amountX,top,23,span*.35,p.muted);
+      right('占比',rightX-11,top,23,span*.23,p.muted);
+    });
+    rows.forEach(([name,value],i)=>{
+      const y=row0+i*pitch,lift=weights[i],col=accent[i];
+      const q=at(i*.011,.09+i*.011);
+      alpha(q,()=>{
+        const yy=y+(1-q)*18;
+        line(left,yy-pitch/2,rightX,yy-pitch/2,p.rule,1.5);
+        alpha(lift,()=>{
+          box(left,yy-pitch/2,span,pitch,col+'19');
+          box(left,yy+pitch/2-4,span*value/total*lift,4,col);
+        });
+        circle(left+14,yy,9+lift*3,tint(col,quiet,(focused-lift)*.5));
+        const ink=tint(fg,p.muted,(focused-lift)*.7);
+        words(name,left+36,yy,Math.min(39,span*.068),span*.415-30,ink,sans,'left',lift>.5?750:560);
+        right(diagramValue(value),amountX,yy,Math.min(40,span*.079),span*.295,ink,numfont,620);
+        right(diagramShare(value/total),rightX-11,yy,Math.min(44,span*.084),span*.235,ink,numfont,720);
+      });
+    });
+    const end=row0+pitch*(n-.5);
+    alpha(at(.06,.14),()=>line(left,end,rightX,end,p.rule,1.5));
+    const note=key>=0?rows[key][2]:'';
+    if(note)alpha((peak-.5)*2*at(.068,.14),()=>{
+      box(left+3,end+32,5,32,accent[key]);
+      words(note,left+26,end+49+12*(1-peak),32,span-28,fg,p.head,'left',680);
+    });
+    if(catalog.interactive)interaction={tilt,weights,target,pick(x,y){
+      if(x>=left&&x<=rightX&&y>=row0-pitch/2&&y<end)return Math.floor((y-row0)/pitch+.5);
+      for(let i=hits.length-1;i>=0;i--)if(g.isPointInPath(hits[i][1],x*k,y*k))return hits[i][0];
+      return -1;
+    }};
+  }
+  function beam(w){
+    const n=d.rows.length,spread=d.flow==='split',cy=313,pitch=Math.min(188,500/(n-1));
+    const left=w*.286,cx=w*.554,rightX=w*.793,r=Math.min(107,w*.087);
+    const colors=[blue,teal,red,p.d,dark?'#FAABDF':'#77532F'];
+    // A moving gradient follows a real curve. Transform the endpoints too when
+    // the same shot illustrates fan-out, keeping arrival and label cues in sync.
+    function route(x0,y0,x1,y1,c,q){
+      const span=x1-x0;
+      const wire=new Path2D();wire.moveTo(x0,y0);
+      wire.bezierCurveTo(x0+.47*span,y0,x1-.47*span,y1,x1,y1);
+      save(()=>{
+        g.lineCap='round';g.lineWidth=3;g.strokeStyle=p.rule;g.stroke(wire);
+        if(q<=0)return;
+        const a=clamp(q),b=1-a;
+        const x=x0+span*(3*b*b*a*.47+3*b*a*a*.53+a**3),y=mix(y0,y1,a*a*(3-2*a));
+        const band=g.createLinearGradient(x0,0,x1,0);
+        band.addColorStop(0,c+'77');band.addColorStop(Math.max(0,(x-x0)/span-.18),c+'AC');
+        band.addColorStop(clamp((x-x0)/span),c);band.addColorStop(Math.min(1,(x-x0)/span+.045),c+'00');
+        g.strokeStyle=q>=1?c+'BC':band;g.lineWidth=5;g.stroke(wire);
+        if(q<1){
+          const glow=g.createRadialGradient(x,y,0,x,y,23);
+          glow.addColorStop(0,c+'AC');glow.addColorStop(1,c+'00');circle(x,y,23,glow);
+          circle(x,y,8,c);circle(x,y,3,p.panel);
+        }
+      });
+    }
+    const trunk=spread?at(.045,.315):at(.708,.94);
+    const pulses=d.rows.map((_,i)=>{
+      const delay=i/(n-1)*(spread?.30:.37);
+      return spread?at(.32+delay,.62+delay):at(.055+delay,.30+delay);
+    });
+    const hub=spread?trunk:pulses.reduce((a,b)=>a+b,0)/n;
+    const wake=spread?at(.01,.11):ease(trunk,.55,1);
+    const since=q=>Math.sin(Math.PI*ease(q,.72,1));
+    const pulse=Math.max(...(spread?[since(trunk)]:pulses.map(since)));
+    alpha(at(0,.074),()=>{
+      d.rows.forEach(([name,detail],i)=>{
+        const y=cy+(i-(n-1)/2)*pitch,theta=(i-(n-1)/2)/(n-1)*1.79;
+        const ex=cx-r*Math.cos(theta),ey=cy+r*Math.sin(theta);
+        const c=colors[i],q=pulses[i];
+        if(spread)route(ex,ey,left,y,c,q);else route(left,y,ex,ey,c,q);
+        const hit=spread?ease(q,.7,1):ease(q,0,.16);
+        circle(left,y,9+5*(spread?since(q):0),p.panel);
+        circle(left,y,9+5*(spread?since(q):0),hit>.5?c:p.muted,3);
+        circle(left,y,6*hit,c);
+        const ax=w*.013,space=left-ax-25;
+        line(ax,y+45,left-28,y+45,p.rule,1.4);
+        box(ax,y+43,space*hit,3,c);
+        words(two(i+1),ax,y-22,23,space*.16,c,mono);
+        words(name,ax+space*.205,y-21,Math.min(38,w*.033),space*.79,fg,p.head,'left',800);
+        words(detail,ax+space*.205,y+21,Math.min(29,w*.028),space*.79,p.muted,sans,'left',550);
+      });
+      if(spread)route(rightX-22,cy,cx+r,cy,blue,trunk);
+      else route(cx+r,cy,rightX-22,cy,blue,trunk);
+      const rad=r+4*pulse;
+      circle(cx,cy,rad+22*pulse,blue+'27',4);
+      circle(cx,cy,rad,p.panel);
+      circle(cx,cy,rad,p.rule,2);
+      g.beginPath();g.arc(cx,cy,rad,-Math.PI/2,-Math.PI/2+tau*hub);
+      g.strokeStyle=blue;g.lineWidth=5;g.stroke();
+      // Three sheets settle as the sources arrive.
+      for(let i=0;i<3;i++)pose(cx,cy-r*.22+(i-1)*r*(.19-.045*hub),0,r*.01,()=>{
+        path([[-33,0],[0,-15],[33,0],[0,15]],p.panel,2,true);
+        path([[-33,0],[0,-15],[33,0],[0,15],[-33,0]],hub*3>i?blue:p.muted,3);
+      });
+      mid(d.hub,cx,cy+r*.38,Math.min(33,r*.35),r*1.58,fg);
+      circle(rightX-22,cy,9,blue);
+      words(d.output,rightX+3,cy-35,37,w-rightX-6,fg,p.head,'left',750);
+      alpha(wake,()=>words(d.result,rightX+3,cy+31+(1-wake)*17,60,w-rightX-6,blue,numfont,'left',730));
+    });
+  }
+  // Each sheet is tied to one source. Keep it readable until the next one travels
+  // forward, then remove the outgoing paper behind a clip in the left column.
+  function deck(w){
+    const count=d.rows.length,slot=Math.min(count-.0001,t*count);
+    const first=Math.floor(slot),phase=slot-first;
+    const advance=first<count-1?ease(phase,.61,1):0;
+    const current=first+advance,active=Math.round(current);
+    const cx=.261*w,cy=316,base=Math.min(.395*w,559),h=442;
+    const art=catalog.presets.deck.sources;
+    const colors=[blue,teal,red,p.d,dark?'#FAABDF':'#77532F'];
+    const enter=at(0,.075);
+    alpha(enter,()=>clip(-54,-4,w*.612,650,()=>{
+      for(let i=Math.min(count-1,first+3);i>=first;i--){
+        const offset=i-current,pass=Math.max(0,-offset),level=Math.max(0,offset);
+        const photo=photos[i],pic=photo||library[art[i]],c=colors[i];
+        const x=cx+level*base*.042-pass*base*.86,y=cy-level*22+pass*54+(1-enter)*45;
+        alpha(Math.min(1-ease(pass,.32,.94),1-ease(level,1.9,2.98)),()=>pose(x,y,
+          (level*.046-pass*.19),1-.034*level-.065*pass,()=>{
+          const a=-base/2,b=-h/2;
+          shade(()=>box(a,b,base,h,p.panel,3),19,2,10,'#10192732');
+          border(a,b,base,h,p.rule,1.5);
+          box(a+26,b+23,54,6,c);
+          right(two(i+1),base/2-22,b+29,23,75,p.muted,mono);
+          if(photo)fitted(photo,0,-2,base-25,h-93);
+          else fitted(pic,0,0,base*.82,h*.71);
+          line(a+24,h/2-47,base/2-24,h/2-47,p.rule,1.4);
+          words(d.rows[i][0],a+23,h/2-23,22,base-44,fg,sans,'left',600);
+        }));
+      }
+    }));
+    const left=w*.585,span=w-left-5;
+    const color=colors[active],shift=Math.sin(Math.PI*advance);
+    alpha(enter,()=>{
+      d.rows.forEach((row,i)=>{
+        const x=left+i*(span/count),bar=span/count-10;
+        box(x,126,bar,4,p.rule);
+        box(x,126,bar*clamp(slot-i),4,colors[i]);
+      });
+      words(two(active+1)+'   /   '+two(count),left,177,27,span,color,mono);
+      alpha(1-shift,()=>{
+        const row=d.rows[active],dy=(active-current)*76;
+        words(row[0],left,252+dy,52,span,fg,p.head,'left',800);
+        words(row[1],left,358+dy,94,span,color,numfont,'left',740);
+        words(row[2],left,463+dy,35,span,p.muted,sans,'left',550);
+      });
+    });
+  }
   function render(){
     if(sheet==='wipe'){wipe();return;}
     if(sheet==='chapter'){chapter();return;}
@@ -1942,13 +2330,14 @@ function draw(canvas, shot, u, catalog, illustration) {
     if(sheet==='handoff')handoff();
     else{
       boardFrame(sec,catalog.continuation!==undefined,catalog.continuation??0);
-      stage(({evidence,presenter:yearline,magnify,trend,rank,share,cost,review,gate,verify,excerpt,milestones,reveal,distribution,dispatch,mechanism})[sheet]);
+      stage(({evidence,presenter:yearline,magnify,trend,rank,share,cost,review,gate,verify,excerpt,milestones,reveal,distribution,dispatch,mechanism,donut,beam,deck})[sheet]);
     }
     const zoom=sheet==='presenter'?phase(0,.56)-phase(duration-.56,duration):1;
     presenter(zoom,sheet==='presenter'?photos[0]:catalog.host);
   }
   if(catalog.previous&&sec<.95&&sheet!=='handoff')transfer(catalog.previous,render,sec/.95);
   else render();
+  return interaction;
 }
 let paper;
 function grain(){
@@ -1988,7 +2377,7 @@ async function decodeImage(src,rect){
   const image=new Image();image.src=src;await image.decode();
   return {image,rect:rect||[0,0,image.naturalWidth,image.naturalHeight]};
 }
-host.FolioMotion={draw,validate,sources,plateKind,decodeImage,summaryStats};
+host.FolioMotion={draw,validate,sources,plateKind,decodeImage,summaryStats,ringState,ringCues};
 })(globalThis);
 </script>
 <script id="folioExport">/* A silent, single-track H.264 file. WebCodecs supplies AVC samples and its own configuration.
@@ -2138,6 +2527,7 @@ function motionDesk(catalog,$,el,replaceHash,ui){
   const count=()=>Math.round((shot.seconds||0)*fps());
   const ratio=()=>timeline.width/timeline.height;
   const fields={
+    hole:'内径比例 %',depth:'立体厚度',hub:'中间环节',output:'汇总项',result:'补充信息',
     left:'左侧名称',right:'右侧名称',label:'对象名称',unit:'单位',first:'左侧占比 %',second:'右侧占比 %',
     price:'单价名称',quantity:'用量名称',index:'章号',total:'总章节数',secondLine:'标题第二行',period:'右上标注',
     target:'验收位置 %',start:'开始',fix:'动作完成',check:'复查',approve:'审批',release:'授权后结果',bypass:'跳过审批',impact:'直接执行的影响',
@@ -2258,15 +2648,74 @@ function motionDesk(catalog,$,el,replaceHash,ui){
     }
     return large?[timeline.width,timeline.height]:[Math.round(ratio()*1080),1080];
   };
+  // Pointer previews do not write extra keyframes into a saved shot. Scrubbing
+  // or playing again restores the author's timed sequence.
+  let interaction,ringPreview,ringAnim;
+  function inspectRing(index,tilt){
+    if(id!=='donut'||!valid||!ready||busy||!interaction)return;
+    const before=interaction;
+    stop();
+    const visible=index!==null&&before.weights[index]>.5;
+    const target=index===null?before.weights:before.weights.map((_,i)=>Number(i===index&&!visible));
+    const start=performance.now(),ms=ui.reduced.matches?0:tilt===undefined?360:1030;
+    const next=tilt??before.tilt;
+    function tick(now){
+      const q=ms?Math.min(1,Math.max(0,(now-start)/ms)):1,f=q*q*(3-2*q);
+      ringPreview={tilt:before.tilt+(next-before.tilt)*f,target:index===null?before.target:visible?-1:index,
+        weights:target.map((v,i)=>before.weights[i]+(v-before.weights[i])*f)};
+      draw();
+      if(q<1)ringAnim=requestAnimationFrame(tick);
+    }
+    tick(start);
+  }
+  function ringControls(){
+    menu(controls,'导出视角',shot.data.view,[
+      ['tilt','2D → 3D'],['flatten','3D → 2D'],['flat','固定 2D'],['solid','固定 3D']
+    ],v=>{shot.data.view=v;progress=def.poster;});
+    addField(controls,shot.data,'unit');
+    const field=el('div','','ringTools');
+    const flat=el('button','2D'),solid=el('button','3D'),reset=el('button','总览');
+    flat.onclick=()=>inspectRing(null,0);solid.onclick=()=>inspectRing(null,1);
+    reset.onclick=()=>inspectRing(-1);
+    const mark=el('button','记入时间点');
+    mark.title='用当前播放位置记录选中项目。第一次打点会切换到自定义时间。';
+    field.append(el('span','试看'),flat,solid,reset,mark);
+    controls.append(field);
+    grid(controls);
+    const order=addField(controls,shot.data,'order','讲解顺序',true);
+    order.placeholder='全部、总览或行号 1,3,2';
+    controls.append(el('small','可填全部、总览、行号 1,3,2 或行号和秒数 1@4,3@7。首次打点会替换自动顺序。','wide ringNote'));
+    mark.onclick=()=>{
+      if(!valid||!ready||busy)return;
+      const row=interaction?.target??-1;
+      if(row<0){failure('先选中要讲解的扇区或右侧项目。');return;}
+      const seconds=Math.round(progress*shot.seconds*100)/100;
+      const cues=shot.data.order.includes('@')?FolioMotion.ringCues(shot.data,shot.seconds):[];
+      const timeline=new Map(cues.map(c=>[Number((c.start*shot.seconds).toFixed(2)),c.index]));
+      timeline.set(seconds,row);
+      const text=[...timeline].sort(([a],[b])=>a-b).map(([s,i])=>(i+1)+'@'+s).join(',');
+      try{FolioMotion.validate({...shot,data:{...shot.data,order:text}},catalog);}
+      catch(e){failure(e);return;}
+      order.value=shot.data.order=text;
+      const target={tilt:interaction.tilt,weights:shot.data.rows.map((_,i)=>Number(i===row)),target:row};
+      update(true,false,target);
+      success('已记入 '+seconds+' 秒 · '+shot.data.rows[row][0]);
+    };
+    const advanced=el('details');
+    advanced.append(el('summary','厚度与内径'));
+    addField(advanced,shot.data,'depth');addField(advanced,shot.data,'hole');
+    controls.append(advanced);
+  }
   function draw(){
     if(!valid||!ready)return;
     const key=modelID();
     const shape=key&&catalog.models[key]?modelPose(key,catalog.models[key]):null;
-    FolioMotion.draw(frame,shot,progress,{...catalog,art:drawing,pictures:placed(),preview:$('tryPerson').checked,previous:priorImage},shape||drawing[key]);
+    interaction=FolioMotion.draw(frame,shot,ringPreview?Math.max(progress,.15):progress,{...catalog,interactive:true,ringPreview,art:drawing,pictures:placed(),preview:$('tryPerson').checked,previous:priorImage},shape||drawing[key]);
     $('scrub').value=Math.round(progress*1000);
     $('elapsed').textContent=(progress*shot.seconds).toFixed(2)+' / '+shot.seconds.toFixed(2)+' s';
   }
   function stop(){
+    cancelAnimationFrame(ringAnim);ringPreview=null;
     cancelAnimationFrame(anim);anim=undefined;modelPlayer?.pause();
     $('play').replaceChildren(ui.icon('play'));$('play').setAttribute('aria-label','播放动画');
   }
@@ -2274,6 +2723,7 @@ function motionDesk(catalog,$,el,replaceHash,ui){
     if(!valid||!ready||busy)return;
     if(anim){stop();return;}
     if(progress>=.975||id==='wipe'&&progress===def.poster)progress=0;
+    if(ringPreview)stop();
     started=performance.now()-progress*1000*shot.seconds;
     $('play').replaceChildren(ui.icon('pause'));$('play').setAttribute('aria-label','暂停动画');
     function loop(time){
@@ -2315,8 +2765,8 @@ function motionDesk(catalog,$,el,replaceHash,ui){
     $('portable').disabled=$('still').disabled=$('saveCover').disabled=$('saveMovie').disabled=!valid||!ready||!!missing||!!busy;
     $('screen').setAttribute('aria-busy',valid&&!ready);
   }
-  function update(touched=true,auto=false){
-    stop();
+  function update(touched=true,auto=false,preview=null){
+    stop();ringPreview=preview;
     $('fallback').hidden=true;$('takeWipe').hidden=true;
     if(touched)buttons.get(id).classList.toggle('working',JSON.stringify(shot)!==JSON.stringify(def.shot));
     const tx=++sequence;
@@ -2337,6 +2787,7 @@ function motionDesk(catalog,$,el,replaceHash,ui){
       $('coverTools').hidden=!isCover;
       $('screen').classList.toggle('transparency',overlay);
       $('screen').classList.toggle('magnify',id==='magnify');
+      $('screen').classList.toggle('pickRing',id==='donut');
       $('saveMovie').hidden=overlay;
       const wipe=overlay&&catalog.stockWipes?.[shot.style]?.[shot.data.direction];
       if(wipe&&shot.seconds===def.shot.seconds&&['width','height','fps'].every(k=>+catalog.canvas[k]===+timeline[k])){
@@ -2367,6 +2818,7 @@ function motionDesk(catalog,$,el,replaceHash,ui){
       if(['middle','badge','folio'].includes(key)&&input.value==='')delete obj[key];
       if(anim||progress<.15)progress=def.poster;
       if(id==='opening'&&key!=='seconds')progress=.93;
+      if(id==='donut'&&key==='order')progress=def.poster;
       if(id==='evidence'&&key==='summary'||id==='excerpt'||id==='mechanism')progress=.90;
       if(id==='reveal')progress=.56;
       if(id==='chapter'&&key==='index'&&Number.isInteger(obj[key])&&obj[key]>0)plateChoices();
@@ -2384,17 +2836,20 @@ function motionDesk(catalog,$,el,replaceHash,ui){
   }
   function grid(root){
     const rows=shot.data.rows,[lo,hi]=def.limits;
+    const isAmount=j=>j>0&&!def.textColumns&&j!==def.detailColumn;
     const area=el('div','','tableEditor'),head=el('div','','row');
     head.append(el('span',id==='review'?'反馈顺序':'数据表','tableTitle'),el('small',rows.length+' / '+hi));
-    const cls='sheetRow'+(def.columns.length===2?' short':'');
+    const cls='sheetRow'+(id==='donut'?' donutRow':def.columns.length===2?' short':'');
     const cols=el('div','',cls);
+    if(id==='donut')cols.append(el('span','#'));
     for(const col of def.columns)cols.append(el('span',col));
     area.append(head,cols);
-    function refresh(){const node=el('div');grid(node);area.replaceWith(node.firstChild);update();}
+    function refresh(){const node=el('div');grid(node);area.replaceWith(node.firstChild);if(id==='deck')drawImages();update();}
     function pasteText(value){
       const lines=value.trim().split(/\r?\n/).map(line=>line.split(line.includes('\t')?'\t':/，|,/).map(word=>word.trim()));
       if(lines[0].join('\t')===def.columns.join('\t'))lines.shift();
-      const incoming=lines.map(row=>row.map((s,i)=>i&&!def.textColumns?s===''?NaN:Number(s):s));
+      if(id==='donut'&&lines[0]?.slice(0,2).join()===def.columns.slice(0,2).join())lines.shift();
+      const incoming=lines.map(row=>row.map((s,i)=>isAmount(i)?s===''?NaN:Number(s):s));
       try{
         validate({...shot,data:{...shot.data,rows:incoming}},timeline);
         shot.data.rows=incoming;refresh();
@@ -2403,13 +2858,20 @@ function motionDesk(catalog,$,el,replaceHash,ui){
     }
     rows.forEach((row,i)=>{
       const div=el('div','',cls);
+      if(id==='donut'){
+        if(row.length===2)row.push('');
+        const pick=el('button',String(i+1));
+        pick.setAttribute('aria-label','预览第 '+(i+1)+' 项');pick.onclick=()=>inspectRing(i);
+        div.append(pick);
+      }
       row.forEach((cell,j)=>{
-        const num=j&&!def.textColumns,input=el('input');input.type=num?'number':'text';input.value=cell??'';
+        const num=isAmount(j),input=el('input');input.type=num?'number':'text';input.value=cell??'';
         if(num){input.step='any';input.inputMode='decimal';}
         input.setAttribute('aria-label','第 '+(i+1)+' 行 '+def.columns[j]);
         input.oninput=()=>{
           row[j]=num?input.valueAsNumber:input.value;
           if(anim||progress<.15)progress=def.poster;
+          if(id==='deck')progress=(i+.38)/rows.length;
           if(id==='milestones')progress=.055+(i+.72)*.90/rows.length;
           if(id==='review')progress=(i+.9)/rows.length*.90+.035;
           update();
@@ -2423,7 +2885,18 @@ function motionDesk(catalog,$,el,replaceHash,ui){
       const remove=el('button','×');
       remove.disabled=rows.length<=lo;remove.title='删除第 '+(i+1)+' 行';
       remove.setAttribute('aria-label',remove.title);
-      remove.onclick=()=>{rows.splice(i,1);refresh();};
+      remove.onclick=()=>{
+        if(id==='deck'&&i<currentPhotos().length){
+          const keep=currentPhotos().slice();keep.splice(i,1);bindFiles(keep);
+        }
+        rows.splice(i,1);
+        if(id==='donut'&&!['总览','全部'].includes(shot.data.order)){
+          const next=shot.data.order.trim().split(/[,，、\s]+/).map(x=>x.split('@')).filter(([k])=>Number(k)!==i+1);
+          shot.data.order=next.map(([k,time])=>(k>i+1?k-1:k)+(time?'@'+time:'')).join(',')||'总览';
+          populate();update();return;
+        }
+        refresh();
+      };
       div.append(remove);area.append(div);
     });
     const actions=el('div','','actions'),add=el('button','＋ 添加一行'),batch=el('button','从表格粘贴');
@@ -2439,7 +2912,7 @@ function motionDesk(catalog,$,el,replaceHash,ui){
     const box=el('div','','paste'),txt=el('textarea'),apply=el('button','替换整表','cta');
     box.hidden=true;
     txt.setAttribute('aria-label','粘贴整张数据表');txt.placeholder=def.columns.join('    ')+'\n'+def.shot.data.rows[0].join('\t');
-    box.append(el('p','复制表格中的 '+def.columns.length+' 列数据，不带表头。用制表符或逗号分隔。'),txt,apply);
+    box.append(el('p','复制表格中的 '+(id==='donut'?'2 或 3':def.columns.length)+' 列数据，不带表头。用制表符或逗号分隔。'),txt,apply);
     batch.onclick=()=>{box.hidden=!box.hidden;if(!box.hidden)txt.focus();};
     apply.onclick=()=>pasteText(txt.value);
     actions.append(add,batch);area.append(actions,box);root.append(area);
@@ -2537,10 +3010,15 @@ function motionDesk(catalog,$,el,replaceHash,ui){
       recenter.onclick=()=>{stop();progress=0;draw();};
       controls.append(recenter);
     }
+    if(id==='donut')ringControls();
+    if(id==='beam')menu(controls,'连线方向',shot.data.flow,[['merge','多路汇合'],['split','反向分发']],v=>{
+      shot.data.flow=v;progress=def.poster;populate();
+    });
     for(const [key,sample]of Object.entries(def.shot.data)){
-      if(['rows','secondLine','direction'].includes(key))continue;
+      if(id==='donut'||['rows','secondLine','direction','flow'].includes(key))continue;
       if(id==='cover'&&key==='tags'&&shot.style!=='archive')continue;
       let label=fields[key];
+      if(key==='output'&&shot.data.flow==='split')label='分发方';
       if(['trend','rank'].includes(id)&&['left','right'].includes(key))label=def.columns[key==='left'?1:2]+'名称';
       if(id==='distribution'&&key==='unit')label='所有样本的单位';
       if(id==='mechanism'&&key==='zoom')label='局部推近倍数';
@@ -2549,7 +3027,7 @@ function motionDesk(catalog,$,el,replaceHash,ui){
       if(id==='cover'&&key==='tags'&&shot.style==='archive')label='三张标签（用空格隔开）';
       addField(controls,shot.data,key,label,['label','period','summary','tags','question','action','detail','qualification','caption'].includes(key),{numeric:typeof sample==='number'});
     }
-    if(def.columns)grid(controls);
+    if(def.columns&&id!=='donut')grid(controls);
     if(id!=='wipe'){
       if(id!=='cover')addField(controls,shot,'note',null,true);
       if(!fullOnly.includes(id)){
@@ -2604,14 +3082,14 @@ function motionDesk(catalog,$,el,replaceHash,ui){
   }
   function capacity(){
     if(id==='cover'&&shot.style!=='archive')return 1;
-    return def.capacity||0;
+    return id==='deck'?shot.data.rows.length:def.capacity||0;
   }
   function drawImages(){
     const cap=capacity(),list=$('photoList');list.replaceChildren();
     $('replace').hidden=!cap;if(!cap)return;
     $('imageInput').multiple=cap>1;
     const photos=currentPhotos();
-    const label=({presenter:'换人物照片试排',chapter:'换成资料图',opening:'换片头资料',cover:'换封面主图',evidence:'换证据截图',handoff:'换前后两张图'})[id]||'替换图片';
+    const label=({presenter:'换人物照片试排',chapter:'换成资料图',opening:'换片头资料',cover:'换封面主图',evidence:'换证据截图',deck:'按行换截图',handoff:'换前后两张图'})[id]||'替换图片';
     $('pickMedia').replaceChildren(ui.icon('plus'),label+(cap>1?' · 最多 '+cap+' 张':''));
     $('clearMedia').hidden=!photos.length&&!shot.media?.length;
     photos.forEach(({picture,filename},i)=>{
@@ -2663,11 +3141,12 @@ function motionDesk(catalog,$,el,replaceHash,ui){
   $('motion').ondragover=e=>{if(e.dataTransfer.types.includes('Files'))e.preventDefault();};
   $('motion').ondrop=e=>{e.preventDefault();acceptFiles([...e.dataTransfer.files]);};
   frame.onclick=e=>{
-    if(id!=='magnify'||!valid||busy)return;
-    stop();
+    if(!['magnify','donut'].includes(id)||!valid||!ready||busy)return;
     const rect=frame.getBoundingClientRect(),width=frame.width*1080/frame.height;
-    const area=width-(shot.layout==='speaker'?675:152),w=Math.min(area*.952,944);
     const mx=(e.clientX-rect.left)/rect.width*width,my=(e.clientY-rect.top)/rect.height*1080;
+    if(id==='donut')return inspectRing(interaction?.pick(mx-76,my-214)??-1);
+    stop();
+    const area=width-(shot.layout==='speaker'?675:152),w=Math.min(area*.952,944);
     const x=(mx-76-(area-w)/2)/w,y=(my-226)/540;
     if(x<0||y<0||x>1||y>1)return;
     const ease=(a,b)=>{const t=Math.max(0,Math.min(1,(progress-a)/(b-a)));return t*t*(3-2*t);};
@@ -2922,7 +3401,7 @@ function motionDesk(catalog,$,el,replaceHash,ui){
   }
   async function save(type){
     if(!valid||!ready||busy)return;
-    const movie=type==='mp4';
+    const movie=type==='mp4',stillPreview=movie?null:ringPreview;
     stop();
     busy=new AbortController();$('progress').value=0;$('progressText').textContent='准备画面';
     success('');working(movie);
@@ -2931,7 +3410,7 @@ function motionDesk(catalog,$,el,replaceHash,ui){
       surface.width=w;surface.height=h;
       const sample=key&&catalog.models[key]?await seekable(key):null;
       const usePhoto=id==='presenter'&&placed().length>0&&$('tryPerson').checked;
-      const info={...catalog,art:drawing,pictures:placed(),preview:usePhoto,previous:await previousFrame(w,h,usePhoto)};
+      const info={...catalog,ringPreview:stillPreview,art:drawing,pictures:placed(),preview:usePhoto,previous:await previousFrame(w,h,usePhoto)};
       const artist=async(t,i)=>{
         const shape=sample?await sample(i/fps()):drawing[key];
         FolioMotion.draw(surface,shot,t,info,shape);
@@ -2944,7 +3423,7 @@ function motionDesk(catalog,$,el,replaceHash,ui){
         FolioFile.download(name+'.mp4',video);
         success('已导出静音 MP4 · '+count()+' 帧。'+(usePhoto?'保留你的试排照片。':shot.layout==='speaker'?'可在预留区域叠加人物轨。':''));
       }else{
-        const t=type==='cover'?1:progress;
+        const t=type==='cover'?1:stillPreview?Math.max(progress,.15):progress;
         await artist(t,Math.round((count()-1)*t));
         FolioFile.download(name+'.png',await FolioFile.image(surface));success('已导出 '+w+' × '+h+' PNG。');
       }
@@ -3046,7 +3525,7 @@ const FolioPortable=(()=>{
 </script>
 <script type="application/json" id="metadata">{
   "version": 2,
-  "revision": "2.4",
+  "revision": "2.5",
   "items": {
     "sealed": {
       "label": "火漆信封",
@@ -9022,6 +9501,191 @@ const FolioPortable=(()=>{
         "demo"
       ],
       "aliases": "具身智能 机器人 灵巧手 抓取 运动演示 硬件 大模型 机械臂 模型 结构 拆解 装置 机理 实物 细节 3D 三维"
+    },
+    "donut": {
+      "name": "立体环图 · 逐项讲解",
+      "group": "数据联动",
+      "help": "填入数值自动计算占比。点选环图或右侧项目试看。拖到口播位置，选中一项后按「记入时间点」。",
+      "shot": {
+        "id": "M22",
+        "scene": "motion",
+        "template": "donut",
+        "style": "archive",
+        "seconds": 12,
+        "layout": "full",
+        "series": "制作手记",
+        "title": "一条视频的预算花在哪儿？",
+        "section": "预算构成",
+        "note": "示例数据  /  单条视频制作费用，单位为元",
+        "data": {
+          "unit": "元",
+          "view": "tilt",
+          "order": "全部",
+          "hole": 68,
+          "depth": 24,
+          "rows": [
+            [
+              "剪辑",
+              420,
+              "含两轮修改"
+            ],
+            [
+              "拍摄",
+              240,
+              "场地和灯光"
+            ],
+            [
+              "插画",
+              160,
+              "四张分镜配图"
+            ],
+            [
+              "配音",
+              110,
+              "录音和降噪"
+            ],
+            [
+              "模型调用",
+              70,
+              "按实际用量结算"
+            ]
+          ]
+        }
+      },
+      "poster": 0.312,
+      "uses": [
+        "compare",
+        "board",
+        "demo",
+        "tech"
+      ],
+      "aliases": "环形图 甜甜圈 图表 扇区 饼图 环图 占比 占比对象 比例 结构 分项 成本构成 份额 预算拆分 支出明细 2D转3D 2D 转 3D 三维 翻转 旋转 下钻 donut budget Bencho",
+      "columns": [
+        "类别",
+        "数值",
+        "说明（可选）"
+      ],
+      "limits": [
+        2,
+        6
+      ],
+      "detailColumn": 2
+    },
+    "beam": {
+      "name": "多路资料汇合",
+      "group": "协作流程",
+      "help": "按行接入 2 至 5 个来源。光束沿连线抵达汇总点，再送到结果端。交换方向可以演示任务分发。",
+      "shot": {
+        "id": "M23",
+        "scene": "motion",
+        "template": "beam",
+        "style": "archive",
+        "seconds": 6.4,
+        "layout": "full",
+        "series": "制作手记",
+        "title": "三张单据，怎么合成一笔账？",
+        "section": "汇总核对",
+        "note": "示例数据  /  单条视频制作费用，单位为元",
+        "data": {
+          "hub": "核对费用",
+          "output": "制作总账",
+          "result": "1,000 元",
+          "flow": "merge",
+          "rows": [
+            [
+              "拍摄工单",
+              "240 元"
+            ],
+            [
+              "制作清单",
+              "690 元"
+            ],
+            [
+              "平台账单",
+              "70 元"
+            ]
+          ]
+        }
+      },
+      "poster": 0.86,
+      "uses": [
+        "board",
+        "demo",
+        "tech",
+        "evidence"
+      ],
+      "aliases": "流向 数据流 多源输入 多路汇合 光束 联动 数据汇总 连接 分发 连线 animated beam Magic UI 资料汇合 架构 数据管道 分流",
+      "columns": [
+        "来源",
+        "补充信息"
+      ],
+      "limits": [
+        2,
+        5
+      ],
+      "textColumns": true
+    },
+    "deck": {
+      "name": "证据卡片 · 逐张抽看",
+      "group": "原始资料",
+      "help": "按行放入 2 至 5 份资料，截图与说明一一对应。前一张滑出时，下一张接着上移。没有配图时使用库内插图。",
+      "shot": {
+        "id": "M24",
+        "scene": "motion",
+        "template": "deck",
+        "style": "archive",
+        "seconds": 7.8,
+        "layout": "full",
+        "series": "制作手记",
+        "title": "这笔制作费从哪儿来？",
+        "section": "原始凭据",
+        "note": "示例数据  /  单条视频制作费用，单位为元",
+        "data": {
+          "rows": [
+            [
+              "拍摄工单",
+              "240 元",
+              "场地和灯光"
+            ],
+            [
+              "制作清单",
+              "690 元",
+              "剪辑、插画与配音"
+            ],
+            [
+              "平台账单",
+              "70 元",
+              "按实际用量结算"
+            ]
+          ]
+        }
+      },
+      "poster": 0.525,
+      "uses": [
+        "quote",
+        "evidence",
+        "board",
+        "turn"
+      ],
+      "aliases": "叠卡 抽卡 翻卡 卡片轮播 证据接力 逐页翻看 单据 资料堆 换卡 资料卡 证据卡 截图切换 卡片切换 Card Swap stack",
+      "columns": [
+        "来源",
+        "重点",
+        "补充说明"
+      ],
+      "limits": [
+        2,
+        5
+      ],
+      "textColumns": true,
+      "capacity": 5,
+      "sources": [
+        "spotlight",
+        "slate-board",
+        "opt-stack",
+        "index-note",
+        "index-hand"
+      ]
     }
   },
   "animationPreview": [
@@ -9709,6 +10373,33 @@ const FolioPortable=(()=>{
           }
         }
       }
+    },
+    "breakdown": {
+      "label": "从凭据到占比",
+      "use": "compare",
+      "style": "archive",
+      "matches": "占比 占比拆解 份额拆解 预算构成 预算拆分 成本构成 圆环 环图 环形图 饼图 扇区 2D转3D 甜甜圈 分项 对象明细 立体环图 多路汇合 资料汇合 光束 数据流 动态连线 证据卡 抽卡 卡片轮播 证据接力 叠卡 donut Bencho beam deck",
+      "templates": [
+        "deck",
+        "beam",
+        "donut"
+      ],
+      "entries": [
+        "next",
+        "focus"
+      ],
+      "assets": [
+        "spotlight",
+        "slate-board",
+        "opt-stack",
+        "m-balance"
+      ],
+      "guide": "先逐张看原始凭据，再汇总到同一口径，最后展开环图，讲清每项的金额与占比。",
+      "header": {
+        "badge": "案例",
+        "series": "制作手记",
+        "sectionNo": 1
+      }
     }
   },
   "palette": {
@@ -10325,6 +11016,63 @@ const FolioPortable=(()=>{
       "资料墙": 5,
       "翻页": 4,
       "换幕": 4
+    },
+    "breakdown": {
+      "钨丝聚光灯": 1,
+      "照明": 1,
+      "人像": 1,
+      "灯光": 1,
+      "影棚": 1,
+      "聚光": 1,
+      "黑黄场记板": 1,
+      "打板": 1,
+      "分镜": 1,
+      "片场": 1,
+      "空白": 1,
+      "黑板": 1,
+      "光学叠片": 1,
+      "层级": 1,
+      "数据": 1,
+      "架构": 1,
+      "分层": 1,
+      "结构": 1,
+      "双盘天平": 1,
+      "权衡": 1,
+      "权重": 1,
+      "成本": 1,
+      "收益": 1,
+      "利弊": 1,
+      "选择": 1,
+      "占比": 4,
+      "占比拆解": 6,
+      "份额拆解": 6,
+      "预算构成": 6,
+      "预算拆分": 6,
+      "成本构成": 6,
+      "圆环": 4,
+      "环图": 4,
+      "环形图": 5,
+      "饼图": 4,
+      "扇区": 4,
+      "2d转3d": 6,
+      "甜甜圈": 5,
+      "分项": 4,
+      "对象明细": 6,
+      "立体环图": 6,
+      "多路汇合": 6,
+      "资料汇合": 6,
+      "光束": 4,
+      "数据流": 5,
+      "动态连线": 6,
+      "证据卡": 5,
+      "抽卡": 4,
+      "卡片轮播": 6,
+      "证据接力": 6,
+      "叠卡": 4,
+      "donut": 6,
+      "bencho": 6,
+      "beam": 6,
+      "deck": 6
     }
   },
   "samples": {
@@ -10655,6 +11403,134 @@ const FolioPortable=(()=>{
         "item": "m-sealpress",
         "badge": "样片",
         "sectionNo": 11
+      }
+    ]
+  },
+  "breakdown": {
+    "version": 2,
+    "timeline": {
+      "width": 1620,
+      "height": 1080,
+      "fps": "50"
+    },
+    "opening": "none",
+    "shots": [
+      {
+        "id": "M24",
+        "scene": "motion",
+        "template": "deck",
+        "style": "archive",
+        "seconds": 7.8,
+        "layout": "full",
+        "series": "制作手记",
+        "title": "这笔制作费从哪儿来？",
+        "section": "原始凭据",
+        "note": "示例数据  /  单条视频制作费用，单位为元",
+        "data": {
+          "rows": [
+            [
+              "拍摄工单",
+              "240 元",
+              "场地和灯光"
+            ],
+            [
+              "制作清单",
+              "690 元",
+              "剪辑、插画与配音"
+            ],
+            [
+              "平台账单",
+              "70 元",
+              "按实际用量结算"
+            ]
+          ]
+        },
+        "badge": "案例",
+        "sectionNo": 1
+      },
+      {
+        "id": "M23",
+        "scene": "motion",
+        "template": "beam",
+        "style": "archive",
+        "seconds": 6.4,
+        "layout": "full",
+        "series": "制作手记",
+        "title": "三张单据，怎么合成一笔账？",
+        "section": "汇总核对",
+        "note": "示例数据  /  单条视频制作费用，单位为元",
+        "data": {
+          "hub": "核对费用",
+          "output": "制作总账",
+          "result": "1,000 元",
+          "flow": "merge",
+          "rows": [
+            [
+              "拍摄工单",
+              "240 元"
+            ],
+            [
+              "制作清单",
+              "690 元"
+            ],
+            [
+              "平台账单",
+              "70 元"
+            ]
+          ]
+        },
+        "badge": "案例",
+        "sectionNo": 1,
+        "entry": "next"
+      },
+      {
+        "id": "M22",
+        "scene": "motion",
+        "template": "donut",
+        "style": "archive",
+        "seconds": 12,
+        "layout": "full",
+        "series": "制作手记",
+        "title": "一条视频的预算花在哪儿？",
+        "section": "预算构成",
+        "note": "示例数据  /  单条视频制作费用，单位为元",
+        "data": {
+          "unit": "元",
+          "view": "tilt",
+          "order": "全部",
+          "hole": 68,
+          "depth": 24,
+          "rows": [
+            [
+              "剪辑",
+              420,
+              "含两轮修改"
+            ],
+            [
+              "拍摄",
+              240,
+              "场地和灯光"
+            ],
+            [
+              "插画",
+              160,
+              "四张分镜配图"
+            ],
+            [
+              "配音",
+              110,
+              "录音和降噪"
+            ],
+            [
+              "模型调用",
+              70,
+              "按实际用量结算"
+            ]
+          ]
+        },
+        "badge": "案例",
+        "sectionNo": 1,
+        "entry": "focus"
       }
     ]
   }
@@ -11037,25 +11913,30 @@ function init(catalog) {
   sampler.ontimeupdate=()=>{
     cues.forEach(([at],i)=>$('sampleChapters').children[i].classList.toggle('active',sampler.currentTime>=at&&(!cues[i+1]||sampler.currentTime<cues[i+1][0])));
   };
-  const field=$('fieldMovie'),plan=catalog.fieldNotes;
-  let cursor=0;
-  const fieldCues=plan.shots.map((shot,i)=>{
-    const at=cursor;cursor+=shot.seconds;
-    const name=catalog.models[shot.item]?.label||catalog.presets[shot.template].name;
-    const row=el('div','','cue'),go=el('button','','seek'),reuse=el('button','↗','iconButton');
-    go.append(el('code','0:'+at.toFixed(1).padStart(4,'0')),el('span',name),el('span',catalog.styles[shot.style].name));
-    go.onclick=()=>{field.currentTime=at;field.play().catch(()=>field.focus());};
-    reuse.title='套用'+name;reuse.setAttribute('aria-label',reuse.title);
-    reuse.onclick=()=>{
-      const shots=plan.shots.slice(shot.entry?i-1:i,i+1);
-      editor.load(structuredClone({...plan,shots}),null,shots.length-1,name).catch(showError);
-    };
-    row.append(go,reuse);$('fieldChapters').append(row);
-    return at;
-  });
-  field.ontimeupdate=()=>fieldCues.forEach((at,i)=>{
-    $('fieldChapters').children[i].classList.toggle('active',field.currentTime>=at&&field.currentTime<(fieldCues[i+1]||Infinity));
-  });
+  function bindReel(video,list,plan){
+    let cursor=0;
+    const starts=plan.shots.map((shot,i)=>{
+      const at=cursor;cursor+=shot.seconds;
+      const name=catalog.models[shot.item]?.label||catalog.presets[shot.template].name;
+      const row=el('div','','cue'),go=el('button','','seek'),reuse=el('button','↗','iconButton');
+      go.append(el('code','0:'+at.toFixed(1).padStart(4,'0')),el('span',name),el('span',catalog.styles[shot.style].name));
+      go.onclick=()=>{video.currentTime=at;video.play().catch(()=>video.focus());};
+      reuse.title='套用'+name;reuse.setAttribute('aria-label',reuse.title);
+      reuse.onclick=()=>{
+        let first=i;
+        while(first>0&&plan.shots[first].entry)first--;
+        const shots=plan.shots.slice(first,i+1);
+        editor.load(structuredClone({...plan,shots}),null,shots.length-1,name).catch(showError);
+      };
+      row.append(go,reuse);list.append(row);
+      return at;
+    });
+    video.ontimeupdate=()=>starts.forEach((at,i)=>{
+      list.children[i].classList.toggle('active',video.currentTime>=at&&video.currentTime<(starts[i+1]||Infinity));
+    });
+  }
+  bindReel($('fieldMovie'),$('fieldChapters'),catalog.fieldNotes);
+  bindReel($('breakdownMovie'),$('breakdownChapters'),catalog.breakdown);
   const stops = [[0,'章节扉页'],[3.10,'人物旁重点词'],[5.8,'人物入框'],[8.8,'主体保留，换标注'],
                  [11.70,'托起对比图'],[15.6,'翻到下一板'],[18.9,'回到全幅']];
   for (const [at,label] of stops) {
@@ -11124,9 +12005,10 @@ function init(catalog) {
   }catch{/* Favorites remain available in memory. */}
   const ordered=['motion/opening','motion/chapter','motion/evidence','motion/cover/classic',
     'motion/cover/archive','motion/cover/portrait','motion/presenter','motion/handoff',
-    'motion/milestones','motion/excerpt','motion/reveal','motion/mechanism',
+    'motion/donut','motion/beam','motion/deck','motion/mechanism',
+    'motion/milestones','motion/excerpt','motion/reveal','motion/trend',
     'motion/dispatch','motion/distribution','m-gripper','m-sounddeck',
-    'motion/magnify','motion/trend','motion/cost','m-objective',
+    'motion/magnify','motion/cost','m-objective',
     'motion/review','motion/gate','motion/verify','motion/wipe',
     'motion/rank','motion/share','index-note','m-foliofile',
     'the-poet','opt-cube','m-clapper','forma-walnut','velvet','blue-file','opt-opal','booklet','red-press','index-hand','yellow-tape','m-strata'];
