@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "timeline": {"width": 1620, "height": 1080, "fps": "50"},
+  "opening": "none",
+  "shared": {"badge": "R", "series": "工作方法", "section": "报价对比", "chapter": 2, "count": 4},
+  "shots": [
+    {"id":"E02", "scene":"chapter", "frames":155, "title":"两份报价，", "accent":"哪份更划算？", "item":"balance", "note":"RYDER    /    FIELD NOTES"},
+    {"id":"B01", "scene":"board", "frames":150, "title":"先看每次的报价", "item":"receipt", "text":"每次 2 元", "detail":"方案甲", "accent":"方案乙每次只要 1 元", "note":"示例报价 · 按次计费"},
+    {"id":"B02", "scene":"board", "frames":145, "transition":"hold", "title":"这份报价漏了什么？", "accent":"方案乙另收 60 元月费", "note":"示例报价 · 方案甲不收月费"},
+    {"id":"B03", "scene":"board", "frames":195, "transition":"rise", "title":"每月用 40 次，实际付多少？", "labels":"方案甲|方案乙", "values":"80|100", "unit":"元 / 月", "accent":"每次便宜 1 元，月底多付 20 元", "note":"演示数据 · 40 × 2 与 40 × 1 + 60"},
+    {"id":"B04", "scene":"board", "frames":165, "transition":"next", "title":"如果每月要用 100 次呢？", "item":"book", "text":"甲 200 元", "detail":"乙 160 元", "accent":"超过 60 次，方案乙更划算", "note":"演示数据 · 两种方案在 60 次时费用相同"},
+    {"id":"K01", "scene":"focus", "side":"left", "frames":135, "item":"lens", "title":"对照条件", "accent":"每月用几次"}
+  ]
+}

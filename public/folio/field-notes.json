@@ -1,0 +1,325 @@
+{
+  "version": 2,
+  "timeline": {
+    "width": 1296,
+    "height": 864,
+    "fps": "25"
+  },
+  "opening": "none",
+  "shots": [
+    {
+      "id": "M16",
+      "scene": "motion",
+      "template": "excerpt",
+      "style": "archive",
+      "seconds": 5.6,
+      "layout": "full",
+      "series": "动画手册",
+      "title": "原文把范围限定在哪里？",
+      "section": "原始资料",
+      "note": "演示数据与示意动作  /  可替换为实测资料",
+      "data": {
+        "author": "研究笔记",
+        "context": "方法说明 · 示例",
+        "line1": "只统计成功交付的用时",
+        "line2": "排队时间另计",
+        "focus": "成功交付",
+        "qualification": "先核对计时范围"
+      },
+      "badge": "样片",
+      "sectionNo": 1
+    },
+    {
+      "id": "M19",
+      "scene": "motion",
+      "template": "distribution",
+      "style": "archive",
+      "seconds": 6.8,
+      "layout": "full",
+      "series": "动画手册",
+      "title": "交付时间有多大差别？",
+      "section": "统计对比",
+      "note": "演示数据与示意动作  /  可替换为实测资料",
+      "data": {
+        "unit": "秒",
+        "rows": [
+          [
+            "01",
+            3.1
+          ],
+          [
+            "02",
+            3.7
+          ],
+          [
+            "03",
+            4.1
+          ],
+          [
+            "04",
+            3.1
+          ],
+          [
+            "05",
+            3.4
+          ],
+          [
+            "06",
+            2.5
+          ],
+          [
+            "07",
+            3.9
+          ],
+          [
+            "08",
+            3.6
+          ],
+          [
+            "09",
+            3.4
+          ],
+          [
+            "10",
+            3.8
+          ],
+          [
+            "11",
+            4.5
+          ],
+          [
+            "12",
+            7.2
+          ],
+          [
+            "13",
+            3.2
+          ],
+          [
+            "14",
+            4.1
+          ],
+          [
+            "15",
+            10.9
+          ]
+        ]
+      },
+      "entry": "focus",
+      "badge": "样片",
+      "sectionNo": 2
+    },
+    {
+      "id": "M17",
+      "scene": "motion",
+      "template": "milestones",
+      "style": "classic",
+      "seconds": 6.8,
+      "layout": "full",
+      "series": "动画手册",
+      "title": "试点到正式交付，变了什么？",
+      "section": "时间线",
+      "note": "演示数据与示意动作  /  可替换为实测资料",
+      "data": {
+        "rows": [
+          [
+            "首次演示",
+            "生成初稿",
+            "展示一次成功结果"
+          ],
+          [
+            "小范围试用",
+            "人工复核",
+            "记录每次返工的原因"
+          ],
+          [
+            "正式交付",
+            "重复验证",
+            "同一任务再次运行"
+          ]
+        ]
+      },
+      "badge": "样片",
+      "sectionNo": 3
+    },
+    {
+      "id": "M18",
+      "scene": "motion",
+      "template": "reveal",
+      "style": "modern",
+      "seconds": 4.8,
+      "layout": "full",
+      "series": "动画手册",
+      "title": "改动究竟发生在哪一处？",
+      "section": "画面对比",
+      "note": "演示数据与示意动作  /  可替换为实测资料",
+      "data": {
+        "left": "原始画面",
+        "right": "调整之后",
+        "split": 46,
+        "caption": "固定构图，只改变光线"
+      },
+      "badge": "样片",
+      "sectionNo": 4
+    },
+    {
+      "id": "M20",
+      "scene": "motion",
+      "template": "dispatch",
+      "style": "tech",
+      "seconds": 6.0,
+      "layout": "full",
+      "series": "动画手册",
+      "title": "这次任务要等谁完成？",
+      "section": "协作流程",
+      "note": "演示数据与示意动作  /  可替换为实测资料",
+      "data": {
+        "start": "研究任务",
+        "finish": "交叉复核",
+        "unit": "秒",
+        "rows": [
+          [
+            "产品发布",
+            4
+          ],
+          [
+            "论文复现",
+            12
+          ],
+          [
+            "使用统计",
+            7
+          ]
+        ]
+      },
+      "badge": "样片",
+      "sectionNo": 5
+    },
+    {
+      "id": "gripper",
+      "scene": "motion",
+      "template": "mechanism",
+      "style": "tech",
+      "seconds": 3,
+      "layout": "full",
+      "series": "动画手册",
+      "title": "夹爪什么时候开始抬升？",
+      "section": "结构示意",
+      "note": "演示数据与示意动作  /  可替换为实测资料",
+      "data": {
+        "subject": "平行夹爪",
+        "action": "两指接触工件后提起",
+        "detail": "放回台面后松开",
+        "zoom": 1.14
+      },
+      "item": "m-gripper",
+      "badge": "样片",
+      "sectionNo": 6
+    },
+    {
+      "id": "rack",
+      "scene": "motion",
+      "template": "mechanism",
+      "style": "tech",
+      "seconds": 3,
+      "layout": "full",
+      "series": "动画手册",
+      "title": "计算板藏在哪一层？",
+      "section": "结构示意",
+      "note": "演示数据与示意动作  /  可替换为实测资料",
+      "data": {
+        "subject": "抽屉式算力机柜",
+        "action": "单层沿导轨滑出",
+        "detail": "两枚处理器露出",
+        "zoom": 1.14
+      },
+      "item": "m-rack",
+      "badge": "样片",
+      "sectionNo": 7
+    },
+    {
+      "id": "sounddeck",
+      "scene": "motion",
+      "template": "mechanism",
+      "style": "portrait",
+      "seconds": 3,
+      "layout": "full",
+      "series": "动画手册",
+      "title": "磁带如何经过读头？",
+      "section": "结构示意",
+      "note": "演示数据与示意动作  /  可替换为实测资料",
+      "data": {
+        "subject": "双盘录音机",
+        "action": "磁带经过读头",
+        "detail": "电平随时间变化",
+        "zoom": 1.14
+      },
+      "item": "m-sounddeck",
+      "badge": "样片",
+      "sectionNo": 8
+    },
+    {
+      "id": "diaphragm",
+      "scene": "motion",
+      "template": "mechanism",
+      "style": "modern",
+      "seconds": 3,
+      "layout": "full",
+      "series": "动画手册",
+      "title": "镜头怎么控制进光量？",
+      "section": "结构示意",
+      "note": "演示数据与示意动作  /  可替换为实测资料",
+      "data": {
+        "subject": "八叶光圈",
+        "action": "叶片同步绕轴转动",
+        "detail": "中央孔径随之改变",
+        "zoom": 1.14
+      },
+      "item": "m-diaphragm",
+      "badge": "样片",
+      "sectionNo": 9
+    },
+    {
+      "id": "telegraph",
+      "scene": "motion",
+      "template": "mechanism",
+      "style": "classic",
+      "seconds": 3,
+      "layout": "full",
+      "series": "动画手册",
+      "title": "按下电键，电路怎样接通？",
+      "section": "结构示意",
+      "note": "演示数据与示意动作  /  可替换为实测资料",
+      "data": {
+        "subject": "胡桃木电键",
+        "action": "电键压下接通触点",
+        "detail": "松开后触点分离",
+        "zoom": 1.14
+      },
+      "item": "m-telegraph",
+      "badge": "样片",
+      "sectionNo": 10
+    },
+    {
+      "id": "sealpress",
+      "scene": "motion",
+      "template": "mechanism",
+      "style": "archive",
+      "seconds": 3,
+      "layout": "full",
+      "series": "动画手册",
+      "title": "检查通过后留下什么？",
+      "section": "结构示意",
+      "note": "演示数据与示意动作  /  可替换为实测资料",
+      "data": {
+        "subject": "校验印章",
+        "action": "印面压到纸上",
+        "detail": "抬起后留下印记",
+        "zoom": 1.14
+      },
+      "item": "m-sealpress",
+      "badge": "样片",
+      "sectionNo": 11
+    }
+  ]
+}

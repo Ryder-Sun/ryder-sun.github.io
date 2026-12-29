@@ -1,0 +1,613 @@
+{
+  "version": 2,
+  "timeline": {
+    "width": 1620,
+    "height": 1080,
+    "fps": "50"
+  },
+  "opening": "none",
+  "shots": [
+    {
+      "id": "M10",
+      "scene": "motion",
+      "template": "opening",
+      "style": "archive",
+      "seconds": 6.6,
+      "layout": "full",
+      "series": "AI 年度观察",
+      "title": "产品、研究与使用",
+      "section": "资料快剪",
+      "note": "示例素材  /  演示排版与镜头运动",
+      "data": {
+        "left": "公开资讯",
+        "right": "研究记录",
+        "first": 12480,
+        "second": 3950
+      }
+    },
+    {
+      "id": "M11",
+      "scene": "motion",
+      "template": "evidence",
+      "style": "archive",
+      "seconds": 10.8,
+      "layout": "speaker",
+      "series": "AI 年度观察",
+      "title": "把三种证据放在一起看",
+      "section": "研究范围",
+      "note": "示例素材  /  演示排版与镜头运动",
+      "data": {
+        "summary": "产品发布与实际使用，差距有多大？",
+        "rows": [
+          [
+            "公开资讯",
+            "12,480",
+            "产品公告与原帖"
+          ],
+          [
+            "研究论文",
+            "3,950",
+            "会议与期刊"
+          ],
+          [
+            "平台使用",
+            "1,260",
+            "用量与支出"
+          ]
+        ]
+      },
+      "sectionNo": 0
+    },
+    {
+      "id": "M05",
+      "scene": "motion",
+      "template": "chapter",
+      "style": "archive",
+      "seconds": 4.64,
+      "layout": "full",
+      "series": "AI 年度观察",
+      "title": "一个想法",
+      "section": "工作方式",
+      "note": "RYDER   /   FIELD NOTES",
+      "data": {
+        "index": 1,
+        "total": 6,
+        "secondLine": "如何变成作品？",
+        "period": "JAN — DEC"
+      }
+    },
+    {
+      "id": "M12",
+      "scene": "motion",
+      "template": "cover",
+      "style": "classic",
+      "seconds": 4.4,
+      "layout": "full",
+      "series": "AI 年度观察",
+      "title": "2026 年",
+      "section": "专题观察",
+      "note": "示例素材  /  演示排版与镜头运动",
+      "data": {
+        "secondLine": "AI 行业全景",
+        "strap": "年度盘点",
+        "tags": "产品  研究  成本"
+      }
+    },
+    {
+      "id": "M13",
+      "scene": "motion",
+      "template": "presenter",
+      "style": "archive",
+      "seconds": 6.7,
+      "layout": "speaker",
+      "series": "AI 年度观察",
+      "title": "这些变化发生在哪一年？",
+      "section": "范围与线索",
+      "note": "示例素材  /  演示排版与镜头运动",
+      "data": {
+        "past": "此前",
+        "today": "今年",
+        "nextYear": "下一步",
+        "question": "值得回看的变化"
+      }
+    },
+    {
+      "id": "M14",
+      "scene": "motion",
+      "template": "handoff",
+      "style": "archive",
+      "seconds": 6.1,
+      "layout": "speaker",
+      "series": "AI 年度观察",
+      "title": "先看原始资料",
+      "section": "资料对照",
+      "note": "示例素材  /  演示排版与镜头运动",
+      "data": {
+        "secondLine": "再看实际变化",
+        "left": "原始记录",
+        "right": "变化走势"
+      }
+    },
+    {
+      "id": "M15",
+      "scene": "motion",
+      "template": "magnify",
+      "style": "archive",
+      "seconds": 6.5,
+      "layout": "speaker",
+      "series": "AI 年度观察",
+      "title": "读清图里的关键细节",
+      "section": "细节核对",
+      "note": "示例素材  /  演示排版与镜头运动",
+      "data": {
+        "label": "重点区间",
+        "x": 67,
+        "y": 48,
+        "zoom": 2.4
+      }
+    },
+    {
+      "id": "M01",
+      "scene": "motion",
+      "template": "trend",
+      "style": "archive",
+      "seconds": 8,
+      "layout": "speaker",
+      "series": "AI 年度观察",
+      "title": "使用量与支出走向相同吗？",
+      "section": "同口径比较",
+      "note": "示例数据  /  仅作演示",
+      "data": {
+        "left": "使用量份额",
+        "right": "支出份额",
+        "unit": "%",
+        "rows": [
+          [
+            "一月",
+            39,
+            17
+          ],
+          [
+            "二月",
+            44,
+            19
+          ],
+          [
+            "三月",
+            43,
+            17
+          ],
+          [
+            "四月",
+            55,
+            24
+          ],
+          [
+            "五月",
+            58,
+            30
+          ],
+          [
+            "六月",
+            56,
+            38
+          ],
+          [
+            "七月",
+            61,
+            46
+          ],
+          [
+            "八月",
+            63,
+            52
+          ]
+        ]
+      },
+      "sectionNo": 3,
+      "months": [
+        1,
+        8
+      ]
+    },
+    {
+      "id": "M02",
+      "scene": "motion",
+      "template": "rank",
+      "style": "archive",
+      "seconds": 7,
+      "layout": "speaker",
+      "series": "AI 年度观察",
+      "title": "谁在下半年进入前三？",
+      "section": "排名变化",
+      "note": "示例数据  /  仅作演示",
+      "data": {
+        "left": "上半年",
+        "right": "下半年",
+        "unit": "万次",
+        "rows": [
+          [
+            "检索",
+            98,
+            104
+          ],
+          [
+            "写作",
+            87,
+            72
+          ],
+          [
+            "开发",
+            64,
+            133
+          ],
+          [
+            "视觉",
+            46,
+            95
+          ],
+          [
+            "翻译",
+            42,
+            49
+          ]
+        ]
+      },
+      "sectionNo": 3
+    },
+    {
+      "id": "M03",
+      "scene": "motion",
+      "template": "share",
+      "style": "archive",
+      "seconds": 6,
+      "layout": "speaker",
+      "series": "AI 年度观察",
+      "title": "同一批任务，占用了多少资源？",
+      "section": "结构差异",
+      "note": "示例数据  /  仅作演示",
+      "data": {
+        "label": "自动任务",
+        "left": "请求次数",
+        "right": "处理字数",
+        "first": 23.5,
+        "second": 76
+      },
+      "sectionNo": 2
+    },
+    {
+      "id": "M04",
+      "scene": "motion",
+      "template": "cost",
+      "style": "archive",
+      "seconds": 8,
+      "layout": "speaker",
+      "series": "AI 年度观察",
+      "title": "单价降了，支出为什么还在涨？",
+      "section": "成本变化",
+      "note": "示例数据  /  仅作演示",
+      "data": {
+        "price": "每千次单价",
+        "quantity": "用量（千次）",
+        "unit": "元",
+        "rows": [
+          [
+            "一月",
+            12,
+            100
+          ],
+          [
+            "二月",
+            10,
+            125
+          ],
+          [
+            "三月",
+            8,
+            121
+          ],
+          [
+            "四月",
+            8,
+            222
+          ],
+          [
+            "五月",
+            6,
+            318
+          ],
+          [
+            "六月",
+            5,
+            410
+          ]
+        ]
+      },
+      "sectionNo": 2
+    },
+    {
+      "id": "M07",
+      "scene": "motion",
+      "template": "review",
+      "style": "archive",
+      "seconds": 15.2,
+      "layout": "speaker",
+      "series": "AI 年度观察",
+      "title": "AI 改完了，谁来检查？",
+      "section": "交付与复查",
+      "note": "示例数据  /  仅作演示",
+      "data": {
+        "label": "标题出现位置",
+        "target": 63,
+        "rows": [
+          [
+            "出现太早",
+            25
+          ],
+          [
+            "还要再晚一点",
+            48
+          ],
+          [
+            "这次稍微过了",
+            79
+          ],
+          [
+            "位置正确",
+            63
+          ]
+        ]
+      },
+      "sectionNo": 1
+    },
+    {
+      "id": "M08",
+      "scene": "motion",
+      "template": "gate",
+      "style": "archive",
+      "seconds": 9.5,
+      "layout": "speaker",
+      "series": "AI 年度观察",
+      "title": "修复完成，可以直接发布吗？",
+      "section": "权限边界",
+      "note": "示例数据  /  仅作演示",
+      "data": {
+        "start": "服务报错",
+        "fix": "修复完成",
+        "check": "预览复查",
+        "approve": "负责人确认",
+        "release": "分批发布",
+        "bypass": "跳过确认",
+        "impact": "用户访问异常"
+      },
+      "sectionNo": 1
+    },
+    {
+      "id": "M09",
+      "scene": "motion",
+      "template": "verify",
+      "style": "archive",
+      "seconds": 9.2,
+      "layout": "speaker",
+      "series": "AI 年度观察",
+      "title": "连续点击，结果会重复吗？",
+      "section": "自动验收",
+      "note": "示例数据  /  仅作演示",
+      "data": {
+        "button": "提交订单",
+        "label": "订单",
+        "clicks": 2,
+        "before": 2,
+        "after": 1,
+        "expected": 1
+      },
+      "sectionNo": 6
+    },
+    {
+      "id": "M06",
+      "scene": "stinger",
+      "template": "wipe",
+      "style": "archive",
+      "seconds": 1.12,
+      "data": {
+        "direction": "left"
+      }
+    },
+    {
+      "id": "M16",
+      "scene": "motion",
+      "template": "excerpt",
+      "style": "classic",
+      "seconds": 7.4,
+      "layout": "speaker",
+      "series": "Ryder 观察",
+      "title": "原文把范围限定在哪里？",
+      "section": "原始资料",
+      "note": "示意  /  请换成本期素材与出处",
+      "data": {
+        "author": "研究笔记",
+        "context": "方法说明 · 示例",
+        "line1": "只统计通过验收的任务",
+        "line2": "失败尝试另计",
+        "focus": "通过验收",
+        "qualification": "看清样本范围，再解释结果"
+      }
+    },
+    {
+      "id": "M17",
+      "scene": "motion",
+      "template": "milestones",
+      "style": "archive",
+      "seconds": 8.8,
+      "layout": "speaker",
+      "series": "Ryder 观察",
+      "title": "试点到正式交付，变了什么？",
+      "section": "时间线",
+      "note": "示意  /  请换成本期素材与出处",
+      "data": {
+        "rows": [
+          [
+            "首次演示",
+            "生成初稿",
+            "展示一次成功结果"
+          ],
+          [
+            "小范围试用",
+            "人工复核",
+            "记录每次返工的原因"
+          ],
+          [
+            "正式交付",
+            "重复验证",
+            "同一任务再次运行"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "M18",
+      "scene": "motion",
+      "template": "reveal",
+      "style": "modern",
+      "seconds": 5.8,
+      "layout": "speaker",
+      "series": "Ryder 观察",
+      "title": "改动究竟发生在哪一处？",
+      "section": "画面对比",
+      "note": "示意  /  请换成本期素材与出处",
+      "data": {
+        "left": "原始画面",
+        "right": "调整之后",
+        "split": 46,
+        "caption": "固定构图，只改变光线"
+      }
+    },
+    {
+      "id": "M19",
+      "scene": "motion",
+      "template": "distribution",
+      "style": "modern",
+      "seconds": 7.2,
+      "layout": "speaker",
+      "series": "Ryder 观察",
+      "title": "平均值藏住了什么？",
+      "section": "统计对比",
+      "note": "示意  /  请换成本期素材与出处",
+      "data": {
+        "unit": "秒",
+        "rows": [
+          [
+            "01",
+            3.1
+          ],
+          [
+            "02",
+            3.7
+          ],
+          [
+            "03",
+            4.1
+          ],
+          [
+            "04",
+            3.1
+          ],
+          [
+            "05",
+            3.4
+          ],
+          [
+            "06",
+            2.5
+          ],
+          [
+            "07",
+            3.9
+          ],
+          [
+            "08",
+            3.6
+          ],
+          [
+            "09",
+            3.4
+          ],
+          [
+            "10",
+            3.8
+          ],
+          [
+            "11",
+            4.5
+          ],
+          [
+            "12",
+            7.2
+          ],
+          [
+            "13",
+            3.2
+          ],
+          [
+            "14",
+            4.1
+          ],
+          [
+            "15",
+            10.9
+          ]
+        ]
+      }
+    },
+    {
+      "id": "M20",
+      "scene": "motion",
+      "template": "dispatch",
+      "style": "tech",
+      "seconds": 7.2,
+      "layout": "speaker",
+      "series": "Ryder 观察",
+      "title": "这次任务要等谁完成？",
+      "section": "协作流程",
+      "note": "示意  /  请换成本期素材与出处",
+      "data": {
+        "start": "研究任务",
+        "finish": "交叉复核",
+        "unit": "秒",
+        "rows": [
+          [
+            "产品发布",
+            4
+          ],
+          [
+            "论文复现",
+            12
+          ],
+          [
+            "使用统计",
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "id": "M21",
+      "scene": "motion",
+      "template": "mechanism",
+      "style": "archive",
+      "seconds": 6,
+      "layout": "speaker",
+      "series": "Ryder 观察",
+      "title": "机械夹爪怎样拿起工件？",
+      "section": "结构示意",
+      "note": "示意  /  请换成本期素材与出处",
+      "data": {
+        "subject": "平行夹爪",
+        "action": "指面接触工件后再抬升",
+        "detail": "放回台面后松开",
+        "zoom": 1.18
+      },
+      "item": "m-gripper"
+    }
+  ]
+}

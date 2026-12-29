@@ -1,0 +1,6861 @@
+{
+  "version": 2,
+  "revision": "2.4",
+  "items": {
+    "sealed": {
+      "label": "火漆信封",
+      "tags": [
+        "信件",
+        "悬念",
+        "待揭晓",
+        "未读"
+      ],
+      "category": "prop",
+      "uses": [
+        "quote",
+        "chapter",
+        "risk"
+      ],
+      "gesture": "lift",
+      "file": "items/sealed.png",
+      "size": [
+        593,
+        425
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "人物与引语",
+        "片头与章节",
+        "风险与授权",
+        "信件",
+        "悬念",
+        "待揭晓",
+        "未读"
+      ],
+      "thumb": "thumbnails/sealed.png"
+    },
+    "letter": {
+      "label": "展开信笺",
+      "safe": [
+        0.155,
+        0.215,
+        0.69,
+        0.34
+      ],
+      "tags": [
+        "引语",
+        "来信",
+        "原话",
+        "反馈",
+        "信封",
+        "信纸",
+        "留言"
+      ],
+      "category": "card",
+      "uses": [
+        "quote",
+        "evidence"
+      ],
+      "gesture": "lift",
+      "file": "items/letter.png",
+      "size": [
+        600,
+        602
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "人物与引语",
+        "原帖与论文",
+        "引语",
+        "来信",
+        "原话",
+        "反馈",
+        "信封",
+        "信纸",
+        "留言"
+      ],
+      "thumb": "thumbnails/letter.png"
+    },
+    "calling": {
+      "label": "双线名片",
+      "safe": [
+        0.125,
+        0.18,
+        0.75,
+        0.56
+      ],
+      "tags": [
+        "人物",
+        "名片",
+        "定义",
+        "解释",
+        "介绍",
+        "嘉宾"
+      ],
+      "category": "card",
+      "uses": [
+        "quote",
+        "chapter"
+      ],
+      "gesture": "lift",
+      "file": "items/calling.png",
+      "size": [
+        609,
+        415
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "人物与引语",
+        "片头与章节",
+        "人物",
+        "名片",
+        "定义",
+        "解释",
+        "介绍",
+        "嘉宾"
+      ],
+      "thumb": "thumbnails/calling.png"
+    },
+    "papers": {
+      "label": "书签手稿",
+      "safe": [
+        0.15,
+        0.13,
+        0.73,
+        0.57
+      ],
+      "tags": [
+        "手稿",
+        "原始资料",
+        "摘要",
+        "笔记",
+        "论文",
+        "文献"
+      ],
+      "category": "card",
+      "uses": [
+        "evidence",
+        "verdict"
+      ],
+      "gesture": "lift",
+      "file": "items/papers.png",
+      "size": [
+        619,
+        530
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "原帖与论文",
+        "判断与结尾",
+        "手稿",
+        "原始资料",
+        "摘要",
+        "笔记",
+        "论文",
+        "文献"
+      ],
+      "thumb": "thumbnails/papers.png"
+    },
+    "balance": {
+      "label": "天平",
+      "tags": [
+        "权衡",
+        "成本",
+        "对照",
+        "比较",
+        "选择",
+        "利弊"
+      ],
+      "category": "prop",
+      "uses": [
+        "compare",
+        "verdict"
+      ],
+      "gesture": "lift",
+      "file": "items/balance.png",
+      "size": [
+        559,
+        601
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "数据与成本",
+        "判断与结尾",
+        "权衡",
+        "成本",
+        "对照",
+        "比较",
+        "选择",
+        "利弊"
+      ],
+      "thumb": "thumbnails/balance.png"
+    },
+    "weight": {
+      "label": "砝码",
+      "tags": [
+        "预算",
+        "分量",
+        "代价",
+        "权衡",
+        "成本",
+        "重要性"
+      ],
+      "category": "prop",
+      "uses": [
+        "compare",
+        "verdict"
+      ],
+      "gesture": "lift",
+      "file": "items/weight.png",
+      "size": [
+        406,
+        551
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "数据与成本",
+        "判断与结尾",
+        "预算",
+        "分量",
+        "代价",
+        "权衡",
+        "成本",
+        "重要性"
+      ],
+      "thumb": "thumbnails/weight.png"
+    },
+    "lens": {
+      "label": "放大镜",
+      "tags": [
+        "核验",
+        "细节",
+        "检查",
+        "放大",
+        "查证",
+        "审查"
+      ],
+      "category": "prop",
+      "uses": [
+        "evidence",
+        "demo"
+      ],
+      "gesture": "lift",
+      "file": "items/lens.png",
+      "size": [
+        552,
+        578
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "原帖与论文",
+        "产品与录屏",
+        "核验",
+        "细节",
+        "检查",
+        "放大",
+        "查证",
+        "审查"
+      ],
+      "thumb": "thumbnails/lens.png"
+    },
+    "press": {
+      "label": "压印器",
+      "tags": [
+        "验证",
+        "审核",
+        "盖章",
+        "结论",
+        "确认",
+        "验收"
+      ],
+      "category": "prop",
+      "uses": [
+        "risk",
+        "verdict"
+      ],
+      "gesture": "lift",
+      "file": "items/press.png",
+      "size": [
+        435,
+        593
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "风险与授权",
+        "判断与结尾",
+        "验证",
+        "审核",
+        "盖章",
+        "结论",
+        "确认",
+        "验收"
+      ],
+      "thumb": "thumbnails/press.png"
+    },
+    "receipt": {
+      "label": "票据",
+      "safe": [
+        0.105,
+        0.155,
+        0.79,
+        0.71
+      ],
+      "tags": [
+        "账单",
+        "成本",
+        "支出",
+        "预算",
+        "报价",
+        "价格",
+        "费用"
+      ],
+      "category": "card",
+      "uses": [
+        "compare",
+        "evidence"
+      ],
+      "gesture": "lift",
+      "file": "items/receipt.png",
+      "size": [
+        591,
+        585
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "数据与成本",
+        "原帖与论文",
+        "账单",
+        "成本",
+        "支出",
+        "预算",
+        "报价",
+        "价格",
+        "费用"
+      ],
+      "thumb": "thumbnails/receipt.png"
+    },
+    "dossier": {
+      "label": "档案夹",
+      "safe": [
+        0.15,
+        0.16,
+        0.72,
+        0.73
+      ],
+      "tags": [
+        "档案",
+        "记录",
+        "回查",
+        "版本",
+        "资料",
+        "报告"
+      ],
+      "category": "card",
+      "uses": [
+        "chapter",
+        "evidence"
+      ],
+      "gesture": "lift",
+      "file": "items/dossier.png",
+      "size": [
+        521,
+        682
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "片头与章节",
+        "原帖与论文",
+        "档案",
+        "记录",
+        "回查",
+        "版本",
+        "资料",
+        "报告"
+      ],
+      "thumb": "thumbnails/dossier.png"
+    },
+    "book": {
+      "label": "摊开的书",
+      "safe": [
+        0.112,
+        0.18,
+        0.33,
+        0.62
+      ],
+      "tags": [
+        "对照",
+        "历史",
+        "前后",
+        "双页",
+        "对比",
+        "资料"
+      ],
+      "duplex": true,
+      "category": "card",
+      "uses": [
+        "chapter",
+        "compare",
+        "evidence"
+      ],
+      "gesture": "lift",
+      "file": "items/book.png",
+      "size": [
+        620,
+        431
+      ],
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "片头与章节",
+        "数据与成本",
+        "原帖与论文",
+        "对照",
+        "历史",
+        "前后",
+        "双页",
+        "对比",
+        "资料"
+      ],
+      "thumb": "thumbnails/book.png"
+    },
+    "ticket": {
+      "label": "朱边签条",
+      "safe": [
+        0.138,
+        0.22,
+        0.724,
+        0.55
+      ],
+      "tags": [
+        "批注",
+        "结论",
+        "提醒",
+        "标签",
+        "说明",
+        "条件"
+      ],
+      "category": "card",
+      "uses": [
+        "time",
+        "chapter"
+      ],
+      "gesture": "lift",
+      "file": "items/ticket.png",
+      "size": [
+        624,
+        343
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "时间与演进",
+        "片头与章节",
+        "批注",
+        "结论",
+        "提醒",
+        "标签",
+        "说明",
+        "条件"
+      ],
+      "thumb": "thumbnails/ticket.png"
+    },
+    "palmette": {
+      "label": "棕榈纹名笺",
+      "category": "card",
+      "uses": [
+        "quote",
+        "verdict",
+        "chapter"
+      ],
+      "tags": [
+        "浅色",
+        "金线",
+        "题辞",
+        "人名",
+        "原话",
+        "金句"
+      ],
+      "safe": [
+        0.11,
+        0.17,
+        0.78,
+        0.66
+      ],
+      "gesture": "lift",
+      "file": "items/palmette.png",
+      "size": [
+        723,
+        444
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "人物与引语",
+        "判断与结尾",
+        "片头与章节",
+        "浅色",
+        "金线",
+        "题辞",
+        "人名",
+        "原话",
+        "金句"
+      ],
+      "thumb": "thumbnails/palmette.png"
+    },
+    "ribbonleaf": {
+      "label": "红绶手稿",
+      "category": "card",
+      "uses": [
+        "quote",
+        "evidence"
+      ],
+      "tags": [
+        "浅色",
+        "丝带",
+        "摘录",
+        "书签",
+        "作者",
+        "手记"
+      ],
+      "safe": [
+        0.115,
+        0.15,
+        0.75,
+        0.6
+      ],
+      "gesture": "lift",
+      "file": "items/ribbonleaf.png",
+      "size": [
+        721,
+        442
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "人物与引语",
+        "原帖与论文",
+        "浅色",
+        "丝带",
+        "摘录",
+        "书签",
+        "作者",
+        "手记"
+      ],
+      "thumb": "thumbnails/ribbonleaf.png"
+    },
+    "tablet": {
+      "label": "大理石铭板",
+      "category": "card",
+      "uses": [
+        "chapter",
+        "tech",
+        "verdict"
+      ],
+      "tags": [
+        "浅色",
+        "石刻",
+        "章节",
+        "标题",
+        "定义",
+        "结论",
+        "小标题"
+      ],
+      "safe": [
+        0.102,
+        0.225,
+        0.796,
+        0.55
+      ],
+      "gesture": "stamp",
+      "file": "items/tablet.png",
+      "size": [
+        723,
+        437
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "片头与章节",
+        "技术与系统",
+        "判断与结尾",
+        "浅色",
+        "石刻",
+        "章节",
+        "标题",
+        "定义",
+        "结论",
+        "小标题"
+      ],
+      "thumb": "thumbnails/tablet.png"
+    },
+    "lily": {
+      "label": "百合请柬",
+      "category": "card",
+      "uses": [
+        "quote",
+        "chapter",
+        "verdict"
+      ],
+      "tags": [
+        "浅色",
+        "邀请",
+        "引言",
+        "片尾",
+        "致谢"
+      ],
+      "safe": [
+        0.1,
+        0.2,
+        0.8,
+        0.6
+      ],
+      "gesture": "lift",
+      "file": "items/lily.png",
+      "size": [
+        726,
+        447
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "人物与引语",
+        "片头与章节",
+        "判断与结尾",
+        "浅色",
+        "邀请",
+        "引言",
+        "片尾",
+        "致谢"
+      ],
+      "thumb": "thumbnails/lily.png"
+    },
+    "midnight": {
+      "label": "星纹藏书牌",
+      "category": "card",
+      "uses": [
+        "chapter",
+        "tech",
+        "verdict"
+      ],
+      "tags": [
+        "深色",
+        "藏蓝",
+        "片名",
+        "章节",
+        "标题",
+        "展望",
+        "夜空",
+        "深色字卡",
+        "黑底",
+        "年终盘点",
+        "趋势"
+      ],
+      "safe": [
+        0.13,
+        0.22,
+        0.74,
+        0.56
+      ],
+      "dark": true,
+      "gesture": "focus",
+      "file": "items/midnight.png",
+      "size": [
+        745,
+        387
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "片头与章节",
+        "技术与系统",
+        "判断与结尾",
+        "深色",
+        "藏蓝",
+        "片名",
+        "章节",
+        "标题",
+        "展望",
+        "夜空",
+        "深色字卡",
+        "黑底",
+        "年终盘点",
+        "趋势"
+      ],
+      "thumb": "thumbnails/midnight.png"
+    },
+    "oxblood": {
+      "label": "绯红皮革牌",
+      "category": "card",
+      "uses": [
+        "risk",
+        "verdict",
+        "chapter"
+      ],
+      "tags": [
+        "深色",
+        "酒红",
+        "警告",
+        "争议",
+        "反例",
+        "质疑",
+        "权限",
+        "风险",
+        "异常"
+      ],
+      "safe": [
+        0.14,
+        0.185,
+        0.72,
+        0.63
+      ],
+      "dark": true,
+      "gesture": "stamp",
+      "file": "items/oxblood.png",
+      "size": [
+        745,
+        380
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "风险与授权",
+        "判断与结尾",
+        "片头与章节",
+        "深色",
+        "酒红",
+        "警告",
+        "争议",
+        "反例",
+        "质疑",
+        "权限",
+        "风险",
+        "异常"
+      ],
+      "thumb": "thumbnails/oxblood.png"
+    },
+    "emerald": {
+      "label": "绿釉题签",
+      "category": "card",
+      "uses": [
+        "compare",
+        "verdict"
+      ],
+      "tags": [
+        "深色",
+        "绿色",
+        "数据",
+        "关键数字",
+        "验收",
+        "结论",
+        "图表",
+        "结果"
+      ],
+      "safe": [
+        0.16,
+        0.175,
+        0.68,
+        0.65
+      ],
+      "dark": true,
+      "gesture": "focus",
+      "file": "items/emerald.png",
+      "size": [
+        765,
+        349
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "数据与成本",
+        "判断与结尾",
+        "深色",
+        "绿色",
+        "数据",
+        "关键数字",
+        "验收",
+        "结论",
+        "图表",
+        "结果"
+      ],
+      "thumb": "thumbnails/emerald.png"
+    },
+    "slate": {
+      "label": "黑石铭牌",
+      "category": "card",
+      "uses": [
+        "chapter",
+        "risk",
+        "verdict"
+      ],
+      "tags": [
+        "深色",
+        "黑色",
+        "标题",
+        "规则",
+        "边界",
+        "总结"
+      ],
+      "safe": [
+        0.096,
+        0.16,
+        0.808,
+        0.62
+      ],
+      "dark": true,
+      "gesture": "stamp",
+      "file": "items/slate.png",
+      "size": [
+        749,
+        382
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "片头与章节",
+        "风险与授权",
+        "判断与结尾",
+        "深色",
+        "黑色",
+        "标题",
+        "规则",
+        "边界",
+        "总结"
+      ],
+      "thumb": "thumbnails/slate.png"
+    },
+    "scroll": {
+      "label": "羊皮卷轴",
+      "category": "card",
+      "uses": [
+        "time",
+        "quote",
+        "evidence"
+      ],
+      "tags": [
+        "浅色",
+        "历史",
+        "条文",
+        "引语",
+        "预言",
+        "长条",
+        "历史回顾"
+      ],
+      "safe": [
+        0.139,
+        0.24,
+        0.722,
+        0.52
+      ],
+      "gesture": "unfold",
+      "file": "items/scroll.png",
+      "size": [
+        723,
+        314
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "时间与演进",
+        "人物与引语",
+        "原帖与论文",
+        "浅色",
+        "历史",
+        "条文",
+        "引语",
+        "预言",
+        "长条",
+        "历史回顾"
+      ],
+      "thumb": "thumbnails/scroll.png"
+    },
+    "banner": {
+      "label": "猩红绸带",
+      "category": "card",
+      "uses": [
+        "chapter",
+        "risk",
+        "verdict"
+      ],
+      "tags": [
+        "深色",
+        "横幅",
+        "角标",
+        "警示",
+        "强调",
+        "短标题"
+      ],
+      "safe": [
+        0.22,
+        0.205,
+        0.56,
+        0.59
+      ],
+      "dark": true,
+      "gesture": "unfold",
+      "file": "items/banner.png",
+      "size": [
+        749,
+        232
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "片头与章节",
+        "风险与授权",
+        "判断与结尾",
+        "深色",
+        "横幅",
+        "角标",
+        "警示",
+        "强调",
+        "短标题"
+      ],
+      "thumb": "thumbnails/banner.png"
+    },
+    "nameplate": {
+      "label": "书柜铜签",
+      "category": "card",
+      "uses": [
+        "quote",
+        "demo",
+        "tech"
+      ],
+      "tags": [
+        "深色",
+        "人名条",
+        "人物",
+        "简介",
+        "产品名",
+        "标签"
+      ],
+      "safe": [
+        0.105,
+        0.195,
+        0.79,
+        0.61
+      ],
+      "dark": true,
+      "gesture": "unfold",
+      "file": "items/nameplate.png",
+      "size": [
+        732,
+        238
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "人物与引语",
+        "产品与录屏",
+        "技术与系统",
+        "深色",
+        "人名条",
+        "人物",
+        "简介",
+        "产品名",
+        "标签"
+      ],
+      "thumb": "thumbnails/nameplate.png"
+    },
+    "stub": {
+      "label": "剧院票根",
+      "category": "card",
+      "uses": [
+        "time",
+        "compare",
+        "chapter"
+      ],
+      "tags": [
+        "浅色",
+        "票券",
+        "价格",
+        "首发",
+        "日期",
+        "时间轴",
+        "数字"
+      ],
+      "safe": [
+        0.167,
+        0.205,
+        0.755,
+        0.59
+      ],
+      "gesture": "unfold",
+      "file": "items/stub.png",
+      "size": [
+        746,
+        235
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "时间与演进",
+        "数据与成本",
+        "片头与章节",
+        "浅色",
+        "票券",
+        "价格",
+        "首发",
+        "日期",
+        "时间轴",
+        "数字"
+      ],
+      "thumb": "thumbnails/stub.png"
+    },
+    "gilt": {
+      "label": "雕花画框",
+      "category": "frame",
+      "uses": [
+        "chapter",
+        "quote",
+        "demo"
+      ],
+      "tags": [
+        "横版",
+        "作品",
+        "视频",
+        "样片",
+        "图片",
+        "宽屏"
+      ],
+      "aperture": [
+        77,
+        95,
+        551,
+        301
+      ],
+      "shape": "rect",
+      "containScale": 0.98,
+      "gesture": "wipe",
+      "file": "items/gilt.png",
+      "size": [
+        706,
+        474
+      ],
+      "safe": null,
+      "duplex": false,
+      "mask": "masks/gilt.png",
+      "keywords": [
+        "动画容器",
+        "边框 画框 遮罩",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "片头与章节",
+        "人物与引语",
+        "产品与录屏",
+        "横版",
+        "作品",
+        "视频",
+        "样片",
+        "图片",
+        "宽屏"
+      ],
+      "thumb": "thumbnails/gilt.png"
+    },
+    "ebony": {
+      "label": "乌木珠边框",
+      "category": "frame",
+      "uses": [
+        "demo",
+        "evidence",
+        "tech"
+      ],
+      "tags": [
+        "横版",
+        "官方网页",
+        "网站",
+        "演示",
+        "截图",
+        "软件",
+        "UI",
+        "宽屏",
+        "窗口",
+        "产品演示"
+      ],
+      "aperture": [
+        65,
+        61,
+        570,
+        307
+      ],
+      "shape": "rect",
+      "containScale": 0.98,
+      "gesture": "wipe",
+      "file": "items/ebony.png",
+      "size": [
+        702,
+        429
+      ],
+      "safe": null,
+      "duplex": false,
+      "mask": "masks/ebony.png",
+      "keywords": [
+        "动画容器",
+        "边框 画框 遮罩",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "产品与录屏",
+        "原帖与论文",
+        "技术与系统",
+        "横版",
+        "官方网页",
+        "网站",
+        "演示",
+        "截图",
+        "软件",
+        "UI",
+        "宽屏",
+        "窗口",
+        "产品演示"
+      ],
+      "thumb": "thumbnails/ebony.png"
+    },
+    "portico": {
+      "label": "石柱展廊",
+      "category": "frame",
+      "uses": [
+        "chapter",
+        "compare",
+        "evidence"
+      ],
+      "tags": [
+        "横版",
+        "论文",
+        "图表",
+        "数据",
+        "报告",
+        "演讲",
+        "投影"
+      ],
+      "aperture": [
+        91,
+        117,
+        538,
+        306
+      ],
+      "shape": "rect",
+      "containScale": 0.93,
+      "gesture": "wipe",
+      "file": "items/portico.png",
+      "size": [
+        721,
+        484
+      ],
+      "safe": null,
+      "duplex": false,
+      "mask": "masks/portico.png",
+      "keywords": [
+        "动画容器",
+        "边框 画框 遮罩",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "片头与章节",
+        "数据与成本",
+        "原帖与论文",
+        "横版",
+        "论文",
+        "图表",
+        "数据",
+        "报告",
+        "演讲",
+        "投影"
+      ],
+      "thumb": "thumbnails/portico.png"
+    },
+    "lantern": {
+      "label": "幻灯片夹",
+      "category": "frame",
+      "uses": [
+        "demo",
+        "time",
+        "evidence"
+      ],
+      "tags": [
+        "横版",
+        "视频",
+        "访谈",
+        "回放",
+        "网页",
+        "电影",
+        "宽屏"
+      ],
+      "aperture": [
+        91,
+        65,
+        539,
+        298
+      ],
+      "shape": "rect",
+      "containScale": 0.98,
+      "gesture": "wipe",
+      "file": "items/lantern.png",
+      "size": [
+        721,
+        433
+      ],
+      "safe": null,
+      "duplex": false,
+      "mask": "masks/lantern.png",
+      "keywords": [
+        "动画容器",
+        "边框 画框 遮罩",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "产品与录屏",
+        "时间与演进",
+        "原帖与论文",
+        "横版",
+        "视频",
+        "访谈",
+        "回放",
+        "网页",
+        "电影",
+        "宽屏"
+      ],
+      "thumb": "thumbnails/lantern.png"
+    },
+    "oval": {
+      "label": "缎带肖像框",
+      "category": "frame",
+      "uses": [
+        "quote",
+        "time"
+      ],
+      "tags": [
+        "椭圆",
+        "人像",
+        "头像",
+        "人物",
+        "采访",
+        "作者"
+      ],
+      "aperture": [
+        58,
+        95,
+        329,
+        431
+      ],
+      "shape": "ellipse",
+      "containScale": 0.682,
+      "gesture": "iris",
+      "file": "items/oval.png",
+      "size": [
+        446,
+        593
+      ],
+      "safe": null,
+      "duplex": false,
+      "mask": "masks/oval.png",
+      "keywords": [
+        "动画容器",
+        "边框 画框 遮罩",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "人物与引语",
+        "时间与演进",
+        "椭圆",
+        "人像",
+        "头像",
+        "人物",
+        "采访",
+        "作者"
+      ],
+      "thumb": "thumbnails/oval.png"
+    },
+    "dial": {
+      "label": "黄铜观察镜",
+      "category": "frame",
+      "uses": [
+        "demo",
+        "tech",
+        "compare"
+      ],
+      "tags": [
+        "圆形",
+        "细节",
+        "放大镜",
+        "局部",
+        "放大",
+        "对照",
+        "标注"
+      ],
+      "aperture": [
+        69,
+        69,
+        400,
+        408
+      ],
+      "shape": "ellipse",
+      "containScale": 0.682,
+      "gesture": "iris",
+      "file": "items/dial.png",
+      "size": [
+        539,
+        545
+      ],
+      "safe": null,
+      "duplex": false,
+      "mask": "masks/dial.png",
+      "keywords": [
+        "动画容器",
+        "边框 画框 遮罩",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "产品与录屏",
+        "技术与系统",
+        "数据与成本",
+        "圆形",
+        "细节",
+        "放大镜",
+        "局部",
+        "放大",
+        "对照",
+        "标注"
+      ],
+      "thumb": "thumbnails/dial.png"
+    },
+    "arch": {
+      "label": "拱廊窗",
+      "category": "frame",
+      "uses": [
+        "chapter",
+        "quote",
+        "time"
+      ],
+      "tags": [
+        "竖版",
+        "立像",
+        "建筑",
+        "纵向",
+        "拱门",
+        "人像"
+      ],
+      "aperture": [
+        87,
+        86,
+        314,
+        480
+      ],
+      "shape": "arch",
+      "containScale": 0.75,
+      "gesture": "arch",
+      "file": "items/arch.png",
+      "size": [
+        490,
+        630
+      ],
+      "safe": null,
+      "duplex": false,
+      "mask": "masks/arch.png",
+      "keywords": [
+        "动画容器",
+        "边框 画框 遮罩",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "片头与章节",
+        "人物与引语",
+        "时间与演进",
+        "竖版",
+        "立像",
+        "建筑",
+        "纵向",
+        "拱门",
+        "人像"
+      ],
+      "thumb": "thumbnails/arch.png"
+    },
+    "laurel": {
+      "label": "青金竖框",
+      "category": "frame",
+      "uses": [
+        "evidence",
+        "demo",
+        "quote"
+      ],
+      "tags": [
+        "竖版",
+        "原文",
+        "社交媒体",
+        "帖子",
+        "公众号",
+        "手机",
+        "截图",
+        "论文",
+        "PDF",
+        "海报",
+        "小红书",
+        "推特",
+        "X",
+        "博客",
+        "报告"
+      ],
+      "aperture": [
+        69,
+        79,
+        326,
+        449
+      ],
+      "shape": "rect",
+      "containScale": 0.98,
+      "gesture": "wipe",
+      "file": "items/laurel.png",
+      "size": [
+        467,
+        608
+      ],
+      "safe": null,
+      "duplex": false,
+      "mask": "masks/laurel.png",
+      "keywords": [
+        "动画容器",
+        "边框 画框 遮罩",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "原帖与论文",
+        "产品与录屏",
+        "人物与引语",
+        "竖版",
+        "原文",
+        "社交媒体",
+        "帖子",
+        "公众号",
+        "手机",
+        "截图",
+        "论文",
+        "PDF",
+        "海报",
+        "小红书",
+        "推特",
+        "X",
+        "博客",
+        "报告"
+      ],
+      "thumb": "thumbnails/laurel.png"
+    },
+    "key": {
+      "label": "花叶钥匙",
+      "category": "prop",
+      "uses": [
+        "risk",
+        "tech",
+        "verdict"
+      ],
+      "tags": [
+        "许可",
+        "密钥",
+        "解锁",
+        "安全",
+        "私密",
+        "权限"
+      ],
+      "gesture": "swing",
+      "file": "items/key.png",
+      "size": [
+        532,
+        596
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "风险与授权",
+        "技术与系统",
+        "判断与结尾",
+        "许可",
+        "密钥",
+        "解锁",
+        "安全",
+        "私密",
+        "权限"
+      ],
+      "thumb": "thumbnails/key.png"
+    },
+    "padlock": {
+      "label": "黄铜挂锁",
+      "category": "prop",
+      "uses": [
+        "risk",
+        "tech"
+      ],
+      "tags": [
+        "安全",
+        "隐私",
+        "密码",
+        "审批",
+        "权限",
+        "锁定"
+      ],
+      "gesture": "lift",
+      "file": "items/padlock.png",
+      "size": [
+        427,
+        601
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "风险与授权",
+        "技术与系统",
+        "安全",
+        "隐私",
+        "密码",
+        "审批",
+        "权限",
+        "锁定"
+      ],
+      "thumb": "thumbnails/padlock.png"
+    },
+    "sandglass": {
+      "label": "木座沙漏",
+      "category": "prop",
+      "uses": [
+        "time",
+        "compare"
+      ],
+      "tags": [
+        "限时",
+        "等待",
+        "延迟",
+        "期限",
+        "效率"
+      ],
+      "gesture": "lift",
+      "file": "items/sandglass.png",
+      "size": [
+        373,
+        644
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "时间与演进",
+        "数据与成本",
+        "限时",
+        "等待",
+        "延迟",
+        "期限",
+        "效率"
+      ],
+      "thumb": "thumbnails/sandglass.png"
+    },
+    "knight": {
+      "label": "胡桃木棋马",
+      "category": "prop",
+      "uses": [
+        "compare",
+        "verdict",
+        "risk"
+      ],
+      "tags": [
+        "决策",
+        "博弈",
+        "竞争",
+        "策略",
+        "选择"
+      ],
+      "gesture": "swing",
+      "file": "items/knight.png",
+      "size": [
+        364,
+        643
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "数据与成本",
+        "判断与结尾",
+        "风险与授权",
+        "决策",
+        "博弈",
+        "竞争",
+        "策略",
+        "选择"
+      ],
+      "thumb": "thumbnails/knight.png"
+    },
+    "quill": {
+      "label": "鹅毛笔与墨水瓶",
+      "category": "prop",
+      "uses": [
+        "evidence",
+        "quote",
+        "verdict"
+      ],
+      "tags": [
+        "书写",
+        "创作",
+        "笔记",
+        "署名",
+        "观点"
+      ],
+      "gesture": "swing",
+      "file": "items/quill.png",
+      "size": [
+        479,
+        607
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "原帖与论文",
+        "人物与引语",
+        "判断与结尾",
+        "书写",
+        "创作",
+        "笔记",
+        "署名",
+        "观点"
+      ],
+      "thumb": "thumbnails/quill.png"
+    },
+    "watch": {
+      "label": "链式怀表",
+      "category": "prop",
+      "uses": [
+        "time",
+        "compare"
+      ],
+      "tags": [
+        "时钟",
+        "节点",
+        "速度",
+        "计时",
+        "耗时",
+        "延迟",
+        "倒计时"
+      ],
+      "gesture": "swing",
+      "file": "items/watch.png",
+      "size": [
+        377,
+        607
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "时间与演进",
+        "数据与成本",
+        "时钟",
+        "节点",
+        "速度",
+        "计时",
+        "耗时",
+        "延迟",
+        "倒计时"
+      ],
+      "thumb": "thumbnails/watch.png"
+    },
+    "optics": {
+      "label": "双筒望远镜",
+      "category": "prop",
+      "uses": [
+        "time",
+        "verdict"
+      ],
+      "tags": [
+        "预测",
+        "远景",
+        "观察",
+        "展望",
+        "趋势"
+      ],
+      "gesture": "focus",
+      "file": "items/optics.png",
+      "size": [
+        581,
+        536
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "时间与演进",
+        "判断与结尾",
+        "预测",
+        "远景",
+        "观察",
+        "展望",
+        "趋势"
+      ],
+      "thumb": "thumbnails/optics.png"
+    },
+    "wax": {
+      "label": "月桂火漆章",
+      "category": "prop",
+      "uses": [
+        "verdict",
+        "evidence",
+        "risk"
+      ],
+      "tags": [
+        "验证",
+        "验收",
+        "确认",
+        "盖章",
+        "认证",
+        "审批"
+      ],
+      "gesture": "stamp",
+      "file": "items/wax.png",
+      "size": [
+        560,
+        571
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "判断与结尾",
+        "原帖与论文",
+        "风险与授权",
+        "验证",
+        "验收",
+        "确认",
+        "盖章",
+        "认证",
+        "审批"
+      ],
+      "thumb": "thumbnails/wax.png"
+    },
+    "orrery": {
+      "label": "星空浑天仪",
+      "category": "prop",
+      "uses": [
+        "chapter",
+        "tech",
+        "time"
+      ],
+      "tags": [
+        "全景",
+        "宇宙",
+        "星球",
+        "轨道",
+        "系统",
+        "范围",
+        "周期"
+      ],
+      "gesture": "focus",
+      "file": "items/orrery.png",
+      "size": [
+        452,
+        615
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "片头与章节",
+        "技术与系统",
+        "时间与演进",
+        "全景",
+        "宇宙",
+        "星球",
+        "轨道",
+        "系统",
+        "范围",
+        "周期"
+      ],
+      "thumb": "thumbnails/orrery.png"
+    },
+    "bust": {
+      "label": "哲人胸像",
+      "category": "prop",
+      "uses": [
+        "chapter",
+        "quote",
+        "verdict"
+      ],
+      "tags": [
+        "雕塑",
+        "石像",
+        "古典",
+        "人物",
+        "思考",
+        "判断"
+      ],
+      "gesture": "focus",
+      "file": "items/bust.png",
+      "size": [
+        543,
+        611
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "片头与章节",
+        "人物与引语",
+        "判断与结尾",
+        "雕塑",
+        "石像",
+        "古典",
+        "人物",
+        "思考",
+        "判断"
+      ],
+      "thumb": "thumbnails/bust.png"
+    },
+    "ionic": {
+      "label": "爱奥尼柱",
+      "category": "prop",
+      "uses": [
+        "tech",
+        "chapter"
+      ],
+      "tags": [
+        "支柱",
+        "基础设施",
+        "底座",
+        "架构",
+        "稳定"
+      ],
+      "gesture": "lift",
+      "file": "items/ionic.png",
+      "size": [
+        327,
+        611
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "技术与系统",
+        "片头与章节",
+        "支柱",
+        "基础设施",
+        "底座",
+        "架构",
+        "稳定"
+      ],
+      "thumb": "thumbnails/ionic.png"
+    },
+    "cog": {
+      "label": "黄铜齿轮",
+      "category": "prop",
+      "uses": [
+        "tech",
+        "demo"
+      ],
+      "tags": [
+        "运转",
+        "机制",
+        "自动化",
+        "流程",
+        "配合"
+      ],
+      "gesture": "lift",
+      "file": "items/cog.png",
+      "size": [
+        575,
+        574
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "技术与系统",
+        "产品与录屏",
+        "运转",
+        "机制",
+        "自动化",
+        "流程",
+        "配合"
+      ],
+      "thumb": "thumbnails/cog.png"
+    },
+    "compass": {
+      "label": "黄铜航海罗盘",
+      "category": "prop",
+      "uses": [
+        "time",
+        "verdict"
+      ],
+      "tags": [
+        "罗盘",
+        "指南针",
+        "方向",
+        "选择",
+        "航行",
+        "趋势"
+      ],
+      "gesture": "swing",
+      "file": "items/compass.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "时间与演进",
+        "判断与结尾",
+        "罗盘",
+        "指南针",
+        "方向",
+        "选择",
+        "航行",
+        "趋势"
+      ],
+      "thumb": "thumbnails/compass.png"
+    },
+    "opt-obsidian": {
+      "style": "tech",
+      "label": "克莱因蓝玻璃",
+      "category": "card",
+      "uses": [
+        "tech",
+        "risk"
+      ],
+      "tags": [
+        "深色",
+        "参数",
+        "状态",
+        "重点",
+        "标题",
+        "黑曜玻璃"
+      ],
+      "safe": [
+        0.105,
+        0.155,
+        0.79,
+        0.68
+      ],
+      "dark": true,
+      "gesture": "lift",
+      "file": "items/opt-obsidian.png",
+      "size": [
+        738,
+        379
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "克莱因蓝光学",
+        "科技 光学实验室 克莱因蓝 IKB 蓝色 技术 晶体 棱镜 玻璃 折射 透镜",
+        "技术与系统",
+        "风险与授权",
+        "深色",
+        "参数",
+        "状态",
+        "重点",
+        "标题",
+        "黑曜玻璃"
+      ],
+      "thumb": "thumbnails/opt-obsidian.png"
+    },
+    "opt-opal": {
+      "style": "tech",
+      "label": "乳光薄片",
+      "category": "card",
+      "uses": [
+        "quote",
+        "demo"
+      ],
+      "tags": [
+        "浅色",
+        "引语",
+        "人名",
+        "观点",
+        "名片"
+      ],
+      "safe": [
+        0.095,
+        0.155,
+        0.81,
+        0.63
+      ],
+      "dark": false,
+      "gesture": "unfold",
+      "file": "items/opt-opal.png",
+      "size": [
+        742,
+        377
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "克莱因蓝光学",
+        "科技 光学实验室 克莱因蓝 IKB 蓝色 技术 晶体 棱镜 玻璃 折射 透镜",
+        "人物与引语",
+        "产品与录屏",
+        "浅色",
+        "引语",
+        "人名",
+        "观点",
+        "名片"
+      ],
+      "thumb": "thumbnails/opt-opal.png"
+    },
+    "opt-spectrum": {
+      "style": "tech",
+      "label": "深蓝折光",
+      "category": "card",
+      "uses": [
+        "chapter",
+        "verdict"
+      ],
+      "tags": [
+        "深色",
+        "章名",
+        "结论",
+        "切角"
+      ],
+      "safe": [
+        0.275,
+        0.138,
+        0.62,
+        0.72
+      ],
+      "dark": true,
+      "gesture": "lift",
+      "file": "items/opt-spectrum.png",
+      "size": [
+        741,
+        390
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "克莱因蓝光学",
+        "科技 光学实验室 克莱因蓝 IKB 蓝色 技术 晶体 棱镜 玻璃 折射 透镜",
+        "片头与章节",
+        "判断与结尾",
+        "深色",
+        "章名",
+        "结论",
+        "切角"
+      ],
+      "thumb": "thumbnails/opt-spectrum.png"
+    },
+    "opt-mist": {
+      "style": "tech",
+      "label": "云白光板",
+      "category": "card",
+      "uses": [
+        "compare",
+        "evidence"
+      ],
+      "tags": [
+        "浅色",
+        "比较",
+        "数据",
+        "报告",
+        "结论"
+      ],
+      "safe": [
+        0.085,
+        0.155,
+        0.83,
+        0.68
+      ],
+      "dark": false,
+      "gesture": "unfold",
+      "file": "items/opt-mist.png",
+      "size": [
+        746,
+        385
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "克莱因蓝光学",
+        "科技 光学实验室 克莱因蓝 IKB 蓝色 技术 晶体 棱镜 玻璃 折射 透镜",
+        "数据与成本",
+        "原帖与论文",
+        "浅色",
+        "比较",
+        "数据",
+        "报告",
+        "结论"
+      ],
+      "thumb": "thumbnails/opt-mist.png"
+    },
+    "forma-deckle": {
+      "style": "modern",
+      "label": "毛边棉纸",
+      "category": "card",
+      "uses": [
+        "quote",
+        "evidence"
+      ],
+      "tags": [
+        "浅色",
+        "引语",
+        "文献",
+        "手稿",
+        "纸张"
+      ],
+      "safe": [
+        0.106,
+        0.155,
+        0.79,
+        0.648
+      ],
+      "dark": false,
+      "gesture": "lift",
+      "file": "items/forma-deckle.png",
+      "size": [
+        734,
+        421
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "形与材质",
+        "现代 艺术 雕塑 材质 陶土 石材 纸艺",
+        "人物与引语",
+        "原帖与论文",
+        "浅色",
+        "引语",
+        "文献",
+        "手稿",
+        "纸张"
+      ],
+      "thumb": "thumbnails/forma-deckle.png"
+    },
+    "forma-linen": {
+      "style": "modern",
+      "label": "酒红亚麻",
+      "category": "card",
+      "uses": [
+        "chapter",
+        "verdict"
+      ],
+      "tags": [
+        "深色",
+        "书封",
+        "章节",
+        "封面",
+        "标题"
+      ],
+      "safe": [
+        0.130147,
+        0.175851,
+        0.778638,
+        0.657832
+      ],
+      "dark": true,
+      "gesture": "unfold",
+      "file": "items/forma-linen.png",
+      "size": [
+        749,
+        429
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "形与材质",
+        "现代 艺术 雕塑 材质 陶土 石材 纸艺",
+        "片头与章节",
+        "判断与结尾",
+        "深色",
+        "书封",
+        "章节",
+        "封面",
+        "标题"
+      ],
+      "thumb": "thumbnails/forma-linen.png"
+    },
+    "forma-stone": {
+      "style": "modern",
+      "label": "洞石标本",
+      "category": "card",
+      "uses": [
+        "compare",
+        "chapter"
+      ],
+      "tags": [
+        "浅色",
+        "数据",
+        "标题",
+        "定义",
+        "石材"
+      ],
+      "safe": [
+        0.097129,
+        0.176076,
+        0.805742,
+        0.647849
+      ],
+      "dark": false,
+      "gesture": "lift",
+      "file": "items/forma-stone.png",
+      "size": [
+        744,
+        423
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "形与材质",
+        "现代 艺术 雕塑 材质 陶土 石材 纸艺",
+        "数据与成本",
+        "片头与章节",
+        "浅色",
+        "数据",
+        "标题",
+        "定义",
+        "石材"
+      ],
+      "thumb": "thumbnails/forma-stone.png"
+    },
+    "forma-turn": {
+      "style": "modern",
+      "label": "炭黑翻角",
+      "category": "card",
+      "uses": [
+        "evidence",
+        "risk"
+      ],
+      "tags": [
+        "深色",
+        "结论",
+        "批注",
+        "翻页",
+        "注意"
+      ],
+      "safe": [
+        0.08,
+        0.15,
+        0.69,
+        0.69
+      ],
+      "dark": true,
+      "gesture": "unfold",
+      "file": "items/forma-turn.png",
+      "size": [
+        730,
+        403
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "形与材质",
+        "现代 艺术 雕塑 材质 陶土 石材 纸艺",
+        "原帖与论文",
+        "风险与授权",
+        "深色",
+        "结论",
+        "批注",
+        "翻页",
+        "注意"
+      ],
+      "thumb": "thumbnails/forma-turn.png"
+    },
+    "opt-display": {
+      "style": "tech",
+      "label": "钴蓝横窗",
+      "category": "frame",
+      "uses": [
+        "demo",
+        "tech"
+      ],
+      "tags": [
+        "横版",
+        "录屏",
+        "屏幕",
+        "网页",
+        "演示"
+      ],
+      "shape": "rect",
+      "aperture": [
+        50,
+        50,
+        579,
+        290
+      ],
+      "gesture": "wipe",
+      "containScale": 0.95,
+      "file": "items/opt-display.png",
+      "size": [
+        681,
+        390
+      ],
+      "safe": null,
+      "duplex": false,
+      "mask": "masks/opt-display.png",
+      "keywords": [
+        "动画容器",
+        "边框 画框 遮罩",
+        "克莱因蓝光学",
+        "科技 光学实验室 克莱因蓝 IKB 蓝色 技术 晶体 棱镜 玻璃 折射 透镜",
+        "产品与录屏",
+        "技术与系统",
+        "横版",
+        "录屏",
+        "屏幕",
+        "网页",
+        "演示"
+      ],
+      "thumb": "thumbnails/opt-display.png"
+    },
+    "opt-opalframe": {
+      "style": "tech",
+      "label": "冰蓝视窗",
+      "category": "frame",
+      "uses": [
+        "evidence",
+        "demo"
+      ],
+      "tags": [
+        "报告",
+        "论文",
+        "图表",
+        "横版",
+        "证据"
+      ],
+      "shape": "rect",
+      "aperture": [
+        50,
+        49,
+        589,
+        295
+      ],
+      "gesture": "wipe",
+      "containScale": 0.84,
+      "file": "items/opt-opalframe.png",
+      "size": [
+        692,
+        395
+      ],
+      "safe": null,
+      "duplex": false,
+      "mask": "masks/opt-opalframe.png",
+      "keywords": [
+        "动画容器",
+        "边框 画框 遮罩",
+        "克莱因蓝光学",
+        "科技 光学实验室 克莱因蓝 IKB 蓝色 技术 晶体 棱镜 玻璃 折射 透镜",
+        "原帖与论文",
+        "产品与录屏",
+        "报告",
+        "论文",
+        "图表",
+        "横版",
+        "证据"
+      ],
+      "thumb": "thumbnails/opt-opalframe.png"
+    },
+    "opt-iris": {
+      "style": "tech",
+      "label": "晶体光圈",
+      "category": "frame",
+      "uses": [
+        "demo",
+        "quote"
+      ],
+      "tags": [
+        "圆形",
+        "头像",
+        "人物",
+        "细节",
+        "放大镜"
+      ],
+      "shape": "ellipse",
+      "aperture": [
+        49,
+        47,
+        403,
+        406
+      ],
+      "gesture": "iris",
+      "containScale": 0.65,
+      "file": "items/opt-iris.png",
+      "size": [
+        501,
+        500
+      ],
+      "safe": null,
+      "duplex": false,
+      "mask": "masks/opt-iris.png",
+      "keywords": [
+        "动画容器",
+        "边框 画框 遮罩",
+        "克莱因蓝光学",
+        "科技 光学实验室 克莱因蓝 IKB 蓝色 技术 晶体 棱镜 玻璃 折射 透镜",
+        "产品与录屏",
+        "人物与引语",
+        "圆形",
+        "头像",
+        "人物",
+        "细节",
+        "放大镜"
+      ],
+      "thumb": "thumbnails/opt-iris.png"
+    },
+    "opt-portrait": {
+      "style": "tech",
+      "label": "蓝晶竖屏",
+      "category": "frame",
+      "uses": [
+        "demo",
+        "evidence"
+      ],
+      "tags": [
+        "手机",
+        "竖版",
+        "界面",
+        "原帖"
+      ],
+      "shape": "rect",
+      "aperture": [
+        45,
+        43,
+        250,
+        432
+      ],
+      "gesture": "wipe",
+      "containScale": 0.94,
+      "file": "items/opt-portrait.png",
+      "size": [
+        342,
+        520
+      ],
+      "safe": null,
+      "duplex": false,
+      "mask": "masks/opt-portrait.png",
+      "keywords": [
+        "动画容器",
+        "边框 画框 遮罩",
+        "克莱因蓝光学",
+        "科技 光学实验室 克莱因蓝 IKB 蓝色 技术 晶体 棱镜 玻璃 折射 透镜",
+        "产品与录屏",
+        "原帖与论文",
+        "手机",
+        "竖版",
+        "界面",
+        "原帖"
+      ],
+      "thumb": "thumbnails/opt-portrait.png"
+    },
+    "forma-walnut": {
+      "style": "modern",
+      "label": "胡桃木展框",
+      "category": "frame",
+      "uses": [
+        "demo",
+        "evidence"
+      ],
+      "tags": [
+        "横版",
+        "录屏",
+        "网页",
+        "资料"
+      ],
+      "shape": "rect",
+      "aperture": [
+        46,
+        47,
+        598,
+        306
+      ],
+      "gesture": "wipe",
+      "containScale": 0.97,
+      "file": "items/forma-walnut.png",
+      "size": [
+        692,
+        399
+      ],
+      "safe": null,
+      "duplex": false,
+      "mask": "masks/forma-walnut.png",
+      "keywords": [
+        "动画容器",
+        "边框 画框 遮罩",
+        "形与材质",
+        "现代 艺术 雕塑 材质 陶土 石材 纸艺",
+        "产品与录屏",
+        "原帖与论文",
+        "横版",
+        "录屏",
+        "网页",
+        "资料"
+      ],
+      "thumb": "thumbnails/forma-walnut.png"
+    },
+    "forma-lacquer": {
+      "style": "modern",
+      "label": "绛红漆框",
+      "category": "frame",
+      "uses": [
+        "quote",
+        "demo"
+      ],
+      "tags": [
+        "作品",
+        "截图",
+        "横版",
+        "访谈"
+      ],
+      "shape": "rect",
+      "aperture": [
+        48,
+        48,
+        590,
+        305
+      ],
+      "gesture": "wipe",
+      "containScale": 0.97,
+      "file": "items/forma-lacquer.png",
+      "size": [
+        688,
+        401
+      ],
+      "safe": null,
+      "duplex": false,
+      "mask": "masks/forma-lacquer.png",
+      "keywords": [
+        "动画容器",
+        "边框 画框 遮罩",
+        "形与材质",
+        "现代 艺术 雕塑 材质 陶土 石材 纸艺",
+        "人物与引语",
+        "产品与录屏",
+        "作品",
+        "截图",
+        "横版",
+        "访谈"
+      ],
+      "thumb": "thumbnails/forma-lacquer.png"
+    },
+    "forma-clay": {
+      "style": "modern",
+      "label": "素陶圆窗",
+      "category": "frame",
+      "uses": [
+        "quote",
+        "demo"
+      ],
+      "tags": [
+        "圆形",
+        "头像",
+        "人物",
+        "细节"
+      ],
+      "shape": "ellipse",
+      "aperture": [
+        47,
+        45,
+        395,
+        415
+      ],
+      "gesture": "iris",
+      "containScale": 0.67,
+      "file": "items/forma-clay.png",
+      "size": [
+        492,
+        507
+      ],
+      "safe": null,
+      "duplex": false,
+      "mask": "masks/forma-clay.png",
+      "keywords": [
+        "动画容器",
+        "边框 画框 遮罩",
+        "形与材质",
+        "现代 艺术 雕塑 材质 陶土 石材 纸艺",
+        "人物与引语",
+        "产品与录屏",
+        "圆形",
+        "头像",
+        "人物",
+        "细节"
+      ],
+      "thumb": "thumbnails/forma-clay.png"
+    },
+    "forma-arch": {
+      "style": "modern",
+      "label": "陶土拱门",
+      "category": "frame",
+      "uses": [
+        "chapter",
+        "quote"
+      ],
+      "tags": [
+        "竖版",
+        "人物",
+        "入口",
+        "拱窗"
+      ],
+      "shape": "arch",
+      "aperture": [
+        46,
+        42,
+        319,
+        432
+      ],
+      "gesture": "arch",
+      "containScale": 0.73,
+      "file": "items/forma-arch.png",
+      "size": [
+        412,
+        519
+      ],
+      "safe": null,
+      "duplex": false,
+      "mask": "masks/forma-arch.png",
+      "keywords": [
+        "动画容器",
+        "边框 画框 遮罩",
+        "形与材质",
+        "现代 艺术 雕塑 材质 陶土 石材 纸艺",
+        "片头与章节",
+        "人物与引语",
+        "竖版",
+        "人物",
+        "入口",
+        "拱窗"
+      ],
+      "thumb": "thumbnails/forma-arch.png"
+    },
+    "opt-cube": {
+      "style": "tech",
+      "label": "回光晶体",
+      "category": "prop",
+      "uses": [
+        "tech",
+        "chapter"
+      ],
+      "tags": [
+        "晶体",
+        "递归",
+        "空间",
+        "方块",
+        "提示"
+      ],
+      "gesture": "focus",
+      "file": "items/opt-cube.png",
+      "size": [
+        534,
+        539
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "克莱因蓝光学",
+        "科技 光学实验室 克莱因蓝 IKB 蓝色 技术 晶体 棱镜 玻璃 折射 透镜",
+        "技术与系统",
+        "片头与章节",
+        "晶体",
+        "递归",
+        "空间",
+        "方块",
+        "提示"
+      ],
+      "thumb": "thumbnails/opt-cube.png"
+    },
+    "opt-stack": {
+      "style": "tech",
+      "label": "光学叠片",
+      "category": "prop",
+      "uses": [
+        "tech",
+        "demo"
+      ],
+      "tags": [
+        "层级",
+        "数据",
+        "架构",
+        "分层",
+        "结构"
+      ],
+      "gesture": "lift",
+      "file": "items/opt-stack.png",
+      "size": [
+        591,
+        498
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "克莱因蓝光学",
+        "科技 光学实验室 克莱因蓝 IKB 蓝色 技术 晶体 棱镜 玻璃 折射 透镜",
+        "技术与系统",
+        "产品与录屏",
+        "层级",
+        "数据",
+        "架构",
+        "分层",
+        "结构"
+      ],
+      "thumb": "thumbnails/opt-stack.png"
+    },
+    "opt-ring": {
+      "style": "tech",
+      "label": "光学闭环",
+      "category": "prop",
+      "uses": [
+        "verdict",
+        "time"
+      ],
+      "tags": [
+        "闭环",
+        "循环",
+        "反馈",
+        "验证"
+      ],
+      "gesture": "swing",
+      "file": "items/opt-ring.png",
+      "size": [
+        552,
+        583
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "克莱因蓝光学",
+        "科技 光学实验室 克莱因蓝 IKB 蓝色 技术 晶体 棱镜 玻璃 折射 透镜",
+        "判断与结尾",
+        "时间与演进",
+        "闭环",
+        "循环",
+        "反馈",
+        "验证"
+      ],
+      "thumb": "thumbnails/opt-ring.png"
+    },
+    "opt-rise": {
+      "style": "tech",
+      "label": "色散柱列",
+      "category": "prop",
+      "uses": [
+        "compare",
+        "time"
+      ],
+      "tags": [
+        "对比",
+        "数据",
+        "趋势",
+        "递增",
+        "增长"
+      ],
+      "gesture": "lift",
+      "file": "items/opt-rise.png",
+      "size": [
+        562,
+        575
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "克莱因蓝光学",
+        "科技 光学实验室 克莱因蓝 IKB 蓝色 技术 晶体 棱镜 玻璃 折射 透镜",
+        "数据与成本",
+        "时间与演进",
+        "对比",
+        "数据",
+        "趋势",
+        "递增",
+        "增长"
+      ],
+      "thumb": "thumbnails/opt-rise.png"
+    },
+    "forma-void": {
+      "style": "modern",
+      "label": "留白石雕",
+      "category": "prop",
+      "uses": [
+        "chapter",
+        "verdict"
+      ],
+      "tags": [
+        "洞石",
+        "雕塑",
+        "空间",
+        "视角",
+        "结构"
+      ],
+      "gesture": "focus",
+      "file": "items/forma-void.png",
+      "size": [
+        546,
+        601
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "形与材质",
+        "现代 艺术 雕塑 材质 陶土 石材 纸艺",
+        "片头与章节",
+        "判断与结尾",
+        "洞石",
+        "雕塑",
+        "空间",
+        "视角",
+        "结构"
+      ],
+      "thumb": "thumbnails/forma-void.png"
+    },
+    "forma-balance": {
+      "style": "modern",
+      "label": "朱漆与支点",
+      "category": "prop",
+      "uses": [
+        "compare",
+        "verdict"
+      ],
+      "tags": [
+        "平衡",
+        "取舍",
+        "权衡",
+        "选择",
+        "成本"
+      ],
+      "gesture": "swing",
+      "file": "items/forma-balance.png",
+      "size": [
+        561,
+        570
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "形与材质",
+        "现代 艺术 雕塑 材质 陶土 石材 纸艺",
+        "数据与成本",
+        "判断与结尾",
+        "平衡",
+        "取舍",
+        "权衡",
+        "选择",
+        "成本"
+      ],
+      "thumb": "thumbnails/forma-balance.png"
+    },
+    "forma-pages": {
+      "style": "modern",
+      "label": "纸页涡旋",
+      "category": "prop",
+      "uses": [
+        "evidence",
+        "chapter"
+      ],
+      "tags": [
+        "纸张",
+        "报告",
+        "书籍",
+        "文献",
+        "展开"
+      ],
+      "gesture": "lift",
+      "file": "items/forma-pages.png",
+      "size": [
+        610,
+        583
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "形与材质",
+        "现代 艺术 雕塑 材质 陶土 石材 纸艺",
+        "原帖与论文",
+        "片头与章节",
+        "纸张",
+        "报告",
+        "书籍",
+        "文献",
+        "展开"
+      ],
+      "thumb": "thumbnails/forma-pages.png"
+    },
+    "forma-steps": {
+      "style": "modern",
+      "label": "玄武岩阶梯",
+      "category": "prop",
+      "uses": [
+        "time",
+        "tech"
+      ],
+      "tags": [
+        "阶梯",
+        "步骤",
+        "演进",
+        "过程",
+        "进度"
+      ],
+      "gesture": "lift",
+      "file": "items/forma-steps.png",
+      "size": [
+        604,
+        570
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "形与材质",
+        "现代 艺术 雕塑 材质 陶土 石材 纸艺",
+        "时间与演进",
+        "技术与系统",
+        "阶梯",
+        "步骤",
+        "演进",
+        "过程",
+        "进度"
+      ],
+      "thumb": "thumbnails/forma-steps.png"
+    },
+    "the-poet": {
+      "style": "classic",
+      "label": "凝思者胸像",
+      "category": "prop",
+      "uses": [
+        "chapter",
+        "quote"
+      ],
+      "tags": [
+        "雕塑",
+        "人文",
+        "人物",
+        "判断",
+        "凝视",
+        "刻像"
+      ],
+      "gesture": "focus",
+      "file": "items/the-poet.png",
+      "size": [
+        474,
+        619
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "片头与章节",
+        "人物与引语",
+        "雕塑",
+        "人文",
+        "人物",
+        "判断",
+        "凝视",
+        "刻像"
+      ],
+      "thumb": "thumbnails/the-poet.png"
+    },
+    "velvet": {
+      "style": "classic",
+      "label": "酒红绒幕",
+      "category": "prop",
+      "uses": [
+        "chapter",
+        "verdict"
+      ],
+      "tags": [
+        "帷幕",
+        "幕布",
+        "遮幅",
+        "艺术",
+        "结尾"
+      ],
+      "gesture": "unfold",
+      "file": "items/velvet.png",
+      "size": [
+        588,
+        606
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "片头与章节",
+        "判断与结尾",
+        "帷幕",
+        "幕布",
+        "遮幅",
+        "艺术",
+        "结尾"
+      ],
+      "thumb": "thumbnails/velvet.png"
+    },
+    "index-hand": {
+      "style": "classic",
+      "label": "指引之手",
+      "category": "prop",
+      "uses": [
+        "evidence",
+        "compare"
+      ],
+      "tags": [
+        "提示",
+        "指引",
+        "手",
+        "指向"
+      ],
+      "gesture": "swing",
+      "file": "items/index-hand.png",
+      "size": [
+        566,
+        263
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "原帖与论文",
+        "数据与成本",
+        "提示",
+        "指引",
+        "手",
+        "指向"
+      ],
+      "thumb": "thumbnails/index-hand.png"
+    },
+    "booklet": {
+      "style": "classic",
+      "label": "绶带小书",
+      "category": "prop",
+      "uses": [
+        "evidence",
+        "chapter"
+      ],
+      "tags": [
+        "卷宗",
+        "古籍",
+        "书签",
+        "展开",
+        "论文"
+      ],
+      "gesture": "unfold",
+      "file": "items/booklet.png",
+      "size": [
+        587,
+        453
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "原帖与论文",
+        "片头与章节",
+        "卷宗",
+        "古籍",
+        "书签",
+        "展开",
+        "论文"
+      ],
+      "thumb": "thumbnails/booklet.png"
+    },
+    "blue-file": {
+      "style": "archive",
+      "label": "蓝色索引盒",
+      "category": "prop",
+      "uses": [
+        "evidence",
+        "chapter"
+      ],
+      "tags": [
+        "归档",
+        "卡片",
+        "资料",
+        "文件盒"
+      ],
+      "gesture": "lift",
+      "file": "items/blue-file.png",
+      "size": [
+        560,
+        358
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "原帖与论文",
+        "片头与章节",
+        "归档",
+        "卡片",
+        "资料",
+        "文件盒"
+      ],
+      "thumb": "thumbnails/blue-file.png"
+    },
+    "index-note": {
+      "style": "archive",
+      "label": "档案纸签",
+      "category": "card",
+      "uses": [
+        "quote",
+        "evidence"
+      ],
+      "tags": [
+        "题签",
+        "红签",
+        "索引卡",
+        "纸卡"
+      ],
+      "gesture": "unfold",
+      "dark": false,
+      "safe": [
+        0.11,
+        0.24,
+        0.78,
+        0.62
+      ],
+      "file": "items/index-note.png",
+      "size": [
+        547,
+        378
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "人物与引语",
+        "原帖与论文",
+        "题签",
+        "红签",
+        "索引卡",
+        "纸卡"
+      ],
+      "thumb": "thumbnails/index-note.png"
+    },
+    "red-press": {
+      "style": "archive",
+      "label": "朱红印章",
+      "category": "prop",
+      "uses": [
+        "verdict",
+        "risk"
+      ],
+      "tags": [
+        "核验",
+        "盖章",
+        "批准",
+        "不通过"
+      ],
+      "gesture": "stamp",
+      "file": "items/red-press.png",
+      "size": [
+        503,
+        539
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "判断与结尾",
+        "风险与授权",
+        "核验",
+        "盖章",
+        "批准",
+        "不通过"
+      ],
+      "thumb": "thumbnails/red-press.png"
+    },
+    "pencil": {
+      "style": "archive",
+      "label": "校对红铅笔",
+      "category": "prop",
+      "uses": [
+        "compare",
+        "evidence"
+      ],
+      "tags": [
+        "勾画",
+        "审核",
+        "红笔",
+        "手写"
+      ],
+      "gesture": "swing",
+      "file": "items/pencil.png",
+      "size": [
+        537,
+        529
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "数据与成本",
+        "原帖与论文",
+        "勾画",
+        "审核",
+        "红笔",
+        "手写"
+      ],
+      "thumb": "thumbnails/pencil.png"
+    },
+    "host-study": {
+      "style": "portrait",
+      "label": "棚拍人像样张",
+      "category": "prop",
+      "uses": [
+        "quote",
+        "chapter"
+      ],
+      "tags": [
+        "示例",
+        "虚构人物",
+        "换成实拍",
+        "口播",
+        "人像"
+      ],
+      "gesture": "focus",
+      "file": "items/host-study.png",
+      "size": [
+        605,
+        564
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "YouTube 人像",
+        "深色 人物 影棚 人像 视频 口播 片场 黄黑 标题",
+        "人物与引语",
+        "片头与章节",
+        "示例",
+        "虚构人物",
+        "换成实拍",
+        "口播",
+        "人像"
+      ],
+      "thumb": "thumbnails/host-study.png"
+    },
+    "yellow-tape": {
+      "style": "portrait",
+      "label": "明黄题签",
+      "category": "card",
+      "uses": [
+        "quote",
+        "verdict"
+      ],
+      "tags": [
+        "强调",
+        "黄纸",
+        "贴纸",
+        "撕纸",
+        "重点词"
+      ],
+      "gesture": "unfold",
+      "dark": false,
+      "safe": [
+        0.1,
+        0.2,
+        0.8,
+        0.56
+      ],
+      "file": "items/yellow-tape.png",
+      "size": [
+        570,
+        158
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "YouTube 人像",
+        "深色 人物 影棚 人像 视频 口播 片场 黄黑 标题",
+        "人物与引语",
+        "判断与结尾",
+        "强调",
+        "黄纸",
+        "贴纸",
+        "撕纸",
+        "重点词"
+      ],
+      "thumb": "thumbnails/yellow-tape.png"
+    },
+    "slate-board": {
+      "style": "portrait",
+      "label": "黑黄场记板",
+      "category": "card",
+      "uses": [
+        "chapter",
+        "demo"
+      ],
+      "tags": [
+        "打板",
+        "分镜",
+        "片场",
+        "空白",
+        "黑板"
+      ],
+      "gesture": "lift",
+      "dark": true,
+      "safe": [
+        0.12,
+        0.49,
+        0.76,
+        0.39
+      ],
+      "file": "items/slate-board.png",
+      "size": [
+        506,
+        505
+      ],
+      "duplex": false,
+      "keywords": [
+        "文字卡片",
+        "字卡 可写",
+        "YouTube 人像",
+        "深色 人物 影棚 人像 视频 口播 片场 黄黑 标题",
+        "片头与章节",
+        "产品与录屏",
+        "打板",
+        "分镜",
+        "片场",
+        "空白",
+        "黑板"
+      ],
+      "thumb": "thumbnails/slate-board.png"
+    },
+    "spotlight": {
+      "style": "portrait",
+      "label": "钨丝聚光灯",
+      "category": "prop",
+      "uses": [
+        "chapter",
+        "quote"
+      ],
+      "tags": [
+        "照明",
+        "人像",
+        "灯光",
+        "影棚",
+        "聚光"
+      ],
+      "gesture": "swing",
+      "file": "items/spotlight.png",
+      "size": [
+        571,
+        574
+      ],
+      "safe": null,
+      "duplex": false,
+      "keywords": [
+        "小道具",
+        "道具 静物",
+        "YouTube 人像",
+        "深色 人物 影棚 人像 视频 口播 片场 黄黑 标题",
+        "片头与章节",
+        "人物与引语",
+        "照明",
+        "人像",
+        "灯光",
+        "影棚",
+        "聚光"
+      ],
+      "thumb": "thumbnails/spotlight.png"
+    }
+  },
+  "sounds": {
+    "F01": {
+      "label": "纸页落定",
+      "file": "audio/F01.wav",
+      "seconds": 0.68,
+      "cue": 0.395,
+      "use": "正式换章或翻页"
+    },
+    "F02": {
+      "label": "轻落点",
+      "file": "audio/F02.wav",
+      "seconds": 0.3,
+      "cue": 0.172,
+      "use": "重点词与数字停稳"
+    },
+    "F03": {
+      "label": "短点按",
+      "file": "audio/F03.wav",
+      "seconds": 0.24,
+      "cue": 0.033,
+      "use": "鼠标点击或消息发出"
+    },
+    "F04": {
+      "label": "压印",
+      "file": "audio/F04.wav",
+      "seconds": 0.42,
+      "cue": 0.046,
+      "use": "盖章或核对结束"
+    },
+    "F05": {
+      "label": "轻擦",
+      "file": "audio/F05.wav",
+      "seconds": 0.52,
+      "cue": 0.035,
+      "use": "物体接触与拖动"
+    },
+    "F06": {
+      "label": "滑移",
+      "file": "audio/F06.wav",
+      "seconds": 0.36,
+      "cue": 0.207,
+      "use": "图层推入或页面滚动"
+    }
+  },
+  "opening": {
+    "mixed": {
+      "file": "开场视频_落笔配乐版.mp4",
+      "label": "落笔 · 配乐版"
+    },
+    "silent": {
+      "file": "开场视频.mp4",
+      "label": "落笔 · 无声原片"
+    },
+    "audio": {
+      "file": "Ryder_落笔_3s.wav",
+      "label": "落笔 · 独立音轨"
+    },
+    "listen": {
+      "file": "Ryder_落笔_3s.mp3",
+      "label": "落笔 · 试听"
+    }
+  },
+  "models": {
+    "m-armillary": {
+      "category": "model",
+      "label": "黄铜浑天仪",
+      "uses": [
+        "chapter",
+        "tech",
+        "time"
+      ],
+      "tags": [
+        "星球",
+        "地球",
+        "系统",
+        "轨道",
+        "循环",
+        "全景"
+      ],
+      "action": "星环绕轴旋转",
+      "file": "models/armillary.glb",
+      "poster": "models/armillary.png",
+      "motion": "models/armillary.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "子午环绕过球心",
+        "内圈保持不同倾角"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "片头与章节",
+        "技术与系统",
+        "时间与演进",
+        "星球",
+        "地球",
+        "系统",
+        "轨道",
+        "循环",
+        "全景"
+      ],
+      "thumb": "thumbnails/m-armillary.png"
+    },
+    "m-hourglass": {
+      "category": "model",
+      "label": "黄铜沙漏",
+      "uses": [
+        "time",
+        "compare"
+      ],
+      "tags": [
+        "计时",
+        "等待",
+        "时间",
+        "延迟",
+        "效率",
+        "期限"
+      ],
+      "action": "沙漏环绕展示",
+      "file": "models/hourglass.glb",
+      "poster": "models/hourglass.png",
+      "motion": "models/hourglass.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "沙漏绕竖轴转动",
+        "细颈连通两个腔室"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "时间与演进",
+        "数据与成本",
+        "计时",
+        "等待",
+        "时间",
+        "延迟",
+        "效率",
+        "期限"
+      ],
+      "thumb": "thumbnails/m-hourglass.png"
+    },
+    "m-balance": {
+      "category": "model",
+      "label": "双盘天平",
+      "uses": [
+        "compare",
+        "risk",
+        "verdict"
+      ],
+      "tags": [
+        "权衡",
+        "权重",
+        "成本",
+        "收益",
+        "利弊",
+        "选择"
+      ],
+      "action": "横梁倾斜，双盘保持水平",
+      "file": "models/balance.glb",
+      "poster": "models/balance.png",
+      "motion": "models/balance.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "横梁绕支点转动",
+        "托盘始终保持水平"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "数据与成本",
+        "风险与授权",
+        "判断与结尾",
+        "权衡",
+        "权重",
+        "成本",
+        "收益",
+        "利弊",
+        "选择"
+      ],
+      "thumb": "thumbnails/m-balance.png"
+    },
+    "m-lock": {
+      "category": "model",
+      "label": "珐琅挂锁",
+      "uses": [
+        "risk",
+        "tech"
+      ],
+      "tags": [
+        "权限",
+        "安全",
+        "授权",
+        "隐私",
+        "审批",
+        "锁定"
+      ],
+      "action": "锁梁提起后复位",
+      "file": "models/lock.glb",
+      "poster": "models/lock.png",
+      "motion": "models/lock.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "锁梁沿导槽升起",
+        "插入锁体复位"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "风险与授权",
+        "技术与系统",
+        "权限",
+        "安全",
+        "授权",
+        "隐私",
+        "审批",
+        "锁定"
+      ],
+      "thumb": "thumbnails/m-lock.png"
+    },
+    "m-gears": {
+      "category": "model",
+      "label": "联动齿轮",
+      "uses": [
+        "tech",
+        "demo"
+      ],
+      "tags": [
+        "自动化",
+        "协作",
+        "机制",
+        "传动",
+        "工作流"
+      ],
+      "action": "双轮反向啮合",
+      "file": "models/gears.glb",
+      "poster": "models/gears.png",
+      "motion": "models/gears.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "主动轮带动从动轮",
+        "两轮转向相反"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "技术与系统",
+        "产品与录屏",
+        "自动化",
+        "协作",
+        "机制",
+        "传动",
+        "工作流"
+      ],
+      "thumb": "thumbnails/m-gears.png"
+    },
+    "m-chip": {
+      "category": "model",
+      "label": "算力芯片",
+      "uses": [
+        "tech",
+        "compare",
+        "demo"
+      ],
+      "tags": [
+        "芯片",
+        "算力",
+        "GPU",
+        "AI",
+        "模型",
+        "推理",
+        "计算",
+        "成本"
+      ],
+      "action": "芯片核心升起后归位",
+      "file": "models/chip.glb",
+      "poster": "models/chip.png",
+      "motion": "models/chip.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "处理单元升起",
+        "对准底座后归位"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "技术与系统",
+        "数据与成本",
+        "产品与录屏",
+        "芯片",
+        "算力",
+        "GPU",
+        "AI",
+        "模型",
+        "推理",
+        "计算",
+        "成本"
+      ],
+      "thumb": "thumbnails/m-chip.png"
+    },
+    "m-database": {
+      "category": "model",
+      "label": "分层数据库",
+      "uses": [
+        "tech",
+        "evidence",
+        "demo"
+      ],
+      "tags": [
+        "存储",
+        "数据库",
+        "服务器",
+        "索引",
+        "检索",
+        "RAG",
+        "数据集",
+        "缓存"
+      ],
+      "action": "存储层展开再合拢",
+      "file": "models/database.glb",
+      "poster": "models/database.png",
+      "motion": "models/database.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "各层沿竖轴分开",
+        "相邻层重新叠合"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "技术与系统",
+        "原帖与论文",
+        "产品与录屏",
+        "存储",
+        "数据库",
+        "服务器",
+        "索引",
+        "检索",
+        "RAG",
+        "数据集",
+        "缓存"
+      ],
+      "thumb": "thumbnails/m-database.png"
+    },
+    "m-books": {
+      "category": "model",
+      "label": "三卷精装书",
+      "uses": [
+        "chapter",
+        "evidence",
+        "verdict"
+      ],
+      "tags": [
+        "研究",
+        "书籍",
+        "文献",
+        "论文",
+        "报告",
+        "阅读",
+        "知识"
+      ],
+      "action": "顶册书封微开",
+      "file": "models/books.glb",
+      "poster": "models/books.png",
+      "motion": "models/books.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "上层书封绕书脊抬起",
+        "封面合回书芯"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "片头与章节",
+        "原帖与论文",
+        "判断与结尾",
+        "研究",
+        "书籍",
+        "文献",
+        "论文",
+        "报告",
+        "阅读",
+        "知识"
+      ],
+      "thumb": "thumbnails/m-books.png"
+    },
+    "m-pedestal": {
+      "category": "model",
+      "label": "大理石展台",
+      "uses": [
+        "chapter",
+        "demo",
+        "tech"
+      ],
+      "tags": [
+        "底座",
+        "发布",
+        "产品",
+        "展示",
+        "支柱",
+        "基础设施"
+      ],
+      "action": "柱身侧转，台面保持水平",
+      "file": "models/pedestal.glb",
+      "poster": "models/pedestal.png",
+      "motion": "models/pedestal.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "柱身绕轴转动",
+        "台面保持水平"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "片头与章节",
+        "产品与录屏",
+        "技术与系统",
+        "底座",
+        "发布",
+        "产品",
+        "展示",
+        "支柱",
+        "基础设施"
+      ],
+      "thumb": "thumbnails/m-pedestal.png"
+    },
+    "m-pendulum": {
+      "category": "model",
+      "label": "胡桃木座钟",
+      "uses": [
+        "time",
+        "compare"
+      ],
+      "tags": [
+        "节奏",
+        "计时",
+        "时钟",
+        "进度",
+        "耗时",
+        "等待"
+      ],
+      "action": "钟摆往返两次",
+      "file": "models/pendulum.glb",
+      "poster": "models/pendulum.png",
+      "motion": "models/pendulum.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "摆锤经过最低点",
+        "到达端点后反向"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "时间与演进",
+        "数据与成本",
+        "节奏",
+        "计时",
+        "时钟",
+        "进度",
+        "耗时",
+        "等待"
+      ],
+      "thumb": "thumbnails/m-pendulum.png"
+    },
+    "m-strata": {
+      "category": "model",
+      "style": "tech",
+      "label": "折光切片",
+      "uses": [
+        "tech",
+        "demo",
+        "chapter"
+      ],
+      "tags": [
+        "分层",
+        "叠层",
+        "玻璃",
+        "切片",
+        "架构",
+        "数据层",
+        "堆栈"
+      ],
+      "action": "五片光学玻璃沿竖轴错开，再依次叠合",
+      "file": "models/strata.glb",
+      "poster": "models/strata.png",
+      "motion": "models/strata.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "五片沿竖轴错开",
+        "各层依次合拢"
+      ],
+      "size": [
+        1100,
+        1100
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "克莱因蓝光学",
+        "科技 光学实验室 克莱因蓝 IKB 蓝色 技术 晶体 棱镜 玻璃 折射 透镜",
+        "技术与系统",
+        "产品与录屏",
+        "片头与章节",
+        "分层",
+        "叠层",
+        "玻璃",
+        "切片",
+        "架构",
+        "数据层",
+        "堆栈"
+      ],
+      "thumb": "thumbnails/m-strata.png"
+    },
+    "m-objective": {
+      "category": "model",
+      "style": "tech",
+      "label": "轴向镜组",
+      "uses": [
+        "tech",
+        "evidence",
+        "demo"
+      ],
+      "tags": [
+        "透镜",
+        "玻璃",
+        "光路",
+        "分解",
+        "镜头",
+        "对焦",
+        "校验"
+      ],
+      "action": "镜片沿光轴展开，依次收回焦点",
+      "file": "models/objective.glb",
+      "poster": "models/objective.png",
+      "motion": "models/objective.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "镜片沿光轴分开",
+        "改变相邻镜片间距"
+      ],
+      "size": [
+        1100,
+        1100
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "克莱因蓝光学",
+        "科技 光学实验室 克莱因蓝 IKB 蓝色 技术 晶体 棱镜 玻璃 折射 透镜",
+        "技术与系统",
+        "原帖与论文",
+        "产品与录屏",
+        "透镜",
+        "玻璃",
+        "光路",
+        "分解",
+        "镜头",
+        "对焦",
+        "校验"
+      ],
+      "thumb": "thumbnails/m-objective.png"
+    },
+    "m-spectrum": {
+      "category": "model",
+      "style": "tech",
+      "label": "晶体波列",
+      "uses": [
+        "compare",
+        "tech",
+        "time"
+      ],
+      "tags": [
+        "波形",
+        "频谱",
+        "波动",
+        "柱状图",
+        "晶体",
+        "波浪",
+        "音频"
+      ],
+      "action": "玻璃阵列起伏，波峰穿过十三根晶柱",
+      "file": "models/spectrum.glb",
+      "poster": "models/spectrum.png",
+      "motion": "models/spectrum.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "晶柱依次升降",
+        "波峰穿过整组晶柱"
+      ],
+      "size": [
+        1100,
+        1100
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "克莱因蓝光学",
+        "科技 光学实验室 克莱因蓝 IKB 蓝色 技术 晶体 棱镜 玻璃 折射 透镜",
+        "数据与成本",
+        "技术与系统",
+        "时间与演进",
+        "波形",
+        "频谱",
+        "波动",
+        "柱状图",
+        "晶体",
+        "波浪",
+        "音频"
+      ],
+      "thumb": "thumbnails/m-spectrum.png"
+    },
+    "m-pleats": {
+      "category": "model",
+      "style": "modern",
+      "label": "折页扇",
+      "uses": [
+        "chapter",
+        "evidence",
+        "quote"
+      ],
+      "tags": [
+        "纸张",
+        "档案",
+        "书页",
+        "展开",
+        "报告",
+        "揭示",
+        "折扇"
+      ],
+      "action": "纸页围绕书脊逐张转动，展开再收拢",
+      "file": "models/pleats.glb",
+      "poster": "models/pleats.png",
+      "motion": "models/pleats.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "纸页绕书脊展开",
+        "相邻页逐次合拢"
+      ],
+      "size": [
+        1100,
+        1100
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "形与材质",
+        "现代 艺术 雕塑 材质 陶土 石材 纸艺",
+        "片头与章节",
+        "原帖与论文",
+        "人物与引语",
+        "纸张",
+        "档案",
+        "书页",
+        "展开",
+        "报告",
+        "揭示",
+        "折扇"
+      ],
+      "thumb": "thumbnails/m-pleats.png"
+    },
+    "m-trefoil": {
+      "category": "model",
+      "style": "modern",
+      "label": "瓷结",
+      "uses": [
+        "time",
+        "demo",
+        "chapter"
+      ],
+      "tags": [
+        "纽结",
+        "结",
+        "循环",
+        "回路",
+        "迭代",
+        "反馈",
+        "陶瓷"
+      ],
+      "action": "连续的陶瓷曲面绕轴旋转，显示交错的环路",
+      "file": "models/trefoil.glb",
+      "poster": "models/trefoil.png",
+      "motion": "models/trefoil.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "曲面绕轴旋转",
+        "看清前后穿插关系"
+      ],
+      "size": [
+        1100,
+        1100
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "形与材质",
+        "现代 艺术 雕塑 材质 陶土 石材 纸艺",
+        "时间与演进",
+        "产品与录屏",
+        "片头与章节",
+        "纽结",
+        "结",
+        "循环",
+        "回路",
+        "迭代",
+        "反馈",
+        "陶瓷"
+      ],
+      "thumb": "thumbnails/m-trefoil.png"
+    },
+    "m-poise": {
+      "category": "model",
+      "style": "modern",
+      "label": "平衡支点",
+      "uses": [
+        "compare",
+        "risk",
+        "verdict"
+      ],
+      "tags": [
+        "权衡",
+        "风险",
+        "天平",
+        "杠杆",
+        "平衡",
+        "决策",
+        "重量"
+      ],
+      "action": "红球与石块随横梁缓慢倾斜，经过平衡点",
+      "file": "models/poise.glb",
+      "poster": "models/poise.png",
+      "motion": "models/poise.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "横梁缓慢倾斜",
+        "两端高度相应改变"
+      ],
+      "size": [
+        1100,
+        1100
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "形与材质",
+        "现代 艺术 雕塑 材质 陶土 石材 纸艺",
+        "数据与成本",
+        "风险与授权",
+        "判断与结尾",
+        "权衡",
+        "风险",
+        "天平",
+        "杠杆",
+        "平衡",
+        "决策",
+        "重量"
+      ],
+      "thumb": "thumbnails/m-poise.png"
+    },
+    "m-foliofile": {
+      "category": "model",
+      "style": "archive",
+      "label": "抽卡索引盒",
+      "uses": [
+        "chapter",
+        "evidence",
+        "compare"
+      ],
+      "tags": [
+        "卡槽",
+        "抽卡",
+        "档案",
+        "索引盒"
+      ],
+      "action": "三张资料沿独立卡槽先后升起复位",
+      "file": "models/foliofile.glb",
+      "poster": "models/foliofile.png",
+      "motion": "models/foliofile.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "资料沿各自卡槽上升",
+        "依次退回原位"
+      ],
+      "size": [
+        1100,
+        1100
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "片头与章节",
+        "原帖与论文",
+        "数据与成本",
+        "卡槽",
+        "抽卡",
+        "档案",
+        "索引盒"
+      ],
+      "thumb": "thumbnails/m-foliofile.png"
+    },
+    "m-clapper": {
+      "category": "model",
+      "style": "portrait",
+      "label": "开合场记板",
+      "uses": [
+        "chapter",
+        "demo"
+      ],
+      "tags": [
+        "场记板",
+        "片头",
+        "合板",
+        "剪辑"
+      ],
+      "action": "上臂绕铰链抬起，快速落板合拢",
+      "file": "models/clapper.glb",
+      "poster": "models/clapper.png",
+      "motion": "models/clapper.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "上臂绕铰链抬起",
+        "快速落板合拢"
+      ],
+      "size": [
+        1100,
+        1100
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "YouTube 人像",
+        "深色 人物 影棚 人像 视频 口播 片场 黄黑 标题",
+        "片头与章节",
+        "产品与录屏",
+        "场记板",
+        "片头",
+        "合板",
+        "剪辑"
+      ],
+      "thumb": "thumbnails/m-clapper.png"
+    },
+    "m-gripper": {
+      "category": "model",
+      "style": "tech",
+      "label": "平行夹爪",
+      "uses": [
+        "tech",
+        "demo",
+        "risk"
+      ],
+      "tags": [
+        "机器人",
+        "具身智能",
+        "灵巧手",
+        "抓取",
+        "触觉",
+        "夹爪",
+        "机械臂",
+        "传感器",
+        "VLA",
+        "闭环"
+      ],
+      "action": "两指合拢接触工件，再提起、放回、松开",
+      "file": "models/gripper.glb",
+      "poster": "models/gripper.png",
+      "motion": "models/gripper.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "两指接触工件后提起",
+        "放回台面后松开"
+      ],
+      "title": "机械夹爪怎样拿起工件？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "克莱因蓝光学",
+        "科技 光学实验室 克莱因蓝 IKB 蓝色 技术 晶体 棱镜 玻璃 折射 透镜",
+        "技术与系统",
+        "产品与录屏",
+        "风险与授权",
+        "机器人",
+        "具身智能",
+        "灵巧手",
+        "抓取",
+        "触觉",
+        "夹爪",
+        "机械臂",
+        "传感器",
+        "VLA",
+        "闭环"
+      ],
+      "thumb": "thumbnails/m-gripper.png"
+    },
+    "m-rack": {
+      "category": "model",
+      "style": "tech",
+      "label": "抽屉式算力机柜",
+      "uses": [
+        "tech",
+        "compare",
+        "demo"
+      ],
+      "tags": [
+        "算力",
+        "基础设施",
+        "云计算",
+        "数据中心",
+        "推理",
+        "服务器",
+        "机架",
+        "GPU",
+        "芯片",
+        "计算节点"
+      ],
+      "action": "机柜单层滑出，露出两枚处理器后归位",
+      "file": "models/rack.glb",
+      "poster": "models/rack.png",
+      "motion": "models/rack.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "单层沿导轨滑出",
+        "两枚处理器露出"
+      ],
+      "title": "算力机柜里的计算板如何取出？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "克莱因蓝光学",
+        "科技 光学实验室 克莱因蓝 IKB 蓝色 技术 晶体 棱镜 玻璃 折射 透镜",
+        "技术与系统",
+        "数据与成本",
+        "产品与录屏",
+        "算力",
+        "基础设施",
+        "云计算",
+        "数据中心",
+        "推理",
+        "服务器",
+        "机架",
+        "GPU",
+        "芯片",
+        "计算节点"
+      ],
+      "thumb": "thumbnails/m-rack.png"
+    },
+    "m-sealpress": {
+      "category": "model",
+      "style": "archive",
+      "label": "校验印章",
+      "uses": [
+        "verdict",
+        "evidence",
+        "risk"
+      ],
+      "tags": [
+        "验收",
+        "兑现",
+        "核对",
+        "审批",
+        "稽核",
+        "检查",
+        "确认",
+        "批准",
+        "盖章"
+      ],
+      "action": "印台触纸后抬起，露出校验记号",
+      "file": "models/sealpress.glb",
+      "poster": "models/sealpress.png",
+      "motion": "models/sealpress.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "印面压到纸上",
+        "抬起后留下印记"
+      ],
+      "title": "印面怎样留下标记？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "判断与结尾",
+        "原帖与论文",
+        "风险与授权",
+        "验收",
+        "兑现",
+        "核对",
+        "审批",
+        "稽核",
+        "检查",
+        "确认",
+        "批准",
+        "盖章"
+      ],
+      "thumb": "thumbnails/m-sealpress.png"
+    },
+    "m-sounddeck": {
+      "category": "model",
+      "style": "portrait",
+      "label": "双盘录音机",
+      "uses": [
+        "quote",
+        "evidence",
+        "demo"
+      ],
+      "tags": [
+        "录音",
+        "访谈",
+        "对谈",
+        "声音",
+        "音频",
+        "播客",
+        "语音",
+        "录音机",
+        "播放",
+        "回放"
+      ],
+      "action": "双盘转动，磁带经过读头，电平随时间起伏",
+      "file": "models/sounddeck.glb",
+      "poster": "models/sounddeck.png",
+      "motion": "models/sounddeck.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "磁带经过读头",
+        "电平随时间变化"
+      ],
+      "title": "磁带怎样经过读头？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "YouTube 人像",
+        "深色 人物 影棚 人像 视频 口播 片场 黄黑 标题",
+        "人物与引语",
+        "原帖与论文",
+        "产品与录屏",
+        "录音",
+        "访谈",
+        "对谈",
+        "声音",
+        "音频",
+        "播客",
+        "语音",
+        "录音机",
+        "播放",
+        "回放"
+      ],
+      "thumb": "thumbnails/m-sounddeck.png"
+    },
+    "m-telegraph": {
+      "category": "model",
+      "style": "classic",
+      "label": "胡桃木电键",
+      "uses": [
+        "time",
+        "quote",
+        "tech"
+      ],
+      "tags": [
+        "发报机",
+        "电报",
+        "通信",
+        "信号",
+        "脉冲",
+        "电路",
+        "历史",
+        "技术史",
+        "信息传递"
+      ],
+      "action": "电键在支点两侧联动，短长短信号依次闭合触点",
+      "file": "models/telegraph.glb",
+      "poster": "models/telegraph.png",
+      "motion": "models/telegraph.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "电键压下接通触点",
+        "松开后触点分离"
+      ],
+      "title": "按下电键，电路怎样接通？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "古典寓意",
+        "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+        "时间与演进",
+        "人物与引语",
+        "技术与系统",
+        "发报机",
+        "电报",
+        "通信",
+        "信号",
+        "脉冲",
+        "电路",
+        "历史",
+        "技术史",
+        "信息传递"
+      ],
+      "thumb": "thumbnails/m-telegraph.png"
+    },
+    "m-diaphragm": {
+      "category": "model",
+      "style": "modern",
+      "label": "八叶光圈",
+      "uses": [
+        "demo",
+        "tech",
+        "chapter"
+      ],
+      "tags": [
+        "影像",
+        "光圈",
+        "相机",
+        "视频",
+        "摄影",
+        "摄像头",
+        "视觉",
+        "镜头",
+        "多模态",
+        "对焦"
+      ],
+      "action": "八片独立叶片绕固定轴同步开合",
+      "file": "models/diaphragm.glb",
+      "poster": "models/diaphragm.png",
+      "motion": "models/diaphragm.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "叶片同步绕轴转动",
+        "中央孔径随之改变"
+      ],
+      "title": "光圈怎样调节进光量？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "形与材质",
+        "现代 艺术 雕塑 材质 陶土 石材 纸艺",
+        "产品与录屏",
+        "技术与系统",
+        "片头与章节",
+        "影像",
+        "光圈",
+        "相机",
+        "视频",
+        "摄影",
+        "摄像头",
+        "视觉",
+        "镜头",
+        "多模态",
+        "对焦"
+      ],
+      "thumb": "thumbnails/m-diaphragm.png"
+    }
+  },
+  "scenarios": {
+    "chapter": "片头与章节",
+    "quote": "人物与引语",
+    "evidence": "原帖与论文",
+    "demo": "产品与录屏",
+    "compare": "数据与成本",
+    "risk": "风险与授权",
+    "time": "时间与演进",
+    "tech": "技术与系统",
+    "verdict": "判断与结尾"
+  },
+  "categories": {
+    "card": "文字卡片",
+    "frame": "动画容器",
+    "prop": "小道具",
+    "model": "3D 模型"
+  },
+  "gestures": {
+    "lift": "轻托入画",
+    "stamp": "落印回弹",
+    "unfold": "从中展开",
+    "swing": "轻摆归正",
+    "focus": "推近定格",
+    "wipe": "双向开幕",
+    "iris": "圆形开合",
+    "arch": "自上揭开"
+  },
+  "styles": {
+    "archive": {
+      "name": "白底档案",
+      "aliases": "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+      "defaultItem": "blue-file",
+      "paper": "#F6F4EC",
+      "ink": "#101D31",
+      "muted": "#536173",
+      "rule": "#CDD1D3",
+      "panel": "#FFFEFB",
+      "a": "#1E54CE",
+      "b": "#DB472A",
+      "c": "#00796F",
+      "d": "#7C58A8",
+      "head": "\"Songti SC\",\"STSong\",\"Noto Serif CJK SC\",serif",
+      "digit": "Didot,\"Bodoni 72\",Baskerville,serif",
+      "kind": "档案",
+      "caption": "ARCHIVE",
+      "featured": [
+        "blue-file",
+        "index-note",
+        "red-press",
+        "m-sealpress",
+        "pencil",
+        "m-foliofile"
+      ],
+      "cardText": {
+        "font": "serif",
+        "ink": "101D31",
+        "blue": "1E54CE",
+        "card": "FFFEFB",
+        "parchment": "FFDE9D"
+      },
+      "treatment": "archive",
+      "defaults": {
+        "object": "blue-file",
+        "model": "m-foliofile",
+        "card": "index-note"
+      }
+    },
+    "classic": {
+      "name": "古典寓意",
+      "aliases": "古典寓意 古典书页 铜版画 书页 西方古典 博物馆 雕塑 帷幕",
+      "defaultItem": "compass",
+      "paper": "#F6F4EC",
+      "ink": "#101D31",
+      "muted": "#546278",
+      "rule": "#CDD1D3",
+      "panel": "#FFFDF8",
+      "a": "#164DC8",
+      "b": "#C83820",
+      "c": "#087464",
+      "d": "#7C58A8",
+      "head": "\"Songti SC\", \"STSong\", \"Noto Serif CJK SC\", serif",
+      "digit": "\"Baskerville\", \"Times New Roman\", serif",
+      "kind": "古典",
+      "caption": "CLASSIC",
+      "featured": [
+        "the-poet",
+        "velvet",
+        "index-hand",
+        "m-telegraph",
+        "booklet",
+        "compass",
+        "m-armillary",
+        "midnight",
+        "arch"
+      ],
+      "cardText": {
+        "font": "serif",
+        "ink": "101D31",
+        "blue": "1E54CE",
+        "card": "FFFEFB",
+        "parchment": "FFDE9D"
+      },
+      "treatment": "classic",
+      "defaults": {
+        "card": "calling",
+        "frame": "ebony",
+        "object": "weight",
+        "model": "m-armillary"
+      }
+    },
+    "portrait": {
+      "name": "YouTube 人像",
+      "aliases": "深色 人物 影棚 人像 视频 口播 片场 黄黑 标题",
+      "defaultItem": "spotlight",
+      "paper": "#0C1427",
+      "ink": "#FFFDF7",
+      "muted": "#AFBFD4",
+      "rule": "#32415B",
+      "panel": "#162039",
+      "a": "#FFDB1B",
+      "b": "#FFA564",
+      "c": "#71E7D2",
+      "d": "#ABBDF9",
+      "head": "\"PingFang SC\",\"Noto Sans CJK SC\",sans-serif",
+      "digit": "\"Helvetica Neue\",Arial,sans-serif",
+      "kind": "人像",
+      "caption": "PORTRAIT",
+      "featured": [
+        "host-study",
+        "yellow-tape",
+        "slate-board",
+        "m-sounddeck",
+        "spotlight",
+        "m-clapper"
+      ],
+      "cardText": {
+        "font": "sans",
+        "ink": "101829",
+        "blue": "161E47",
+        "card": "FFFFFC",
+        "parchment": "FFDA1B"
+      },
+      "treatment": "portrait",
+      "defaults": {
+        "object": "spotlight",
+        "model": "m-clapper",
+        "card": "yellow-tape"
+      }
+    },
+    "tech": {
+      "name": "克莱因蓝光学",
+      "aliases": "科技 光学实验室 克莱因蓝 IKB 蓝色 技术 晶体 棱镜 玻璃 折射 透镜",
+      "defaultItem": "opt-cube",
+      "paper": "#002FA7",
+      "ink": "#FFFFFF",
+      "muted": "#BCD5FF",
+      "rule": "#446FD5",
+      "panel": "#08267E",
+      "a": "#FFFFFF",
+      "b": "#A7D8FF",
+      "c": "#92F4ED",
+      "d": "#FFCFB3",
+      "head": "\"PingFang SC\",\"Noto Sans CJK SC\",sans-serif",
+      "digit": "\"Helvetica Neue\",Arial,sans-serif",
+      "kind": "科技",
+      "caption": "OPTICS",
+      "featured": [
+        "opt-cube",
+        "m-strata",
+        "opt-obsidian",
+        "m-rack",
+        "m-gripper",
+        "opt-iris",
+        "m-objective",
+        "opt-rise",
+        "opt-display",
+        "m-spectrum"
+      ],
+      "cardText": {
+        "font": "sans",
+        "ink": "031C61",
+        "blue": "002FA7",
+        "card": "FFFFFF",
+        "parchment": "BEE1FF"
+      },
+      "treatment": "tech",
+      "defaults": {
+        "card": "opt-obsidian",
+        "frame": "opt-display",
+        "object": "opt-cube",
+        "model": "m-strata"
+      }
+    },
+    "modern": {
+      "name": "形与材质",
+      "aliases": "现代 艺术 雕塑 材质 陶土 石材 纸艺",
+      "defaultItem": "forma-void",
+      "paper": "#F2EDE3",
+      "ink": "#281F19",
+      "muted": "#736352",
+      "rule": "#D0C8B9",
+      "panel": "#FFFCF3",
+      "a": "#7D222B",
+      "b": "#255E55",
+      "c": "#956735",
+      "d": "#635170",
+      "head": "\"Songti SC\", \"STSong\", serif",
+      "digit": "\"Bodoni 72\",Didot,serif",
+      "kind": "现代艺术",
+      "caption": "FORM",
+      "featured": [
+        "forma-void",
+        "m-poise",
+        "forma-linen",
+        "m-diaphragm",
+        "forma-arch",
+        "m-pleats",
+        "forma-pages",
+        "m-trefoil",
+        "forma-deckle"
+      ],
+      "cardText": {
+        "font": "serif",
+        "ink": "281F19",
+        "blue": "7D222B",
+        "card": "FFF8ED",
+        "parchment": "F2D9AD"
+      },
+      "treatment": "modern",
+      "defaults": {
+        "card": "forma-deckle",
+        "frame": "forma-walnut",
+        "object": "forma-void",
+        "model": "m-pleats"
+      }
+    }
+  },
+  "presets": {
+    "opening": {
+      "name": "资料快剪与拉远",
+      "group": "片头与标题",
+      "help": "先翻看单张材料，镜头拉远后汇成资料墙。按顺序放入来源图，数量单独填写。",
+      "shot": {
+        "id": "M10",
+        "scene": "motion",
+        "template": "opening",
+        "style": "archive",
+        "seconds": 6.6,
+        "layout": "full",
+        "series": "AI 年度观察",
+        "title": "产品、研究与使用",
+        "section": "资料快剪",
+        "note": "示例素材  /  演示排版与镜头运动",
+        "data": {
+          "left": "公开资讯",
+          "right": "研究记录",
+          "first": 12480,
+          "second": 3950
+        }
+      },
+      "poster": 0.36,
+      "capacity": 12,
+      "uses": [
+        "chapter",
+        "evidence"
+      ],
+      "aliases": "资料墙 开头 片头 原帖 新闻 论文 快切 推拉 片头动画",
+      "sources": [
+        "opt-cube",
+        "the-poet"
+      ]
+    },
+    "evidence": {
+      "name": "三组资料并排",
+      "group": "白板讲解",
+      "help": "每列首图放在最前。前三张按左中右排列，多余图片依次垫在后面。",
+      "shot": {
+        "id": "M11",
+        "scene": "motion",
+        "template": "evidence",
+        "style": "archive",
+        "seconds": 10.8,
+        "layout": "speaker",
+        "series": "AI 年度观察",
+        "title": "把三种证据放在一起看",
+        "section": "研究范围",
+        "note": "示例素材  /  演示排版与镜头运动",
+        "data": {
+          "summary": "产品发布与实际使用，差距有多大？",
+          "rows": [
+            [
+              "公开资讯",
+              "12,480",
+              "产品公告与原帖"
+            ],
+            [
+              "研究论文",
+              "3,950",
+              "会议与期刊"
+            ],
+            [
+              "平台使用",
+              "1,260",
+              "用量与支出"
+            ]
+          ]
+        },
+        "sectionNo": 0
+      },
+      "poster": 0.637,
+      "columns": [
+        "来源",
+        "数字或短名",
+        "说明"
+      ],
+      "limits": [
+        3,
+        3
+      ],
+      "capacity": 9,
+      "uses": [
+        "board",
+        "evidence"
+      ],
+      "aliases": "论文 信息 数据 截图 证据 三列",
+      "textColumns": true,
+      "sources": [
+        "opt-cube",
+        "the-poet"
+      ]
+    },
+    "chapter": {
+      "name": "六式章节扉页",
+      "group": "章节与转场",
+      "help": "章号决定右侧动作。也可以指定图案，或放入自己的主视觉。",
+      "shot": {
+        "id": "M05",
+        "scene": "motion",
+        "template": "chapter",
+        "style": "archive",
+        "seconds": 4.64,
+        "layout": "full",
+        "series": "AI 年度观察",
+        "title": "一个想法",
+        "section": "工作方式",
+        "note": "RYDER   /   FIELD NOTES",
+        "data": {
+          "index": 1,
+          "total": 6,
+          "secondLine": "如何变成作品？",
+          "period": "JAN — DEC"
+        }
+      },
+      "poster": 0.73,
+      "capacity": 3,
+      "uses": [
+        "chapter",
+        "turn"
+      ],
+      "aliases": "扉页 片头 章节封面 数字 章名"
+    },
+    "cover": {
+      "name": "封面标题入场",
+      "group": "片头与标题",
+      "help": "切换风格试排。人像和古典组可用透明主图，档案组可换三张图。",
+      "shot": {
+        "id": "M12",
+        "scene": "motion",
+        "template": "cover",
+        "style": "classic",
+        "seconds": 4.4,
+        "layout": "full",
+        "series": "AI 年度观察",
+        "title": "2026 年",
+        "section": "专题观察",
+        "note": "示例素材  /  演示排版与镜头运动",
+        "data": {
+          "secondLine": "AI 行业全景",
+          "strap": "年度盘点",
+          "tags": "产品  研究  成本"
+        }
+      },
+      "poster": 0.84,
+      "capacity": 3,
+      "uses": [
+        "chapter"
+      ],
+      "aliases": "标题 排版 横版 竖版 4:3 3:4",
+      "sourcesByStyle": {
+        "classic": [
+          "velvet",
+          "the-poet"
+        ],
+        "archive": [
+          "blue-file",
+          "index-hand",
+          "opt-cube",
+          "balance"
+        ],
+        "portrait": [
+          "host-study"
+        ]
+      }
+    },
+    "presenter": {
+      "name": "人物缩进与还原",
+      "group": "白板讲解",
+      "help": "人物轨与底板分开。换照片试构图，下载时一并保留进出小窗的关键帧。",
+      "shot": {
+        "id": "M13",
+        "scene": "motion",
+        "template": "presenter",
+        "style": "archive",
+        "seconds": 6.7,
+        "layout": "speaker",
+        "series": "AI 年度观察",
+        "title": "这些变化发生在哪一年？",
+        "section": "范围与线索",
+        "note": "示例素材  /  演示排版与镜头运动",
+        "data": {
+          "past": "此前",
+          "today": "今年",
+          "nextYear": "下一步",
+          "question": "值得回看的变化"
+        }
+      },
+      "poster": 0.62,
+      "capacity": 1,
+      "uses": [
+        "board",
+        "quote",
+        "turn"
+      ],
+      "aliases": "小窗 真人 缩放 人物缩放 人物缩小 人物放大 人物还原 人像缩放 口播 进出 同期声",
+      "sources": [
+        "opt-cube",
+        "the-poet"
+      ]
+    },
+    "handoff": {
+      "name": "板内连续换页",
+      "group": "白板讲解",
+      "help": "左侧从一张材料换到下一张，人物框与页眉保持静止。可换两张截图或原图。",
+      "shot": {
+        "id": "M14",
+        "scene": "motion",
+        "template": "handoff",
+        "style": "archive",
+        "seconds": 6.1,
+        "layout": "speaker",
+        "series": "AI 年度观察",
+        "title": "先看原始资料",
+        "section": "资料对照",
+        "note": "示例素材  /  演示排版与镜头运动",
+        "data": {
+          "secondLine": "再看实际变化",
+          "left": "原始记录",
+          "right": "变化走势"
+        }
+      },
+      "poster": 0.674,
+      "capacity": 2,
+      "uses": [
+        "board",
+        "evidence",
+        "turn"
+      ],
+      "aliases": "板内换幕 白板换幕 白板换页 白板转场 翻页 交接 滑动 前后 对比",
+      "sources": [
+        "opt-cube",
+        "the-poet"
+      ]
+    },
+    "magnify": {
+      "name": "局部推近与标注",
+      "group": "白板讲解",
+      "help": "从完整来源图推到选定位置。可以直接点画面里的细节设定放大中心。",
+      "shot": {
+        "id": "M15",
+        "scene": "motion",
+        "template": "magnify",
+        "style": "archive",
+        "seconds": 6.5,
+        "layout": "speaker",
+        "series": "AI 年度观察",
+        "title": "读清图里的关键细节",
+        "section": "细节核对",
+        "note": "示例素材  /  演示排版与镜头运动",
+        "data": {
+          "label": "重点区间",
+          "x": 67,
+          "y": 48,
+          "zoom": 2.4
+        }
+      },
+      "poster": 0.71,
+      "capacity": 1,
+      "uses": [
+        "board",
+        "evidence",
+        "demo"
+      ],
+      "aliases": "截图 放大 对焦 缩放",
+      "sources": [
+        "opt-cube",
+        "the-poet"
+      ]
+    },
+    "trend": {
+      "name": "双线联动追踪",
+      "group": "数据联动",
+      "help": "先画第一条线，再沿同一时间轴揭示第二条线。光标带动两组读数，末帧停在差值。",
+      "shot": {
+        "id": "M01",
+        "scene": "motion",
+        "template": "trend",
+        "style": "archive",
+        "seconds": 8,
+        "layout": "speaker",
+        "series": "AI 年度观察",
+        "title": "使用量与支出走向相同吗？",
+        "section": "同口径比较",
+        "note": "示例数据  /  仅作演示",
+        "data": {
+          "left": "使用量份额",
+          "right": "支出份额",
+          "unit": "%",
+          "rows": [
+            [
+              "一月",
+              39,
+              17
+            ],
+            [
+              "二月",
+              44,
+              19
+            ],
+            [
+              "三月",
+              43,
+              17
+            ],
+            [
+              "四月",
+              55,
+              24
+            ],
+            [
+              "五月",
+              58,
+              30
+            ],
+            [
+              "六月",
+              56,
+              38
+            ],
+            [
+              "七月",
+              61,
+              46
+            ],
+            [
+              "八月",
+              63,
+              52
+            ]
+          ]
+        },
+        "sectionNo": 3,
+        "months": [
+          1,
+          8
+        ]
+      },
+      "columns": [
+        "时间",
+        "曲线一",
+        "曲线二"
+      ],
+      "limits": [
+        2,
+        24
+      ],
+      "poster": 0.855,
+      "uses": [
+        "board",
+        "compare"
+      ],
+      "aliases": "图表 折线 走势"
+    },
+    "rank": {
+      "name": "排名交换",
+      "group": "数据联动",
+      "help": "按两列数值分别排序，轨迹跟随同一对象。并列的对象共享名次。",
+      "shot": {
+        "id": "M02",
+        "scene": "motion",
+        "template": "rank",
+        "style": "archive",
+        "seconds": 7,
+        "layout": "speaker",
+        "series": "AI 年度观察",
+        "title": "谁在下半年进入前三？",
+        "section": "排名变化",
+        "note": "示例数据  /  仅作演示",
+        "data": {
+          "left": "上半年",
+          "right": "下半年",
+          "unit": "万次",
+          "rows": [
+            [
+              "检索",
+              98,
+              104
+            ],
+            [
+              "写作",
+              87,
+              72
+            ],
+            [
+              "开发",
+              64,
+              133
+            ],
+            [
+              "视觉",
+              46,
+              95
+            ],
+            [
+              "翻译",
+              42,
+              49
+            ]
+          ]
+        },
+        "sectionNo": 3
+      },
+      "columns": [
+        "对象",
+        "前值",
+        "后值"
+      ],
+      "limits": [
+        2,
+        7
+      ],
+      "poster": 0.81,
+      "uses": [
+        "board",
+        "compare"
+      ],
+      "aliases": "图表 排名 柱状"
+    },
+    "share": {
+      "name": "双百格对比",
+      "group": "数据联动",
+      "help": "左右各用一百格表示自己的总量，保留小数。两个占比相差多少，按百分点计算。",
+      "shot": {
+        "id": "M03",
+        "scene": "motion",
+        "template": "share",
+        "style": "archive",
+        "seconds": 6,
+        "layout": "speaker",
+        "series": "AI 年度观察",
+        "title": "同一批任务，占用了多少资源？",
+        "section": "结构差异",
+        "note": "示例数据  /  仅作演示",
+        "data": {
+          "label": "自动任务",
+          "left": "请求次数",
+          "right": "处理字数",
+          "first": 23.5,
+          "second": 76
+        },
+        "sectionNo": 2
+      },
+      "poster": 0.89,
+      "uses": [
+        "board",
+        "compare"
+      ],
+      "aliases": "图表 结构 百分数"
+    },
+    "cost": {
+      "name": "量价与总支出",
+      "group": "数据联动",
+      "help": "按同一个基期计算单价、用量和支出。两张小图分开标尺，最后汇合到一笔账。",
+      "shot": {
+        "id": "M04",
+        "scene": "motion",
+        "template": "cost",
+        "style": "archive",
+        "seconds": 8,
+        "layout": "speaker",
+        "series": "AI 年度观察",
+        "title": "单价降了，支出为什么还在涨？",
+        "section": "成本变化",
+        "note": "示例数据  /  仅作演示",
+        "data": {
+          "price": "每千次单价",
+          "quantity": "用量（千次）",
+          "unit": "元",
+          "rows": [
+            [
+              "一月",
+              12,
+              100
+            ],
+            [
+              "二月",
+              10,
+              125
+            ],
+            [
+              "三月",
+              8,
+              121
+            ],
+            [
+              "四月",
+              8,
+              222
+            ],
+            [
+              "五月",
+              6,
+              318
+            ],
+            [
+              "六月",
+              5,
+              410
+            ]
+          ]
+        },
+        "sectionNo": 2
+      },
+      "columns": [
+        "时间",
+        "单价",
+        "用量"
+      ],
+      "limits": [
+        2,
+        18
+      ],
+      "poster": 0.86,
+      "uses": [
+        "board",
+        "compare"
+      ],
+      "aliases": "图表 单价 预算"
+    },
+    "review": {
+      "name": "交付与返工",
+      "group": "演示动画",
+      "help": "每次交付后重新验收，用目标位置与实际位置的差距决定是否继续修改。",
+      "shot": {
+        "id": "M07",
+        "scene": "motion",
+        "template": "review",
+        "style": "archive",
+        "seconds": 15.2,
+        "layout": "speaker",
+        "series": "AI 年度观察",
+        "title": "AI 改完了，谁来检查？",
+        "section": "交付与复查",
+        "note": "示例数据  /  仅作演示",
+        "data": {
+          "label": "标题出现位置",
+          "target": 63,
+          "rows": [
+            [
+              "出现太早",
+              25
+            ],
+            [
+              "还要再晚一点",
+              48
+            ],
+            [
+              "这次稍微过了",
+              79
+            ],
+            [
+              "位置正确",
+              63
+            ]
+          ]
+        },
+        "sectionNo": 1
+      },
+      "columns": [
+        "本轮反馈",
+        "位置 %"
+      ],
+      "limits": [
+        2,
+        5
+      ],
+      "poster": 0.655,
+      "uses": [
+        "board",
+        "demo"
+      ],
+      "aliases": "过程 反馈 循环 修改"
+    },
+    "gate": {
+      "name": "上线前的两条路径",
+      "group": "演示动画",
+      "help": "修复完成后出现两条路径，分别显示直接发布和经过确认的结果。",
+      "shot": {
+        "id": "M08",
+        "scene": "motion",
+        "template": "gate",
+        "style": "archive",
+        "seconds": 9.5,
+        "layout": "speaker",
+        "series": "AI 年度观察",
+        "title": "修复完成，可以直接发布吗？",
+        "section": "权限边界",
+        "note": "示例数据  /  仅作演示",
+        "data": {
+          "start": "服务报错",
+          "fix": "修复完成",
+          "check": "预览复查",
+          "approve": "负责人确认",
+          "release": "分批发布",
+          "bypass": "跳过确认",
+          "impact": "用户访问异常"
+        },
+        "sectionNo": 1
+      },
+      "poster": 0.89,
+      "uses": [
+        "risk",
+        "demo"
+      ],
+      "aliases": "分支 流程 风险 授权"
+    },
+    "verify": {
+      "name": "重复下单测试",
+      "group": "演示动画",
+      "help": "模拟重复点击，比较修复前后的记录数。预期数量决定最后的通过状态。",
+      "shot": {
+        "id": "M09",
+        "scene": "motion",
+        "template": "verify",
+        "style": "archive",
+        "seconds": 9.2,
+        "layout": "speaker",
+        "series": "AI 年度观察",
+        "title": "连续点击，结果会重复吗？",
+        "section": "自动验收",
+        "note": "示例数据  /  仅作演示",
+        "data": {
+          "button": "提交订单",
+          "label": "订单",
+          "clicks": 2,
+          "before": 2,
+          "after": 1,
+          "expected": 1
+        },
+        "sectionNo": 6
+      },
+      "poster": 0.392,
+      "uses": [
+        "demo",
+        "risk"
+      ],
+      "aliases": "自动化 下单"
+    },
+    "wipe": {
+      "name": "全屏翻页",
+      "group": "章节转场",
+      "help": "把整段透明转场叠在剪点上。遮满画面时切镜，头尾完全透出下方视频。",
+      "shot": {
+        "id": "M06",
+        "scene": "stinger",
+        "template": "wipe",
+        "style": "archive",
+        "seconds": 1.12,
+        "data": {
+          "direction": "left"
+        }
+      },
+      "poster": 0.39,
+      "uses": [
+        "turn"
+      ],
+      "aliases": "透明 转场 擦除"
+    },
+    "excerpt": {
+      "name": "摘录与原文核读",
+      "group": "原始资料",
+      "help": "换入原帖或论文截图，手动录入两行摘录和出处。重点词须在摘录中出现。",
+      "shot": {
+        "id": "M16",
+        "scene": "motion",
+        "template": "excerpt",
+        "style": "classic",
+        "seconds": 7.4,
+        "layout": "speaker",
+        "series": "Ryder 观察",
+        "title": "原文把范围限定在哪里？",
+        "section": "原始资料",
+        "note": "示意  /  请换成本期素材与出处",
+        "data": {
+          "author": "研究笔记",
+          "context": "方法说明 · 示例",
+          "line1": "只统计通过验收的任务",
+          "line2": "失败尝试另计",
+          "focus": "通过验收",
+          "qualification": "看清样本范围，再解释结果"
+        }
+      },
+      "poster": 0.86,
+      "uses": [
+        "quote",
+        "evidence",
+        "board",
+        "risk"
+      ],
+      "aliases": "访谈 摘录 引语 说法 引文 采访 证据 金句 引用 论文 原帖 公众号 KOL 判断 原始材料",
+      "capacity": 1
+    },
+    "milestones": {
+      "name": "节点与阶段演进",
+      "group": "时间线",
+      "help": "按顺序填写 2 至 5 个节点。标签是事件顺序，间距不代表经过的时间。可按行换图。",
+      "shot": {
+        "id": "M17",
+        "scene": "motion",
+        "template": "milestones",
+        "style": "archive",
+        "seconds": 8.8,
+        "layout": "speaker",
+        "series": "Ryder 观察",
+        "title": "试点到正式交付，变了什么？",
+        "section": "时间线",
+        "note": "示意  /  请换成本期素材与出处",
+        "data": {
+          "rows": [
+            [
+              "首次演示",
+              "生成初稿",
+              "展示一次成功结果"
+            ],
+            [
+              "小范围试用",
+              "人工复核",
+              "记录每次返工的原因"
+            ],
+            [
+              "正式交付",
+              "重复验证",
+              "同一任务再次运行"
+            ]
+          ]
+        }
+      },
+      "poster": 0.891,
+      "uses": [
+        "time",
+        "board",
+        "evidence",
+        "turn"
+      ],
+      "aliases": "发展历程 年度 转折 里程碑 进化 历史 回看 阶段 复盘 进度 年表 时间轴 季度 节点",
+      "capacity": 5,
+      "columns": [
+        "节点",
+        "阶段",
+        "变化"
+      ],
+      "limits": [
+        2,
+        5
+      ],
+      "textColumns": true,
+      "sources": [
+        "index-hand",
+        "booklet",
+        "red-press",
+        "opt-cube",
+        "balance"
+      ]
+    },
+    "reveal": {
+      "name": "同帧前后对照",
+      "group": "画面对比",
+      "help": "放入同画幅的前后两张截图，滑动分界线停在关键位置。原图按比例完整保留。",
+      "shot": {
+        "id": "M18",
+        "scene": "motion",
+        "template": "reveal",
+        "style": "modern",
+        "seconds": 5.8,
+        "layout": "speaker",
+        "series": "Ryder 观察",
+        "title": "改动究竟发生在哪一处？",
+        "section": "画面对比",
+        "note": "示意  /  请换成本期素材与出处",
+        "data": {
+          "left": "原始画面",
+          "right": "调整之后",
+          "split": 46,
+          "caption": "固定构图，只改变光线"
+        }
+      },
+      "poster": 0.56,
+      "uses": [
+        "demo",
+        "board",
+        "evidence"
+      ],
+      "aliases": "前后 版本 对照 实测 改动 效果 比较 原片 生成视频 UI 产品 录屏 同帧 分屏",
+      "capacity": 2
+    },
+    "distribution": {
+      "name": "样本散点与箱线图",
+      "group": "统计对比",
+      "help": "贴入同单位的逐次测量。用线性插值计算四分位数，须线到 1.5 倍四分位距内的样本。",
+      "shot": {
+        "id": "M19",
+        "scene": "motion",
+        "template": "distribution",
+        "style": "modern",
+        "seconds": 7.2,
+        "layout": "speaker",
+        "series": "Ryder 观察",
+        "title": "平均值藏住了什么？",
+        "section": "统计对比",
+        "note": "示意  /  请换成本期素材与出处",
+        "data": {
+          "unit": "秒",
+          "rows": [
+            [
+              "01",
+              3.1
+            ],
+            [
+              "02",
+              3.7
+            ],
+            [
+              "03",
+              4.1
+            ],
+            [
+              "04",
+              3.1
+            ],
+            [
+              "05",
+              3.4
+            ],
+            [
+              "06",
+              2.5
+            ],
+            [
+              "07",
+              3.9
+            ],
+            [
+              "08",
+              3.6
+            ],
+            [
+              "09",
+              3.4
+            ],
+            [
+              "10",
+              3.8
+            ],
+            [
+              "11",
+              4.5
+            ],
+            [
+              "12",
+              7.2
+            ],
+            [
+              "13",
+              3.2
+            ],
+            [
+              "14",
+              4.1
+            ],
+            [
+              "15",
+              10.9
+            ]
+          ]
+        }
+      },
+      "poster": 0.89,
+      "uses": [
+        "compare",
+        "board",
+        "tech"
+      ],
+      "aliases": "分位数 中位数 均值 箱体图 箱线图 异常值 分布 时延 抖动 延迟 评测 基准 测速 离群值",
+      "columns": [
+        "样本",
+        "用时"
+      ],
+      "limits": [
+        4,
+        60
+      ]
+    },
+    "dispatch": {
+      "name": "并行任务与汇总",
+      "group": "协作流程",
+      "help": "填入同时开始的各项耗时。动画按相对时长推进，最慢的一项决定何时汇总，不含调度开销。",
+      "shot": {
+        "id": "M20",
+        "scene": "motion",
+        "template": "dispatch",
+        "style": "tech",
+        "seconds": 7.2,
+        "layout": "speaker",
+        "series": "Ryder 观察",
+        "title": "这次任务要等谁完成？",
+        "section": "协作流程",
+        "note": "示意  /  请换成本期素材与出处",
+        "data": {
+          "start": "研究任务",
+          "finish": "交叉复核",
+          "unit": "秒",
+          "rows": [
+            [
+              "产品发布",
+              4
+            ],
+            [
+              "论文复现",
+              12
+            ],
+            [
+              "使用统计",
+              7
+            ]
+          ]
+        }
+      },
+      "poster": 0.7,
+      "uses": [
+        "tech",
+        "board",
+        "demo",
+        "risk"
+      ],
+      "aliases": "编排 多智能体 调度 任务交接 协作 Agent 分工 并发 系统架构 并行 耗时 瓶颈 等待 工作流",
+      "columns": [
+        "分支",
+        "耗时"
+      ],
+      "limits": [
+        2,
+        4
+      ]
+    },
+    "mechanism": {
+      "name": "三维结构与动作",
+      "group": "结构示意",
+      "help": "选择模型后替换动作说明。以三秒为一轮，镜头提供整体和推近两种尺度。三维示意与真机实测分开。",
+      "shot": {
+        "id": "M21",
+        "scene": "motion",
+        "template": "mechanism",
+        "style": "archive",
+        "seconds": 6,
+        "layout": "speaker",
+        "series": "Ryder 观察",
+        "title": "机械夹爪怎样拿起工件？",
+        "section": "结构示意",
+        "note": "示意  /  请换成本期素材与出处",
+        "data": {
+          "subject": "平行夹爪",
+          "action": "指面接触工件后再抬升",
+          "detail": "放回台面后松开",
+          "zoom": 1.18
+        },
+        "item": "m-gripper"
+      },
+      "poster": 0.72,
+      "uses": [
+        "tech",
+        "board",
+        "demo"
+      ],
+      "aliases": "具身智能 机器人 灵巧手 抓取 运动演示 硬件 大模型 机械臂 模型 结构 拆解 装置 机理 实物 细节 3D 三维"
+    }
+  },
+  "animationPreview": [
+    [
+      0.0,
+      "archive",
+      "opening"
+    ],
+    [
+      5.28,
+      "archive",
+      "presenter"
+    ],
+    [
+      9.84,
+      "archive",
+      "chapter"
+    ],
+    [
+      13.08,
+      "archive",
+      "evidence"
+    ],
+    [
+      19.0,
+      "archive",
+      "magnify"
+    ],
+    [
+      23.16,
+      "archive",
+      "handoff"
+    ],
+    [
+      26.96,
+      "archive",
+      "chapter"
+    ],
+    [
+      30.2,
+      "archive",
+      "trend"
+    ],
+    [
+      34.2,
+      "archive",
+      "cost"
+    ],
+    [
+      39.52,
+      "archive",
+      "chapter"
+    ],
+    [
+      42.76,
+      "archive",
+      "rank"
+    ],
+    [
+      46.6,
+      "archive",
+      "share"
+    ],
+    [
+      50.2,
+      "archive",
+      "chapter"
+    ],
+    [
+      53.44,
+      "archive",
+      "review"
+    ],
+    [
+      60.44,
+      "archive",
+      "chapter"
+    ],
+    [
+      63.68,
+      "archive",
+      "gate"
+    ],
+    [
+      68.6,
+      "archive",
+      "verify"
+    ],
+    [
+      73.48,
+      "archive",
+      "chapter"
+    ],
+    [
+      76.72,
+      "classic",
+      "cover"
+    ],
+    [
+      79.68,
+      "archive",
+      "cover"
+    ],
+    [
+      82.64,
+      "portrait",
+      "cover"
+    ],
+    [
+      85.6,
+      "tech",
+      "chapter"
+    ],
+    [
+      89.12,
+      "modern",
+      "chapter"
+    ]
+  ],
+  "coverStyles": [
+    "classic",
+    "archive",
+    "portrait"
+  ],
+  "previewOverrides": [
+    {
+      "seconds": 5.28
+    },
+    {
+      "seconds": 4.56
+    },
+    {
+      "seconds": 3.24
+    },
+    {
+      "seconds": 5.92,
+      "sectionNo": 1
+    },
+    {
+      "seconds": 4.16,
+      "sectionNo": 1
+    },
+    {
+      "seconds": 3.8,
+      "sectionNo": 1
+    },
+    {
+      "seconds": 3.24,
+      "title": "用量上升后",
+      "section": "成本变化",
+      "data": {
+        "index": 2,
+        "total": 6,
+        "secondLine": "单价还重要吗？",
+        "period": "JAN — JUN"
+      }
+    },
+    {
+      "seconds": 4.0,
+      "sectionNo": 2
+    },
+    {
+      "seconds": 5.32
+    },
+    {
+      "seconds": 3.24,
+      "title": "预算流向了",
+      "section": "使用结构",
+      "data": {
+        "index": 3,
+        "total": 6,
+        "secondLine": "哪些工具？",
+        "period": "MAR — NOV"
+      }
+    },
+    {
+      "seconds": 3.84
+    },
+    {
+      "seconds": 3.6,
+      "sectionNo": 3
+    },
+    {
+      "seconds": 3.24,
+      "title": "一条修改意见",
+      "section": "制作流程",
+      "data": {
+        "index": 4,
+        "total": 6,
+        "secondLine": "要来回几次？",
+        "period": "PRODUCTION"
+      }
+    },
+    {
+      "seconds": 7.0,
+      "sectionNo": 4
+    },
+    {
+      "seconds": 3.24,
+      "title": "谁来确认",
+      "section": "交付验收",
+      "data": {
+        "index": 5,
+        "total": 6,
+        "secondLine": "结果没有出错？",
+        "period": "REVIEW"
+      }
+    },
+    {
+      "seconds": 4.92,
+      "sectionNo": 5
+    },
+    {
+      "seconds": 4.88,
+      "sectionNo": 5
+    },
+    {
+      "seconds": 3.24,
+      "title": "哪些工作",
+      "section": "下一步",
+      "data": {
+        "index": 6,
+        "total": 6,
+        "secondLine": "可以先交出去？",
+        "period": "2026 — 2027"
+      }
+    },
+    {
+      "seconds": 2.96
+    },
+    {
+      "style": "archive",
+      "seconds": 2.96
+    },
+    {
+      "style": "portrait",
+      "seconds": 2.96
+    },
+    {
+      "style": "tech",
+      "seconds": 3.52,
+      "title": "光线穿过",
+      "section": "光路",
+      "data": {
+        "index": 1,
+        "total": 2,
+        "secondLine": "一组透镜",
+        "period": "OPTICS"
+      },
+      "item": "m-objective",
+      "plate": "object"
+    },
+    {
+      "style": "modern",
+      "seconds": 3.52,
+      "title": "折叠与展开",
+      "section": "设计",
+      "data": {
+        "index": 2,
+        "total": 2,
+        "secondLine": "形状如何改变",
+        "period": "FORM"
+      },
+      "item": "m-pleats",
+      "plate": "object"
+    }
+  ],
+  "chapterPlates": {
+    "papers": {
+      "name": "三张资料叠放",
+      "title": "一个想法",
+      "secondLine": "如何变成作品？",
+      "section": "工作方式",
+      "period": "JAN — DEC"
+    },
+    "charts": {
+      "name": "量价双图联动",
+      "title": "用量上升后",
+      "secondLine": "单价还重要吗？",
+      "section": "成本变化",
+      "period": "JAN — JUN"
+    },
+    "orbit": {
+      "name": "环绕点阵地球",
+      "title": "预算流向了",
+      "secondLine": "哪些工具？",
+      "section": "使用结构",
+      "period": "MAR — NOV"
+    },
+    "film": {
+      "name": "胶片与画面",
+      "title": "一条修改意见",
+      "secondLine": "要来回几次？",
+      "section": "制作流程",
+      "period": "PRODUCTION"
+    },
+    "file": {
+      "name": "翻档盖章",
+      "title": "谁来确认",
+      "secondLine": "结果没有出错？",
+      "section": "交付验收",
+      "period": "REVIEW"
+    },
+    "calendar": {
+      "name": "日历翻年",
+      "title": "哪些工作",
+      "secondLine": "可以先交出去？",
+      "section": "下一步",
+      "period": "2026 — 2027"
+    }
+  },
+  "boardEntries": {
+    "next": "向后翻看",
+    "back": "回看上一页",
+    "rise": "向上揭示",
+    "focus": "局部展开"
+  },
+  "collections": {
+    "chapter": "封面与开场",
+    "turn": "章节与转场",
+    "board": "白板讲解",
+    "evidence": "原帖与资料",
+    "compare": "数据图表",
+    "demo": "产品演示",
+    "quote": "人物与引语",
+    "risk": "判断与结尾",
+    "tech": "技术与系统",
+    "time": "时间与演进"
+  },
+  "sequences": {
+    "study": {
+      "label": "论文与原话核读",
+      "use": "evidence",
+      "style": "archive",
+      "matches": "原帖 采访 访谈 论据 论文 研究 原文 引文 引语 引用 原话 KOL 厂商 转述 证据 报告 PDF 阅读 样本 分布 箱线图",
+      "templates": [
+        "excerpt",
+        "magnify",
+        "distribution"
+      ],
+      "entries": [
+        "focus",
+        "next"
+      ],
+      "assets": [
+        "m-sounddeck",
+        "index-note",
+        "pencil",
+        "m-sealpress"
+      ],
+      "guide": "先保留出处，推近改变判断的限定词，再看样本分布。缺原文时先补真实资料。",
+      "header": {
+        "badge": "研读",
+        "series": "研究笔记",
+        "sectionNo": 1
+      },
+      "custom": {
+        "excerpt": {
+          "title": "用时统计包括哪些步骤？",
+          "data": {
+            "line1": "只统计成功交付的用时",
+            "line2": "排队时间另计",
+            "focus": "成功交付",
+            "qualification": "先核对计时范围"
+          },
+          "samples": [
+            "demo-report"
+          ]
+        },
+        "magnify": {
+          "title": "哪两个任务花的时间最长？",
+          "data": {
+            "x": 71,
+            "y": 56,
+            "zoom": 1.85,
+            "label": "12号和15号任务都超过6秒"
+          },
+          "samples": [
+            "demo-report"
+          ]
+        },
+        "distribution": {
+          "title": "交付时间有多大差别？"
+        }
+      }
+    },
+    "builder": {
+      "label": "产品实测与返工",
+      "use": "demo",
+      "style": "archive",
+      "matches": "软件 编程 代码 网页 网站 产品 上线 演示 对比 需求 返工 反馈 反复 改版 对照 录屏 视频生成 改稿 测试 复测 修改 前后",
+      "templates": [
+        "reveal",
+        "review",
+        "verify"
+      ],
+      "entries": [
+        "next",
+        "rise"
+      ],
+      "assets": [
+        "slate-board",
+        "m-diaphragm",
+        "m-clapper",
+        "m-sealpress"
+      ],
+      "guide": "同一机位对齐前后两版，保留一次返工，最后拿同一条件复测。",
+      "header": {
+        "badge": "试用",
+        "series": "产品实测",
+        "sectionNo": 1
+      },
+      "custom": {
+        "verify": {
+          "title": "新版网页连续提交，会重复发布吗？",
+          "data": {
+            "button": "发布网页",
+            "label": "发布单"
+          }
+        }
+      }
+    },
+    "economics": {
+      "label": "用量与成本拆解",
+      "use": "compare",
+      "style": "archive",
+      "matches": "商业 收益 支出 成本 账单 价格 单价 降价 量价 消费 收入 Token 预算 用量 份额 对比 排名 占比",
+      "templates": [
+        "cost",
+        "share",
+        "rank"
+      ],
+      "entries": [
+        "focus",
+        "back"
+      ],
+      "assets": [
+        "receipt",
+        "m-balance",
+        "m-rack",
+        "index-note"
+      ],
+      "guide": "先连动单价和总账，说明分母，再看同一批对象的位次变化。",
+      "header": {
+        "badge": "商业",
+        "series": "成本分析",
+        "sectionNo": 1
+      }
+    },
+    "machine": {
+      "label": "机理与实物验证",
+      "use": "tech",
+      "style": "tech",
+      "matches": "具身智能 机械臂 灵巧手 夹爪 硬件 实物 机器人 运动 拆解 传感器 接触 抓取 机理 工作原理 VLA",
+      "templates": [
+        "mechanism",
+        "reveal",
+        "magnify"
+      ],
+      "entries": [
+        "next",
+        "focus"
+      ],
+      "assets": [
+        "m-gripper",
+        "m-diaphragm",
+        "m-objective",
+        "opt-iris"
+      ],
+      "guide": "模型解释运动，实拍对照结果，放大接触点。原型动作不能替代实测。",
+      "header": {
+        "badge": "拆解",
+        "series": "机械原理",
+        "sectionNo": 1
+      },
+      "custom": {
+        "reveal": {
+          "title": "工件在什么时候离开台面？",
+          "samples": [
+            "grip-rest",
+            "grip-lift"
+          ],
+          "data": {
+            "left": "初始位置",
+            "right": "夹持后抬升",
+            "caption": "用底座上沿判断工件是否离开台面",
+            "split": 48
+          }
+        },
+        "magnify": {
+          "title": "接触点在哪里？",
+          "samples": [
+            "grip-lift"
+          ],
+          "data": {
+            "label": "指垫与工件的接触面",
+            "x": 59,
+            "y": 57,
+            "zoom": 2.2
+          }
+        }
+      }
+    },
+    "agents": {
+      "label": "任务分工与授权",
+      "use": "tech",
+      "style": "tech",
+      "matches": "多智能体 任务 分工 交接 工具 协作 系统 架构 并发 并行 调度 云端 流程 权限 授权 审批 风险 安全",
+      "context": "AI 大模型 Agent 智能体",
+      "templates": [
+        "dispatch",
+        "gate",
+        "verify"
+      ],
+      "entries": [
+        "rise",
+        "next"
+      ],
+      "assets": [
+        "m-rack",
+        "m-lock",
+        "m-database",
+        "m-chip"
+      ],
+      "guide": "追踪一次任务分工与汇总，明确谁能放行，保留验证步骤。",
+      "header": {
+        "badge": "流程",
+        "series": "智能体协作",
+        "sectionNo": 1
+      },
+      "custom": {
+        "dispatch": {
+          "title": "修一次线上故障，要等哪一步？",
+          "data": {
+            "start": "重复下单",
+            "finish": "核对结果",
+            "rows": [
+              [
+                "查看日志",
+                4
+              ],
+              [
+                "复现问题",
+                12
+              ],
+              [
+                "核查配置",
+                7
+              ]
+            ]
+          }
+        },
+        "gate": {
+          "data": {
+            "start": "订单重复",
+            "impact": "用户可能重复下单"
+          }
+        }
+      }
+    },
+    "year": {
+      "label": "年度回顾与时间线",
+      "use": "time",
+      "style": "archive",
+      "matches": "时间线 演进 年度 盘点 编年史 回顾 发展 节点 趋势 月份 时间轴 季度 里程碑 年终 历程 大事记",
+      "templates": [
+        "opening",
+        "evidence",
+        "milestones",
+        "trend"
+      ],
+      "entries": [
+        null,
+        "rise",
+        "focus"
+      ],
+      "assets": [
+        "m-foliofile",
+        "m-telegraph",
+        "dossier",
+        "m-hourglass"
+      ],
+      "guide": "开场汇聚材料，说明证据范围，再用关键节点解释同一口径的趋势。",
+      "header": {
+        "badge": "2026",
+        "series": "AI 年度观察",
+        "sectionNo": 0
+      }
+    },
+    "opinion": {
+      "label": "人物观点与检验",
+      "use": "quote",
+      "style": "modern",
+      "matches": "人物 观点 预测 个人 判断 承诺 评论 口播 复盘 证伪 复核 兑现",
+      "templates": [
+        "excerpt",
+        "milestones",
+        "gate"
+      ],
+      "entries": [
+        "next",
+        "focus"
+      ],
+      "assets": [
+        "m-sounddeck",
+        "m-sealpress",
+        "m-poise",
+        "forma-turn"
+      ],
+      "guide": "先把谁说了什么放回原文，再看时间条件，给出分歧和判断依据。",
+      "header": {
+        "badge": "观点",
+        "series": "回看与验证",
+        "sectionNo": 1
+      },
+      "custom": {
+        "excerpt": {
+          "title": "当初说的自动化包括上线吗？",
+          "data": {
+            "author": "产品团队",
+            "context": "发布说明 · 虚构示例",
+            "line1": "修复后自动生成预览",
+            "line2": "正式上线先经人工审核",
+            "focus": "人工审核",
+            "qualification": "先分清预览和发布"
+          },
+          "samples": [
+            "demo-release"
+          ]
+        },
+        "milestones": {
+          "title": "从试用到上线，权限怎样变化？",
+          "data": {
+            "rows": [
+              [
+                "初期",
+                "只读",
+                "先定位出错的页面"
+              ],
+              [
+                "试用期",
+                "改测试环境",
+                "自动生成预览"
+              ],
+              [
+                "正式版",
+                "人工放行",
+                "核对预览后再发布"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "intro": {
+      "label": "封面与章节衔接",
+      "use": "chapter",
+      "style": "classic",
+      "matches": "封面 开头 片头 开场 章页 转场 章节 片内 过渡 快剪 资料墙 翻页 换幕",
+      "templates": [
+        "opening",
+        "chapter",
+        "wipe"
+      ],
+      "entries": [
+        null,
+        null
+      ],
+      "assets": [
+        "the-poet",
+        "velvet",
+        "m-armillary",
+        "m-clapper"
+      ],
+      "guide": "资料快剪可作冷开场，章节与转场按剪点选用，保留独立的固定片头。",
+      "header": {
+        "badge": "开场",
+        "series": "专题观察",
+        "sectionNo": 1
+      },
+      "custom": {
+        "chapter": {
+          "data": {
+            "period": "制作流程"
+          }
+        }
+      }
+    }
+  },
+  "palette": {
+    "stock": "F6F4EC",
+    "card": "FFFEFB",
+    "ink": "101D31",
+    "blue": "1E54CE",
+    "vermilion": "DB472A",
+    "muted": "536173",
+    "teal": "00796F",
+    "sheetEdge": "E5E3DA",
+    "rule": "CED1D0",
+    "wine": "A82F27",
+    "parchment": "FFDE9D"
+  },
+  "captions": {
+    "base": "Ryder｜黑底粗白 · AI 红",
+    "background": "101010",
+    "alpha": 0.925,
+    "text": "EEEEEE",
+    "ai": "E60000",
+    "fontSizeAt1080": 57,
+    "fontFamily": "PingFang SC",
+    "fontWeight": "900",
+    "lineHeight": 1.12,
+    "paddingX": 17,
+    "paddingY": 10,
+    "radius": 0,
+    "strokeWidth": 1.7,
+    "maxLines": 1,
+    "keywords": {
+      "数字": {
+        "color": "FFDA73",
+        "fontSizeScale": 1.04,
+        "strokeWidth": 1.7
+      },
+      "对象": {
+        "color": "75D8FF",
+        "fontSizeScale": 1.025,
+        "strokeWidth": 1.8
+      },
+      "动作": {
+        "color": "FFBA84",
+        "fontSizeScale": 1.025,
+        "strokeWidth": 1.8
+      },
+      "判断": {
+        "color": "C9B0FF",
+        "fontSizeScale": 1.025,
+        "strokeWidth": 1.65
+      },
+      "结果": {
+        "color": "75EBC1",
+        "fontSizeScale": 1.03,
+        "strokeWidth": 1.6
+      },
+      "变化": {
+        "color": "B2E789",
+        "fontSizeScale": 1.03,
+        "strokeWidth": 1.75
+      },
+      "风险": {
+        "color": "FF9CA8",
+        "fontSizeScale": 1.02,
+        "strokeWidth": 1.85
+      }
+    }
+  },
+  "transitions": {
+    "next": {
+      "label": "沿右侧翻页",
+      "use": "从问题翻到下一份证据",
+      "sound": "F01"
+    },
+    "back": {
+      "label": "反向回翻",
+      "use": "回看原始条件和前一版",
+      "sound": "F01"
+    },
+    "rise": {
+      "label": "托起新一层",
+      "use": "从图表进入拆解或明细",
+      "sound": "F06"
+    },
+    "hold": {
+      "label": "保留主体",
+      "use": "同一对象继续讲解，只换注释",
+      "sound": "F02"
+    }
+  },
+  "canvas": {
+    "width": 1620,
+    "height": 1080,
+    "inheritTimeline": true,
+    "board": [
+      76,
+      214,
+      945,
+      632
+    ],
+    "speaker": [
+      1100,
+      220,
+      440,
+      600
+    ],
+    "caption": [
+      38,
+      945,
+      1544,
+      86
+    ],
+    "fps": 50,
+    "speakerMat": 12,
+    "ruleY": 922,
+    "layout": "height-anchored",
+    "stageClip": [
+      12,
+      206,
+      1063,
+      658
+    ],
+    "paperNoise": [
+      540,
+      360,
+      314159
+    ],
+    "sourceCenter": 0.4666666667
+  },
+  "type": {
+    "chapterNumber": 157,
+    "chapterTitle": 103,
+    "chapterLeading": 129,
+    "boardTitle": 55,
+    "captionNote": 24,
+    "boardResult": 42,
+    "series": 35,
+    "section": 26
+  },
+  "card": {
+    "maxWidth": 1310,
+    "maxHeight": 905,
+    "textHeight": 0.35,
+    "textWidth": 0.1,
+    "detailScale": 0.61,
+    "titleLift": 0.45,
+    "detailDrop": 0.66,
+    "minimumScale": 0.64
+  },
+  "fonts": {
+    "serif": "STSongti-SC-Black",
+    "numerals": "Didot-Bold",
+    "latin": "Baskerville-SemiBold",
+    "sans": "PingFangSC-Semibold"
+  },
+  "defaultItems": {
+    "board": "letter",
+    "chapter": "dossier",
+    "card": "calling",
+    "focus": "lens",
+    "object": "weight",
+    "frame": "ebony",
+    "model": "m-armillary"
+  },
+  "motion": {
+    "speakerEaseSeconds": 0.56,
+    "titleRevealSeconds": 0.58,
+    "chapterInSeconds": 0.22,
+    "chapterOutSeconds": 0.36,
+    "speakerReturnSeconds": 0.56,
+    "boardTurnSeconds": 0.95,
+    "boardTitleSeconds": 0.6,
+    "chapterLeafSeconds": 0.67,
+    "chapterRuleSeconds": 0.57,
+    "titleStepSeconds": 0.115,
+    "objectInSeconds": 0.48,
+    "objectOutSeconds": 0.36,
+    "grainAlpha": 0.044
+  },
+  "scenes": {
+    "chapter": "章节扉页",
+    "board": "白板 · 留空、纸品、原图或数值对照",
+    "focus": "人物旁透明重点词",
+    "card": "透明纸卡",
+    "object": "透明道具",
+    "proof": "全库素材图鉴",
+    "caption": "单句字幕样张（只供校对）",
+    "frame": "镂空画框 · 原图或录屏",
+    "model": "三维器物 · 透明循环",
+    "motion": "可编辑联动动画",
+    "stinger": "透明章节转场"
+  },
+  "artworkSource": "GPT Image 为 Ryder 工作台生成的透明原图",
+  "audioSource": "Ryder 固定片头和自制拟音，独立分轨。配乐版与无声原片加 WAV 二选一。",
+  "web": true
+}
