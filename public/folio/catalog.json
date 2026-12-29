@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "2.6",
+  "revision": "2.7",
   "items": {
     "sealed": {
       "label": "火漆信封",
@@ -6391,18 +6391,18 @@
     "heatmap": {
       "name": "矩阵热力对读",
       "group": "数据可视化",
-      "help": "按行聚焦并标出每列最高值。色阶固定从零到统一上限，可与立体矩阵共用一张数据表。",
+      "help": "每行显示一组结果，逐项标出最高分。进入下一幕时沿用矩阵位置。",
       "shot": {
         "id": "M28",
         "scene": "motion",
         "template": "heatmap",
         "style": "archive",
-        "seconds": 8,
+        "seconds": 7.2,
         "layout": "full",
         "series": "模型选择",
-        "title": "换一种任务，排名还一样吗？",
-        "section": "任务得分",
-        "note": "示例数据  /  各列使用同一评分标准",
+        "title": "换一种任务，领先的还是同一个模型吗？",
+        "section": "分项评测",
+        "note": "示例数据  /  各项满分相同",
         "data": {
           "a": "检索",
           "b": "改写",
@@ -6411,34 +6411,35 @@
           "ceiling": 100,
           "rows": [
             [
-              "方案甲",
+              "模型 A",
               92,
               68,
               75
             ],
             [
-              "方案乙",
+              "模型 B",
               80,
               91,
               81
             ],
             [
-              "方案丙",
+              "模型 C",
               68,
               74,
               95
             ],
             [
-              "方案丁",
+              "模型 D",
               87,
               83,
               88
             ]
           ],
           "cues": "自动"
-        }
+        },
+        "badge": "案例"
       },
-      "poster": 0.68,
+      "poster": 0.79,
       "uses": [
         "compare",
         "board"
@@ -6470,49 +6471,50 @@
     "tradeoff": {
       "name": "双指标散点追踪",
       "group": "数据可视化",
-      "help": "用同一组点比较两项指标。镜头沿表格顺序移动，辅助线给出真实坐标，重叠点也可逐一查看。",
+      "help": "圆点按两项实测值定位。逐项追踪后，比较得分最高的两项。重合点可按表格顺序逐一查看。",
       "shot": {
         "id": "M29",
         "scene": "motion",
         "template": "tradeoff",
         "style": "archive",
-        "seconds": 8,
+        "seconds": 10.2,
         "layout": "full",
         "series": "模型选择",
-        "title": "响应越慢，复核得分就越高吗？",
-        "section": "性能权衡",
-        "note": "示例数据  /  同一批复核任务",
+        "title": "复核分数再高一点，要多等多久？",
+        "section": "响应时间",
+        "note": "示例数据  /  同一批任务的响应时间与复核得分",
         "data": {
           "xAxis": "响应时间",
           "xUnit": "秒",
-          "yAxis": "复核得分",
+          "yAxis": "复核",
           "yUnit": "分",
           "rows": [
             [
-              "方案甲",
+              "模型 A",
               0.8,
               75
             ],
             [
-              "方案乙",
+              "模型 B",
               1.5,
               81
             ],
             [
-              "方案丁",
+              "模型 D",
               2.1,
               88
             ],
             [
-              "方案丙",
+              "模型 C",
               4.6,
               95
             ]
           ],
           "cues": "自动"
-        }
+        },
+        "badge": "案例"
       },
-      "poster": 0.66,
+      "poster": 0.83,
       "uses": [
         "compare",
         "board"
@@ -6542,42 +6544,43 @@
     "funnel": {
       "name": "漏斗逐层看损耗",
       "group": "数据可视化",
-      "help": "按处理顺序输入同一批对象的剩余量。条宽对齐首行基数，分别给出本步流失与整体留存。",
+      "help": "每层宽度按实际剩余量计算。右侧保留本步转出的数量，最后汇合成待复核总数。",
       "shot": {
         "id": "M30",
         "scene": "motion",
         "template": "funnel",
         "style": "archive",
-        "seconds": 8,
+        "seconds": 9.6,
         "layout": "full",
-        "series": "自动化边界",
-        "title": "这批订单在哪一步停下？",
-        "section": "处理结果",
-        "note": "示例数据  /  同一批订单，各步均为剩余量",
+        "series": "自动核账",
+        "title": "哪一步转给人工的单据最多？",
+        "section": "逐层分流",
+        "note": "流程示意  /  同一批报销单，未自动入账的转交人工",
         "data": {
-          "unit": "笔",
+          "unit": "张",
           "rows": [
             [
-              "收到订单",
+              "收到单据",
               1000
             ],
             [
-              "识别成功",
+              "识别票面",
               920
             ],
             [
-              "核对一致",
+              "金额相符",
               704
             ],
             [
-              "自动通过",
+              "自动入账",
               668
             ]
           ],
           "cues": "自动"
-        }
+        },
+        "badge": "案例"
       },
-      "poster": 0.68,
+      "poster": 0.62,
       "uses": [
         "compare",
         "demo",
@@ -6651,7 +6654,8 @@
         6
       ],
       "capacity": 1,
-      "repeatLabels": true
+      "repeatLabels": true,
+      "legacy": true
     },
     "terminal": {
       "name": "指令与工具回执",
@@ -6708,7 +6712,8 @@
         5
       ],
       "textColumns": true,
-      "repeatLabels": true
+      "repeatLabels": true,
+      "legacy": true
     },
     "patch": {
       "name": "逐行对照修改",
@@ -6774,7 +6779,8 @@
       "columnLabels": [
         "before",
         "after"
-      ]
+      ],
+      "legacy": true
     },
     "trim": {
       "name": "视频时间轴局部替换",
@@ -6827,7 +6833,8 @@
             "居中铺满"
           ]
         ]
-      }
+      },
+      "legacy": true
     },
     "context": {
       "name": "上下文占用与释放",
@@ -6891,48 +6898,49 @@
     "strata": {
       "name": "界面展开为系统分层",
       "group": "平面转立体",
-      "help": "先展示完整界面，再绕轴展开。每层可替换名称与职责，第一层可换产品截图。",
+      "help": "提交后，界面随镜头倾斜，按处理顺序展开。点击动作只用于内置演示，可换成自己的截图。",
       "shot": {
         "id": "M36",
         "scene": "motion",
         "template": "strata",
         "style": "archive",
-        "seconds": 9,
+        "seconds": 10.8,
         "layout": "full",
-        "series": "自动化边界",
-        "title": "点一次提交，后台经过了哪几层？",
-        "section": "订单处理",
-        "note": "结构示意  /  从上到下为提交路径",
+        "series": "自动核账",
+        "title": "点下核对，一张报销单要过几关？",
+        "section": "处理流程",
+        "note": "流程示意  /  同一批报销单，未自动入账的转交人工",
         "data": {
           "rows": [
             [
-              "操作界面",
-              "用户确认提交"
+              "收到单据",
+              "接收本批报销单"
             ],
             [
-              "任务调度",
-              "给订单分配编号"
+              "识别票面",
+              "读出发票上的金额"
             ],
             [
-              "规则校验",
-              "拦截重复请求"
+              "金额相符",
+              "和申报金额比对"
             ],
             [
-              "持久化",
-              "保存唯一结果"
+              "自动入账",
+              "通过审批规则"
             ]
           ],
           "cues": "自动"
-        }
+        },
+        "badge": "案例"
       },
-      "poster": 0.7,
+      "poster": 0.53,
       "uses": [
         "tech",
         "demo",
         "board",
         "spatial"
       ],
-      "aliases": "2D转3D 2.5D 立体 爆炸图 技术栈 分层 系统架构 结构拆解 拆分 界面 图层 透视 exploded layers React Bits 后台结构 软件架构 技术架构 立体拆解 3D分层 原理图",
+      "aliases": "2D转3D 2.5D 立体 爆炸图 技术栈 分层 系统架构 结构拆解 拆分 界面 图层 透视 exploded layers React Bits 后台结构 软件架构 技术架构 立体拆解 3D分层 原理图 自动核账 报销 发票 财务对账 复核 动效分层 多幕 多幕动画",
       "labels": {},
       "columns": [
         "层名",
@@ -6948,18 +6956,18 @@
     "terrain": {
       "name": "热力图升成立体柱阵",
       "group": "平面转立体",
-      "help": "俯视矩阵倾斜后按数值升高，逐行亮出精确数值。统一上限控制色阶和高度，收尾可回到俯视。",
+      "help": "让平面分数按统一比例升高。选择「抽出第三列」可以把同一指标接到响应时间轴。",
       "shot": {
         "id": "M37",
         "scene": "motion",
         "template": "terrain",
         "style": "archive",
-        "seconds": 9,
+        "seconds": 9.6,
         "layout": "full",
         "series": "模型选择",
-        "title": "把三项得分放在一起看",
-        "section": "立体矩阵",
-        "note": "示例数据  /  柱高与得分成正比",
+        "title": "只看复核得分，模型之间差多少？",
+        "section": "提取指标",
+        "note": "示例数据  /  各项满分相同",
         "data": {
           "a": "检索",
           "b": "改写",
@@ -6968,42 +6976,43 @@
           "ceiling": 100,
           "rows": [
             [
-              "方案甲",
+              "模型 A",
               92,
               68,
               75
             ],
             [
-              "方案乙",
+              "模型 B",
               80,
               91,
               81
             ],
             [
-              "方案丙",
+              "模型 C",
               68,
               74,
               95
             ],
             [
-              "方案丁",
+              "模型 D",
               87,
               83,
               88
             ]
           ],
-          "endView": "flat",
+          "endView": "bars",
           "cues": "自动"
-        }
+        },
+        "badge": "案例"
       },
-      "poster": 0.59,
+      "poster": 0.52,
       "uses": [
         "compare",
         "tech",
         "board",
         "spatial"
       ],
-      "aliases": "立体矩阵 3D柱状图 立体柱阵 网格 高度 热力图 2D转3D 俯视 坐标 空间 视角 立体图表 Cubes visx 立体柱 三维柱状图 3D柱 热力图转3D 立体热力图",
+      "aliases": "立体矩阵 3D柱状图 立体柱阵 网格 高度 热力图 2D转3D 俯视 坐标 空间 视角 立体图表 Cubes visx 立体柱 三维柱状图 3D柱 热力图转3D 立体热力图 多幕 评估 同一指标 多幕转场 多幕动画 数据联动 两维比较",
       "labels": {
         "a": "指标一",
         "b": "指标二",
@@ -7023,6 +7032,10 @@
       ],
       "choices": {
         "endView": [
+          [
+            "bars",
+            "抽出第三列"
+          ],
           [
             "flat",
             "回到平面"
@@ -7091,7 +7104,8 @@
             "居中铺满"
           ]
         ]
-      }
+      },
+      "legacy": true
     },
     "units": {
       "name": "百格平面堆成立方体",
@@ -7132,37 +7146,38 @@
     "focus": {
       "name": "论点逐词聚焦",
       "group": "口播批注",
-      "help": "每个关键词配一条短批注。跟随口播移动取景框，让观众看见当前判断，最后保留完整论点。",
+      "help": "按顺序填写各步未通过的原因与处理方式。与漏斗原位衔接时自动带入对应数量，最后定位数量最多的一类。",
       "shot": {
         "id": "M40",
         "scene": "motion",
         "template": "focus",
         "style": "archive",
-        "seconds": 8,
+        "seconds": 9.6,
         "layout": "full",
-        "series": "自动化边界",
-        "title": "到底哪一步可以放心交给助手？",
-        "section": "上线条件",
-        "note": "判断依据  /  软件变更",
+        "series": "自动核账",
+        "title": "系统上线后，哪些单据还得人工看？",
+        "section": "复核原因",
+        "note": "流程示意  /  同一批报销单，未自动入账的转交人工",
         "data": {
           "rows": [
             [
-              "可复现",
-              "同一操作能再次触发问题"
+              "票面模糊",
+              "请经办人补传清晰原件"
             ],
             [
-              "可验证",
-              "改完后能自动检查结果"
+              "金额不符",
+              "保留人工核对金额这一步"
             ],
             [
-              "可回退",
-              "出现异常能恢复旧版"
+              "需要审批",
+              "交给对应负责人确认"
             ]
           ],
           "cues": "自动"
-        }
+        },
+        "badge": "案例"
       },
-      "poster": 0.56,
+      "poster": 0.83,
       "uses": [
         "quote",
         "risk",
@@ -7928,7 +7943,7 @@
       "label": "模型评测与取舍",
       "use": "compare",
       "style": "archive",
-      "matches": "评测 跑分 矩阵 热力图 立体柱阵 3D柱状图 散点图 性价比 双指标 响应时间 延迟 权衡 heatmap scatter benchmark 模型选型 评测对比 评测结果 模型比较 热力矩阵 矩阵比较 立体柱 立体图表 2D转3D柱状图 三维柱状图 热力图转3D",
+      "matches": "评测 跑分 矩阵 热力图 立体柱阵 3D柱状图 散点图 性价比 双指标 响应时间 延迟 权衡 heatmap scatter benchmark 模型选型 模型选择 模型评测 得分对比 对比得分 柱状图转散点图 评测对比 评测结果 模型比较 热力矩阵 矩阵比较 立体柱 立体图表 2D转3D柱状图 三维柱状图 热力图转3D",
       "templates": [
         "heatmap",
         "terrain",
@@ -7936,7 +7951,7 @@
       ],
       "entries": [
         "match",
-        "focus"
+        "match"
       ],
       "assets": [
         "m-chip",
@@ -7944,66 +7959,20 @@
         "m-strata",
         "lens"
       ],
-      "guide": "对齐同一批测试，沿单项得分展开立体矩阵，最后比较响应时间与复核效果。",
+      "guide": "先比较每项任务的第一名。抽出复核这一列，沿时间轴看多等几秒能多得几分。",
       "header": {
         "badge": "案例",
         "series": "模型选择",
         "sectionNo": 1
       },
-      "context": "平面转立体 3D"
-    },
-    "bugfix": {
-      "label": "从界面追到修复",
-      "use": "demo",
-      "style": "archive",
-      "matches": "产品演示 操作演示 点击路径 截图演示 多点导览 终端 回执 代码对比 修复 版本差异 修改前后 bug diff VibeCoding terminal 截图 产品截图 屏幕演示 热点定位 热点标注 录屏导览 逐步操作 代码修改 修改代码 前后代码 操作路径 运行日志 代码审查 故障排查 排错 控制台 调试",
-      "templates": [
-        "tour",
-        "terminal",
-        "patch"
-      ],
-      "entries": [
-        "focus",
-        "rise"
-      ],
-      "assets": [
-        "opt-display",
-        "index-note",
-        "m-telegraph",
-        "m-database"
-      ],
-      "guide": "从界面点到异常订单，展示工具如何复现，最后比较修复前后的判断条件。",
-      "header": {
-        "badge": "案例",
-        "series": "开发现场",
-        "sectionNo": 1
+      "context": "平面转立体 3D",
+      "custom": {
+        "terrain": {
+          "data": {
+            "endView": "bars"
+          }
+        }
       }
-    },
-    "footage": {
-      "label": "分镜定位与局部重做",
-      "use": "demo",
-      "style": "modern",
-      "matches": "视频编辑 视频生成 AI视频 剪辑 分镜 折页 三联画 折叠 三联屏 局部重做 局部编辑 时间轴 选区 修订镜头 2D翻折 AI生成视频 改镜头 修改镜头 选中片段 保留其他镜头 镜头重做 只改两秒 打开折页",
-      "templates": [
-        "hinge",
-        "trim"
-      ],
-      "entries": [
-        "focus"
-      ],
-      "assets": [
-        "m-clapper",
-        "slate-board",
-        "forma-pages",
-        "m-pleats"
-      ],
-      "guide": "先展开三个镜头确定位置，再框选时间轴上要重新生成的两秒。",
-      "header": {
-        "badge": "案例",
-        "series": "镜头修订",
-        "sectionNo": 1
-      },
-      "context": "平面转立体 3D"
     },
     "memory": {
       "label": "上下文与重复读取",
@@ -8035,15 +8004,15 @@
       "label": "从后台结构到上线判断",
       "use": "tech",
       "style": "archive",
-      "matches": "架构拆解 系统分层 爆炸图 立体拆解 技术栈 透视 2D界面 分层展开 漏斗 转化率 逐词聚焦 判断依据 关键词 上线判断 论点 金句 后台结构 技术架构 展开架构 3D分层 后台分层 UI分层 图层拆解 用户流失 论点聚焦 结论 结构展开",
+      "matches": "架构拆解 系统分层 爆炸图 立体拆解 技术栈 透视 2D界面 分层展开 漏斗 转化率 逐词聚焦 判断依据 关键词 上线判断 论点 金句 后台结构 技术架构 展开架构 3D分层 后台分层 UI分层 图层拆解 用户流失 论点聚焦 结论 结构展开 自动核账 报销 发票 财务对账 人工复核 产品演示 多幕动画 自动化率 对账差异 异常单据 单据核对 软件演示 票据 流程演示 审核流程 色带转环图 分流占比",
       "templates": [
         "strata",
         "funnel",
         "focus"
       ],
       "entries": [
-        "rise",
-        "next"
+        "match",
+        "match"
       ],
       "assets": [
         "m-strata",
@@ -8051,15 +8020,21 @@
         "blue-file",
         "pencil"
       ],
-      "guide": "展开一次提交的处理路径，核对订单逐步通过的数量，提炼上线前的三个条件。",
+      "guide": "同一批报销单从提交到入账。沿处理层看每步有多少张转交人工，最后放大最常见的例外。",
       "header": {
         "badge": "案例",
-        "series": "自动化边界",
+        "series": "自动核账",
         "sectionNo": 1
       },
       "context": "平面转立体 3D"
     }
   },
+  "reels": [
+    "benchmark",
+    "release",
+    "billing",
+    "memory"
+  ],
   "palette": {
     "stock": "F6F4EC",
     "card": "FFFEFB",
@@ -8252,13 +8227,5 @@
   },
   "artworkSource": "GPT Image 为 Ryder 工作台生成的透明原图",
   "audioSource": "Ryder 固定片头和自制拟音，独立分轨。配乐版与无声原片加 WAV 二选一。",
-  "web": true,
-  "reels": [
-    "benchmark",
-    "bugfix",
-    "billing",
-    "release",
-    "footage",
-    "memory"
-  ]
+  "web": true
 }
