@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "3.0",
+  "revision": "3.1",
   "items": {
     "sealed": {
       "label": "火漆信封",
@@ -3855,7 +3855,8 @@
       "uses": [
         "tech",
         "compare",
-        "demo"
+        "demo",
+        "hardware"
       ],
       "tags": [
         "芯片",
@@ -3889,6 +3890,7 @@
         "技术与系统",
         "数据与成本",
         "产品与录屏",
+        "AI 硬件",
         "芯片",
         "算力",
         "GPU",
@@ -4485,7 +4487,8 @@
       "uses": [
         "tech",
         "demo",
-        "risk"
+        "risk",
+        "hardware"
       ],
       "tags": [
         "机器人",
@@ -4522,6 +4525,7 @@
         "技术与系统",
         "产品与录屏",
         "风险与授权",
+        "AI 硬件",
         "机器人",
         "具身智能",
         "灵巧手",
@@ -4542,7 +4546,8 @@
       "uses": [
         "tech",
         "compare",
-        "demo"
+        "demo",
+        "hardware"
       ],
       "tags": [
         "算力",
@@ -4579,6 +4584,7 @@
         "技术与系统",
         "数据与成本",
         "产品与录屏",
+        "AI 硬件",
         "算力",
         "基础设施",
         "云计算",
@@ -4815,6 +4821,924 @@
         "对焦"
       ],
       "thumb": "thumbnails/m-diaphragm.png"
+    },
+    "m-gpu": {
+      "category": "model",
+      "style": "archive",
+      "label": "双风扇 GPU 显卡",
+      "uses": [
+        "hardware",
+        "tech",
+        "demo",
+        "compare"
+      ],
+      "tags": [
+        "GPU",
+        "显卡",
+        "图形处理器",
+        "独立显卡",
+        "PCIe",
+        "推理",
+        "显存",
+        "算力",
+        "显示卡",
+        "散热",
+        "风扇"
+      ],
+      "action": "双风扇加速，散热片与金手指转入视野",
+      "file": "models/gpu.glb",
+      "poster": "models/gpu.png",
+      "motion": "models/gpu.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "双风扇加速",
+        "散热片与金手指转入视野"
+      ],
+      "title": "显卡怎样把热量带走？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "AI 硬件",
+        "技术与系统",
+        "产品与录屏",
+        "数据与成本",
+        "GPU",
+        "显卡",
+        "图形处理器",
+        "独立显卡",
+        "PCIe",
+        "推理",
+        "显存",
+        "算力",
+        "显示卡",
+        "散热",
+        "风扇"
+      ],
+      "thumb": "thumbnails/m-gpu.png"
+    },
+    "m-cpu": {
+      "category": "model",
+      "style": "archive",
+      "label": "CPU 与处理器插座",
+      "uses": [
+        "hardware",
+        "tech",
+        "demo",
+        "compare"
+      ],
+      "tags": [
+        "CPU",
+        "处理器",
+        "中央处理器",
+        "电脑",
+        "芯片",
+        "计算核心",
+        "socket",
+        "主板",
+        "封装",
+        "针脚"
+      ],
+      "action": "处理器对准插座，触点贴合后再分离",
+      "file": "models/cpu.glb",
+      "poster": "models/cpu.png",
+      "motion": "models/cpu.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "处理器对准插座",
+        "触点贴合后再分离"
+      ],
+      "title": "CPU 怎样装进插座？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "AI 硬件",
+        "技术与系统",
+        "产品与录屏",
+        "数据与成本",
+        "CPU",
+        "处理器",
+        "中央处理器",
+        "电脑",
+        "芯片",
+        "计算核心",
+        "socket",
+        "主板",
+        "封装",
+        "针脚"
+      ],
+      "thumb": "thumbnails/m-cpu.png"
+    },
+    "m-cluster": {
+      "category": "model",
+      "style": "archive",
+      "label": "算力集群",
+      "uses": [
+        "hardware",
+        "tech",
+        "demo",
+        "compare"
+      ],
+      "tags": [
+        "集群",
+        "GPU集群",
+        "计算节点",
+        "机房",
+        "服务器",
+        "数据中心",
+        "云计算",
+        "算力",
+        "网络互联",
+        "多机训练",
+        "互联",
+        "训练",
+        "推理",
+        "cluster"
+      ],
+      "action": "信号从中间节点发出，沿两条连线返回",
+      "file": "models/cluster.glb",
+      "poster": "models/cluster.png",
+      "motion": "models/cluster.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "信号从中间节点发出",
+        "沿两条连线返回"
+      ],
+      "title": "多台服务器怎样互联？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "AI 硬件",
+        "技术与系统",
+        "产品与录屏",
+        "数据与成本",
+        "集群",
+        "GPU集群",
+        "计算节点",
+        "机房",
+        "服务器",
+        "数据中心",
+        "云计算",
+        "算力",
+        "网络互联",
+        "多机训练",
+        "互联",
+        "训练",
+        "推理",
+        "cluster"
+      ],
+      "thumb": "thumbnails/m-cluster.png"
+    },
+    "m-transceiver": {
+      "category": "model",
+      "style": "archive",
+      "label": "光模块与双芯光纤",
+      "uses": [
+        "hardware",
+        "tech",
+        "demo",
+        "compare"
+      ],
+      "tags": [
+        "光模块",
+        "光纤",
+        "光缆",
+        "光通信",
+        "光互连",
+        "插拔",
+        "收发器",
+        "互联",
+        "QSFP",
+        "LC",
+        "网络",
+        "光口",
+        "optical"
+      ],
+      "action": "两枚插芯对准光口，双芯接头推入再拔出",
+      "file": "models/transceiver.glb",
+      "poster": "models/transceiver.png",
+      "motion": "models/transceiver.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "两枚插芯对准光口",
+        "双芯接头推入再拔出"
+      ],
+      "title": "光纤接头怎样接入光模块？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "AI 硬件",
+        "技术与系统",
+        "产品与录屏",
+        "数据与成本",
+        "光模块",
+        "光纤",
+        "光缆",
+        "光通信",
+        "光互连",
+        "插拔",
+        "收发器",
+        "互联",
+        "QSFP",
+        "LC",
+        "网络",
+        "光口",
+        "optical"
+      ],
+      "thumb": "thumbnails/m-transceiver.png"
+    },
+    "m-server": {
+      "category": "model",
+      "style": "archive",
+      "label": "机架式服务器",
+      "uses": [
+        "hardware",
+        "tech",
+        "demo",
+        "compare"
+      ],
+      "tags": [
+        "服务器",
+        "server",
+        "双路机架",
+        "存储",
+        "机架服务器",
+        "算力",
+        "硬盘",
+        "热插拔",
+        "节点",
+        "机房",
+        "数据中心",
+        "托架",
+        "SSD"
+      ],
+      "action": "抽出硬盘托架，沿导轨推回盘位",
+      "file": "models/server.glb",
+      "poster": "models/server.png",
+      "motion": "models/server.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "抽出硬盘托架",
+        "沿导轨推回盘位"
+      ],
+      "title": "服务器里的硬盘怎样更换？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "AI 硬件",
+        "技术与系统",
+        "产品与录屏",
+        "数据与成本",
+        "服务器",
+        "server",
+        "双路机架",
+        "存储",
+        "机架服务器",
+        "算力",
+        "硬盘",
+        "热插拔",
+        "节点",
+        "机房",
+        "数据中心",
+        "托架",
+        "SSD"
+      ],
+      "thumb": "thumbnails/m-server.png"
+    },
+    "m-mainboard": {
+      "category": "model",
+      "style": "archive",
+      "label": "主板与内存插槽",
+      "uses": [
+        "hardware",
+        "tech",
+        "demo",
+        "compare"
+      ],
+      "tags": [
+        "主板",
+        "电路板",
+        "PCB",
+        "motherboard",
+        "内存",
+        "RAM",
+        "DIMM",
+        "内存条",
+        "电脑",
+        "电子元件",
+        "插槽",
+        "电路"
+      ],
+      "action": "内存条对齐卡槽，垂直落入插槽",
+      "file": "models/mainboard.glb",
+      "poster": "models/mainboard.png",
+      "motion": "models/mainboard.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "内存条对齐卡槽",
+        "垂直落入插槽"
+      ],
+      "title": "内存条怎样装进主板？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "AI 硬件",
+        "技术与系统",
+        "产品与录屏",
+        "数据与成本",
+        "主板",
+        "电路板",
+        "PCB",
+        "motherboard",
+        "内存",
+        "RAM",
+        "DIMM",
+        "内存条",
+        "电脑",
+        "电子元件",
+        "插槽",
+        "电路"
+      ],
+      "thumb": "thumbnails/m-mainboard.png"
+    },
+    "m-accelerator": {
+      "category": "model",
+      "style": "archive",
+      "label": "AI 加速模组",
+      "uses": [
+        "hardware",
+        "tech",
+        "demo",
+        "compare"
+      ],
+      "tags": [
+        "人工智能",
+        "AI",
+        "芯片",
+        "加速卡",
+        "AI加速器",
+        "GPU",
+        "加速芯片",
+        "加速模组",
+        "ASIC",
+        "算力",
+        "推理",
+        "封装",
+        "计算",
+        "加速板"
+      ],
+      "action": "计算与显存模组升起，露出下层承载板",
+      "file": "models/accelerator.glb",
+      "poster": "models/accelerator.png",
+      "motion": "models/accelerator.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "计算与显存模组升起",
+        "露出下层承载板"
+      ],
+      "title": "加速模组里有哪些部件？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "AI 硬件",
+        "技术与系统",
+        "产品与录屏",
+        "数据与成本",
+        "人工智能",
+        "AI",
+        "芯片",
+        "加速卡",
+        "AI加速器",
+        "GPU",
+        "加速芯片",
+        "加速模组",
+        "ASIC",
+        "算力",
+        "推理",
+        "封装",
+        "计算",
+        "加速板"
+      ],
+      "thumb": "thumbnails/m-accelerator.png"
+    },
+    "m-hbm": {
+      "category": "model",
+      "style": "archive",
+      "label": "HBM 堆叠显存",
+      "uses": [
+        "hardware",
+        "tech",
+        "demo",
+        "compare"
+      ],
+      "tags": [
+        "HBM",
+        "高带宽内存",
+        "高带宽显存",
+        "显存",
+        "堆叠",
+        "3D封装",
+        "存储",
+        "内存",
+        "DRAM",
+        "容量",
+        "芯片"
+      ],
+      "action": "多层存储裸片展开，沿垂直方向叠合",
+      "file": "models/hbm.glb",
+      "poster": "models/hbm.png",
+      "motion": "models/hbm.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "多层存储裸片展开",
+        "沿垂直方向叠合"
+      ],
+      "title": "高带宽内存怎样堆叠？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "AI 硬件",
+        "技术与系统",
+        "产品与录屏",
+        "数据与成本",
+        "HBM",
+        "高带宽内存",
+        "高带宽显存",
+        "显存",
+        "堆叠",
+        "3D封装",
+        "存储",
+        "内存",
+        "DRAM",
+        "容量",
+        "芯片"
+      ],
+      "thumb": "thumbnails/m-hbm.png"
+    },
+    "m-switch": {
+      "category": "model",
+      "style": "archive",
+      "label": "网络交换机",
+      "uses": [
+        "hardware",
+        "tech",
+        "demo",
+        "compare"
+      ],
+      "tags": [
+        "交换机",
+        "网口",
+        "服务器",
+        "网络交换",
+        "网络设备",
+        "网络拓扑",
+        "集群",
+        "带宽",
+        "延迟",
+        "端口",
+        "数据包",
+        "网线",
+        "switch"
+      ],
+      "action": "沿跳线传递信号，两组端口交换数据",
+      "file": "models/switch.glb",
+      "poster": "models/switch.png",
+      "motion": "models/switch.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "沿跳线传递信号",
+        "两组端口交换数据"
+      ],
+      "title": "交换机上的端口怎样相连？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "AI 硬件",
+        "技术与系统",
+        "产品与录屏",
+        "数据与成本",
+        "交换机",
+        "网口",
+        "服务器",
+        "网络交换",
+        "网络设备",
+        "网络拓扑",
+        "集群",
+        "带宽",
+        "延迟",
+        "端口",
+        "数据包",
+        "网线",
+        "switch"
+      ],
+      "thumb": "thumbnails/m-switch.png"
+    },
+    "m-user": {
+      "category": "model",
+      "style": "archive",
+      "label": "手机用户",
+      "uses": [
+        "people",
+        "quote",
+        "demo",
+        "chapter",
+        "risk"
+      ],
+      "tags": [
+        "用户",
+        "消费者",
+        "观众",
+        "客户",
+        "手机",
+        "应用",
+        "个人",
+        "人像",
+        "耳机",
+        "产品体验",
+        "需求",
+        "使用者",
+        "user"
+      ],
+      "action": "拿起手机，低头查看屏幕",
+      "file": "models/user.glb",
+      "poster": "models/user.png",
+      "motion": "models/user.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "拿起手机",
+        "低头查看屏幕"
+      ],
+      "title": "用户怎样使用产品？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "人物与组织",
+        "人物与引语",
+        "产品与录屏",
+        "片头与章节",
+        "风险与授权",
+        "用户",
+        "消费者",
+        "观众",
+        "客户",
+        "手机",
+        "应用",
+        "个人",
+        "人像",
+        "耳机",
+        "产品体验",
+        "需求",
+        "使用者",
+        "user"
+      ],
+      "thumb": "thumbnails/m-user.png"
+    },
+    "m-developer": {
+      "category": "model",
+      "style": "archive",
+      "label": "开发者",
+      "uses": [
+        "people",
+        "quote",
+        "demo",
+        "chapter",
+        "tech"
+      ],
+      "tags": [
+        "开发人员",
+        "开发者",
+        "程序员",
+        "开发工程师",
+        "软件工程师",
+        "工程师",
+        "写代码",
+        "编程",
+        "代码",
+        "研发",
+        "开发者工具",
+        "电脑",
+        "programmer",
+        "developer"
+      ],
+      "action": "目光转向电脑，双手交替敲击键盘",
+      "file": "models/developer.glb",
+      "poster": "models/developer.png",
+      "motion": "models/developer.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "目光转向电脑",
+        "双手交替敲击键盘"
+      ],
+      "title": "开发人员如何处理反馈？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "人物与组织",
+        "人物与引语",
+        "产品与录屏",
+        "片头与章节",
+        "技术与系统",
+        "开发人员",
+        "开发者",
+        "程序员",
+        "开发工程师",
+        "软件工程师",
+        "工程师",
+        "写代码",
+        "编程",
+        "代码",
+        "研发",
+        "开发者工具",
+        "电脑",
+        "programmer",
+        "developer"
+      ],
+      "thumb": "thumbnails/m-developer.png"
+    },
+    "m-team": {
+      "category": "model",
+      "style": "archive",
+      "label": "协作团队",
+      "uses": [
+        "people",
+        "quote",
+        "demo",
+        "chapter",
+        "risk",
+        "compare"
+      ],
+      "tags": [
+        "团队",
+        "团队协作",
+        "项目组",
+        "小组",
+        "同事",
+        "成员",
+        "讨论",
+        "组织",
+        "团队成员",
+        "多人",
+        "沟通",
+        "开会",
+        "合作",
+        "team"
+      ],
+      "action": "成员相继转向，中间成员点头回应",
+      "file": "models/team.glb",
+      "poster": "models/team.png",
+      "motion": "models/team.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "成员相继转向",
+        "中间成员点头回应"
+      ],
+      "title": "团队如何对齐判断？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "人物与组织",
+        "人物与引语",
+        "产品与录屏",
+        "片头与章节",
+        "风险与授权",
+        "数据与成本",
+        "团队",
+        "团队协作",
+        "项目组",
+        "小组",
+        "同事",
+        "成员",
+        "讨论",
+        "组织",
+        "团队成员",
+        "多人",
+        "沟通",
+        "开会",
+        "合作",
+        "team"
+      ],
+      "thumb": "thumbnails/m-team.png"
+    },
+    "m-company": {
+      "category": "model",
+      "style": "archive",
+      "label": "公司办公楼",
+      "uses": [
+        "people",
+        "quote",
+        "demo",
+        "chapter",
+        "risk",
+        "compare"
+      ],
+      "tags": [
+        "公司",
+        "企业",
+        "总部",
+        "组织",
+        "机构",
+        "大楼",
+        "办公楼",
+        "商业",
+        "大厂",
+        "创业公司",
+        "写字楼",
+        "升降机",
+        "company"
+      ],
+      "action": "电梯从入口上行，短暂停靠后返回",
+      "file": "models/company.glb",
+      "poster": "models/company.png",
+      "motion": "models/company.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "电梯从入口上行",
+        "短暂停靠后返回"
+      ],
+      "title": "公司的不同楼层怎样连接？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "人物与组织",
+        "人物与引语",
+        "产品与录屏",
+        "片头与章节",
+        "风险与授权",
+        "数据与成本",
+        "公司",
+        "企业",
+        "总部",
+        "组织",
+        "机构",
+        "大楼",
+        "办公楼",
+        "商业",
+        "大厂",
+        "创业公司",
+        "写字楼",
+        "升降机",
+        "company"
+      ],
+      "thumb": "thumbnails/m-company.png"
+    },
+    "m-agent": {
+      "category": "model",
+      "style": "archive",
+      "label": "AI 智能体",
+      "uses": [
+        "people",
+        "quote",
+        "demo",
+        "chapter",
+        "tech",
+        "risk"
+      ],
+      "tags": [
+        "AI",
+        "智能体",
+        "代理",
+        "机器人",
+        "助手",
+        "AI助手",
+        "助理",
+        "人机交互",
+        "人机协作",
+        "人工智能",
+        "智能助手",
+        "agent",
+        "agents"
+      ],
+      "action": "转头抬手，点头回应",
+      "file": "models/agent.glb",
+      "poster": "models/agent.png",
+      "motion": "models/agent.webm",
+      "seconds": 3,
+      "fps": 25,
+      "steps": [
+        "转头抬手",
+        "点头回应"
+      ],
+      "title": "智能体如何回应请求？",
+      "size": [
+        1024,
+        1024
+      ],
+      "keywords": [
+        "3D 模型",
+        "三维 GLB 循环",
+        "白底档案",
+        "白板 档案 年鉴 印章 红蓝 抽卡 纸张 资料 工作区",
+        "人物与组织",
+        "人物与引语",
+        "产品与录屏",
+        "片头与章节",
+        "技术与系统",
+        "风险与授权",
+        "AI",
+        "智能体",
+        "代理",
+        "机器人",
+        "助手",
+        "AI助手",
+        "助理",
+        "人机交互",
+        "人机协作",
+        "人工智能",
+        "智能助手",
+        "agent",
+        "agents"
+      ],
+      "thumb": "thumbnails/m-agent.png"
     }
   },
   "scenarios": {
@@ -4826,7 +5750,9 @@
     "risk": "风险与授权",
     "time": "时间与演进",
     "tech": "技术与系统",
-    "verdict": "判断与结尾"
+    "verdict": "判断与结尾",
+    "hardware": "AI 硬件",
+    "people": "人物与组织"
   },
   "categories": {
     "card": "文字卡片",
@@ -8471,6 +9397,330 @@
         "turn"
       ],
       "aliases": "残影 数字 回声 节奏 层叠 影子 标题 重复 叠加 透明"
+    },
+    "headline": {
+      "name": "肩后双词",
+      "kind": "overlay",
+      "group": "叠加动效",
+      "behind": true,
+      "matte": "#e75230",
+      "help": "两个关键词从肩后向两侧弹开，适合开场点题或对比。 剪辑时从下到上放原片、透明字层、抠像人物。",
+      "shot": {
+        "id": "L08",
+        "scene": "overlay",
+        "template": "headline",
+        "style": "archive",
+        "seconds": 3.2,
+        "data": {
+          "left": "算力",
+          "right": "时代",
+          "tone": "cream",
+          "anchor": 44,
+          "size": 100
+        }
+      },
+      "labels": {
+        "left": "左侧文字",
+        "right": "右侧文字",
+        "tone": "字色",
+        "anchor": "垂直位置 %",
+        "size": "字号比例 %"
+      },
+      "choices": {
+        "tone": [
+          [
+            "white",
+            "纯白"
+          ],
+          [
+            "cream",
+            "奶白"
+          ],
+          [
+            "lime",
+            "荧光黄"
+          ],
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      },
+      "font": "FolioGrotesk",
+      "poster": 0.55,
+      "uses": [
+        "behind",
+        "speech",
+        "quote",
+        "chapter"
+      ],
+      "aliases": "人物背后 人后大字 人后字幕 背景字幕 特殊字幕 花字 人像 遮挡 抠像 口播 人物主体 YouTube 油管 透明 标题 左右 对照 对比 肩膀 张开 成组 算力"
+    },
+    "billboard": {
+      "name": "大字升幕",
+      "kind": "overlay",
+      "group": "叠加动效",
+      "behind": true,
+      "matte": "#243cdf",
+      "help": "整行大字从人物身后升起，依次拉长定住。试试短英文、人名或产品名。 剪辑时从下到上放原片、透明字层、抠像人物。",
+      "shot": {
+        "id": "L09",
+        "scene": "overlay",
+        "template": "billboard",
+        "style": "archive",
+        "seconds": 3.6,
+        "data": {
+          "label": "AGENT",
+          "tone": "lime",
+          "anchor": 39,
+          "size": 100
+        }
+      },
+      "labels": {
+        "label": "文字或数字",
+        "tone": "字色",
+        "anchor": "垂直位置 %",
+        "size": "字号比例 %"
+      },
+      "choices": {
+        "tone": [
+          [
+            "white",
+            "纯白"
+          ],
+          [
+            "cream",
+            "奶白"
+          ],
+          [
+            "lime",
+            "荧光黄"
+          ],
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      },
+      "font": "FolioGrotesk",
+      "poster": 0.55,
+      "uses": [
+        "behind",
+        "speech",
+        "quote",
+        "chapter"
+      ],
+      "aliases": "人物背后 人后大字 人后字幕 背景字幕 特殊字幕 花字 人像 遮挡 抠像 口播 人物主体 YouTube 油管 透明 标题 英文 大标题 大字 上升 拉长 弹跳 发布 智能体"
+    },
+    "orbit": {
+      "name": "弧形环绕",
+      "kind": "overlay",
+      "group": "叠加动效",
+      "behind": true,
+      "matte": "#15382f",
+      "help": "每个字沿头顶的弧线入场，整句缓慢转动。适合短口号。 剪辑时从下到上放原片、透明字层、抠像人物。",
+      "shot": {
+        "id": "L10",
+        "scene": "overlay",
+        "template": "orbit",
+        "style": "archive",
+        "seconds": 4.2,
+        "data": {
+          "label": "BUILD • TEST • SHIP",
+          "tone": "lime",
+          "anchor": 38,
+          "size": 100
+        }
+      },
+      "labels": {
+        "label": "环绕短句",
+        "tone": "字色",
+        "anchor": "垂直位置 %",
+        "size": "字号比例 %"
+      },
+      "choices": {
+        "tone": [
+          [
+            "white",
+            "纯白"
+          ],
+          [
+            "cream",
+            "奶白"
+          ],
+          [
+            "lime",
+            "荧光黄"
+          ],
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      },
+      "font": "FolioGrotesk",
+      "poster": 0.55,
+      "uses": [
+        "behind",
+        "speech",
+        "quote",
+        "chapter"
+      ],
+      "aliases": "人物背后 人后大字 人后字幕 背景字幕 特殊字幕 花字 人像 遮挡 抠像 口播 人物主体 YouTube 油管 透明 标题 曲线 弧形 字环 环绕 旋转 圆弧 环形 头顶"
+    },
+    "cascade": {
+      "name": "数字叠浪",
+      "kind": "overlay",
+      "group": "叠加动效",
+      "behind": true,
+      "matte": "#ece8d9",
+      "help": "大号数字连同两层空心字错拍涌入，适合强调变化幅度。 剪辑时从下到上放原片、透明字层、抠像人物。",
+      "shot": {
+        "id": "L11",
+        "scene": "overlay",
+        "template": "cascade",
+        "style": "archive",
+        "seconds": 3.4,
+        "data": {
+          "label": "100×",
+          "tone": "blue",
+          "anchor": 48,
+          "size": 100
+        }
+      },
+      "labels": {
+        "label": "文字或数字",
+        "tone": "字色",
+        "anchor": "垂直位置 %",
+        "size": "字号比例 %"
+      },
+      "choices": {
+        "tone": [
+          [
+            "white",
+            "纯白"
+          ],
+          [
+            "cream",
+            "奶白"
+          ],
+          [
+            "lime",
+            "荧光黄"
+          ],
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      },
+      "font": "FolioGrotesk",
+      "poster": 0.55,
+      "uses": [
+        "behind",
+        "speech",
+        "quote",
+        "compare"
+      ],
+      "aliases": "人物背后 人后大字 人后字幕 背景字幕 特殊字幕 花字 人像 遮挡 抠像 口播 人物主体 YouTube 油管 透明 标题 数字 三层 描边 回声 层叠 虚实 指标 倍数 数据"
+    },
+    "margin": {
+      "name": "侧影手记",
+      "kind": "overlay",
+      "group": "叠加动效",
+      "behind": true,
+      "matte": "#b6d4d5",
+      "help": "两行标题错落出现，手绘笔触扫过下方。适合在口播结尾留一句话。 剪辑时从下到上放原片、透明字层、抠像人物。",
+      "shot": {
+        "id": "L12",
+        "scene": "overlay",
+        "template": "margin",
+        "style": "archive",
+        "seconds": 4,
+        "data": {
+          "first": "保持",
+          "second": "好奇",
+          "tone": "ink",
+          "anchor": 45,
+          "size": 100
+        }
+      },
+      "labels": {
+        "first": "第一行",
+        "second": "第二行",
+        "tone": "字色",
+        "anchor": "垂直位置 %",
+        "size": "字号比例 %"
+      },
+      "choices": {
+        "tone": [
+          [
+            "white",
+            "纯白"
+          ],
+          [
+            "cream",
+            "奶白"
+          ],
+          [
+            "lime",
+            "荧光黄"
+          ],
+          [
+            "blue",
+            "档案蓝"
+          ],
+          [
+            "red",
+            "朱印红"
+          ],
+          [
+            "ink",
+            "墨黑"
+          ]
+        ]
+      },
+      "font": "FolioSerif",
+      "poster": 0.55,
+      "uses": [
+        "behind",
+        "speech",
+        "quote",
+        "risk"
+      ],
+      "aliases": "人物背后 人后大字 人后字幕 背景字幕 特殊字幕 花字 人像 遮挡 抠像 口播 人物主体 YouTube 油管 透明 标题 人文 笔触 手写 书法 明朝体 侧面 侧影 金句 结尾"
     }
   },
   "animationPreview": [
@@ -8784,7 +10034,10 @@
     "risk": "判断与结尾",
     "tech": "技术与系统",
     "time": "时间与演进",
-    "speech": "字幕与标注"
+    "speech": "字幕与标注",
+    "hardware": "AI 硬件",
+    "people": "人物与组织",
+    "behind": "人后字幕"
   },
   "sequences": {
     "study": {
@@ -9381,6 +10634,207 @@
         "slate-board"
       ],
       "guide": "两张摄影作品分别用开幕和切片呈现，胶片过场对齐剪点，最后叠一行回声标题。"
+    },
+    "portrait": {
+      "label": "人后字幕组合",
+      "use": "behind",
+      "style": "archive",
+      "matches": "人后字幕 人物背后 背景字幕 抠像 大字 特殊字幕 人物遮挡 YouTube 油管 花字 文字环绕 人像",
+      "templates": [
+        "headline",
+        "billboard",
+        "orbit",
+        "cascade",
+        "margin"
+      ],
+      "entries": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "assets": [
+        "host-study"
+      ],
+      "guide": "任选一镜换上口播截图，试排后导出透明字层，放到原片与抠像人物之间。"
+    },
+    "compute": {
+      "label": "从显卡到集群",
+      "use": "hardware",
+      "style": "archive",
+      "matches": "算力 服务器 芯片 GPU CPU GPU集群 AI硬件 电路板 主板 内存 HBM 加速卡 显存 训练机房 机柜",
+      "templates": [
+        "chapter",
+        "headline",
+        "shutter",
+        "mechanism"
+      ],
+      "entries": [
+        null,
+        null,
+        null
+      ],
+      "assets": [
+        "m-gpu",
+        "m-cpu",
+        "m-cluster",
+        "m-server",
+        "m-hbm",
+        "m-accelerator",
+        "m-mainboard"
+      ],
+      "guide": "先看单张显卡，人物身后展开标题。转场后用三个机柜示意节点互联。",
+      "custom": {
+        "chapter": {
+          "title": "从一张显卡",
+          "plate": "object",
+          "item": "m-gpu",
+          "note": "FOLIO   /   COMPUTE",
+          "series": "结构观察",
+          "data": {
+            "index": 1,
+            "total": 1,
+            "secondLine": "到一组服务器",
+            "period": "INTRO"
+          }
+        },
+        "mechanism": {
+          "title": "多台服务器怎样互联？",
+          "item": "m-cluster",
+          "series": "结构观察",
+          "layout": "full",
+          "data": {
+            "subject": "算力集群",
+            "action": "信号从中间节点发出",
+            "detail": "沿两条连线返回",
+            "zoom": 1.18
+          }
+        }
+      }
+    },
+    "optical": {
+      "label": "端口与光纤",
+      "use": "hardware",
+      "style": "archive",
+      "matches": "光模块 光通信 光网络 光互联 光纤 收发器 交换机 网口 网络互联 数据中心 带宽 QSFP 端口 双芯 接头",
+      "templates": [
+        "chapter",
+        "diagonal",
+        "mechanism"
+      ],
+      "entries": [
+        null,
+        null
+      ],
+      "assets": [
+        "m-switch",
+        "m-transceiver",
+        "m-server",
+        "m-cluster"
+      ],
+      "guide": "从交换机的端口切到光模块，用双芯接头的插入动作交代连接方式。",
+      "custom": {
+        "chapter": {
+          "title": "一根光纤",
+          "plate": "object",
+          "item": "m-switch",
+          "note": "FOLIO   /   NETWORK",
+          "series": "结构观察",
+          "data": {
+            "index": 1,
+            "total": 1,
+            "secondLine": "怎么接入设备？",
+            "period": "INTRO"
+          }
+        },
+        "mechanism": {
+          "title": "光纤接头怎样接入光模块？",
+          "item": "m-transceiver",
+          "series": "结构观察",
+          "layout": "full",
+          "data": {
+            "subject": "光模块与双芯光纤",
+            "action": "两枚插芯对准光口",
+            "detail": "双芯接头推入再拔出",
+            "zoom": 1.18
+          }
+        }
+      }
+    },
+    "people": {
+      "label": "从用户到开发者",
+      "use": "people",
+      "style": "archive",
+      "matches": "用户 开发人员 开发者 程序员 团队 公司 组织 客户 群体 人物模型 协作 产品迭代 团队协作",
+      "templates": [
+        "chapter",
+        "splitfile",
+        "mechanism",
+        "milestones"
+      ],
+      "entries": [
+        null,
+        null,
+        null
+      ],
+      "assets": [
+        "m-user",
+        "m-developer",
+        "m-team",
+        "m-company",
+        "m-agent"
+      ],
+      "guide": "先展示用户，再切到开发者。用时间线讲清反馈、修复和回访。",
+      "custom": {
+        "chapter": {
+          "title": "用户的反馈",
+          "plate": "object",
+          "item": "m-user",
+          "note": "FOLIO   /   PEOPLE",
+          "series": "结构观察",
+          "data": {
+            "index": 1,
+            "total": 1,
+            "secondLine": "谁在处理？",
+            "period": "INTRO"
+          }
+        },
+        "mechanism": {
+          "title": "开发人员如何处理反馈？",
+          "item": "m-developer",
+          "series": "结构观察",
+          "layout": "full",
+          "data": {
+            "subject": "开发者",
+            "action": "目光转向电脑",
+            "detail": "双手交替敲击键盘",
+            "zoom": 1.18
+          }
+        },
+        "milestones": {
+          "title": "用户的反馈，后来怎么样了？",
+          "series": "产品工作",
+          "data": {
+            "rows": [
+              [
+                "用户",
+                "提交反馈",
+                "说明问题发生的步骤"
+              ],
+              [
+                "开发者",
+                "复现问题",
+                "确认原因并修复"
+              ],
+              [
+                "团队",
+                "跟进回访",
+                "用原来的步骤再试一次"
+              ]
+            ]
+          }
+        }
+      }
     }
   },
   "reels": [

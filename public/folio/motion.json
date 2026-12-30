@@ -1415,6 +1415,73 @@
         "tone": "ink",
         "directionEcho": "up"
       }
+    },
+    {
+      "id": "L08",
+      "scene": "overlay",
+      "template": "headline",
+      "style": "archive",
+      "seconds": 3.2,
+      "data": {
+        "left": "算力",
+        "right": "时代",
+        "tone": "cream",
+        "anchor": 44,
+        "size": 100
+      }
+    },
+    {
+      "id": "L09",
+      "scene": "overlay",
+      "template": "billboard",
+      "style": "archive",
+      "seconds": 3.6,
+      "data": {
+        "label": "AGENT",
+        "tone": "lime",
+        "anchor": 39,
+        "size": 100
+      }
+    },
+    {
+      "id": "L10",
+      "scene": "overlay",
+      "template": "orbit",
+      "style": "archive",
+      "seconds": 4.2,
+      "data": {
+        "label": "BUILD • TEST • SHIP",
+        "tone": "lime",
+        "anchor": 38,
+        "size": 100
+      }
+    },
+    {
+      "id": "L11",
+      "scene": "overlay",
+      "template": "cascade",
+      "style": "archive",
+      "seconds": 3.4,
+      "data": {
+        "label": "100×",
+        "tone": "blue",
+        "anchor": 48,
+        "size": 100
+      }
+    },
+    {
+      "id": "L12",
+      "scene": "overlay",
+      "template": "margin",
+      "style": "archive",
+      "seconds": 4,
+      "data": {
+        "first": "保持",
+        "second": "好奇",
+        "tone": "ink",
+        "anchor": 45,
+        "size": 100
+      }
     }
   ]
 }
